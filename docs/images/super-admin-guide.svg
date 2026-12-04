@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2B49A"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F1D1A" flood-opacity="0.08"/></filter>
+</defs>
+<rect width="1800" height="1180" fill="#FAF7F2"/>
+<rect x="0" y="0" width="1800" height="150" fill="#1F1D1A"/>
+<text x="60" y="70" font-family="Georgia, serif" font-size="42" fill="#FAF7F2">Super Admin guide — running JewelleryHub</text>
+<text x="60" y="108" font-size="19" fill="#D8D0C1">Everything you do as the platform owner: bring in wholesalers, manage plans and payments, look after accounts and websites.</text>
+<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel → choose “Super Admin”</text>
+<rect x="60" y="180" width="1680" height="168" rx="20" fill="#F4EFE6"/>
+<g filter="url(#sh)"><rect x="76" y="198" width="284" height="132" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="198" width="8" height="132" rx="4" fill="#A67C2E"/>
+<text x="102" y="238" font-family="Georgia, serif" font-size="24" fill="#1F1D1A">Bring in a new</text>
+<text x="102" y="265" font-family="Georgia, serif" font-size="24" fill="#1F1D1A">wholesaler</text>
+<text x="102" y="300" font-size="15" fill="#6B645A">From first call to live website</text>
+<g filter="url(#sh)"><rect x="380" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="408" cy="230" r="15" fill="#1F1D1A"/><text x="408" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">1</text>
+<text x="432" y="236" font-size="18" font-weight="600" fill="#1F1D1A">Demo request</text>
+<text x="400" y="270" font-size="15" fill="#6B645A">A wholesaler fills Book a Demo</text>
+<text x="400" y="290" font-size="15" fill="#6B645A">on the website — it shows in</text>
+<text x="400" y="310" font-size="15" fill="#6B645A">Demo requests</text>
+<line x1="639" y1="264.0" x2="653" y2="264.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="656" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="684" cy="230" r="15" fill="#1F1D1A"/><text x="684" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">2</text>
+<text x="708" y="236" font-size="18" font-weight="600" fill="#1F1D1A">Create wholesaler</text>
+<text x="676" y="270" font-size="15" fill="#6B645A">Business name, owner login,</text>
+<text x="676" y="290" font-size="15" fill="#6B645A">first branch and plan — in one</text>
+<text x="676" y="310" font-size="15" fill="#6B645A">form</text>
+<line x1="915" y1="264.0" x2="929" y2="264.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="932" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="960" cy="230" r="15" fill="#1F1D1A"/><text x="960" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">3</text>
+<text x="984" y="236" font-size="18" font-weight="600" fill="#1F1D1A">Send login</text>
+<text x="952" y="270" font-size="15" fill="#6B645A">Share the owner&#x27;s email and</text>
+<text x="952" y="290" font-size="15" fill="#6B645A">password with them</text>
+<line x1="1191" y1="264.0" x2="1205" y2="264.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1208" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1236" cy="230" r="15" fill="#1F1D1A"/><text x="1236" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">4</text>
+<text x="1260" y="236" font-size="18" font-weight="600" fill="#1F1D1A">Connect website</text>
+<text x="1228" y="270" font-size="15" fill="#6B645A">Owner adds their domain; you</text>
+<text x="1228" y="290" font-size="15" fill="#6B645A">check it turns Active</text>
+<line x1="1467" y1="264.0" x2="1481" y2="264.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1484" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1512" cy="230" r="15" fill="#1F1D1A"/><text x="1512" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">5</text>
+<text x="1536" y="236" font-size="18" font-weight="600" fill="#1F1D1A">Live</text>
+<text x="1504" y="270" font-size="15" fill="#6B645A">Their branded website is ready</text>
+<text x="1504" y="290" font-size="15" fill="#6B645A">for customers</text>
+<rect x="60" y="364" width="1680" height="168" rx="20" fill="#F8F3EA"/>
+<g filter="url(#sh)"><rect x="76" y="382" width="284" height="132" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="382" width="8" height="132" rx="4" fill="#A67C2E"/>
+<text x="102" y="434" font-family="Georgia, serif" font-size="24" fill="#1F1D1A">Plans and money</text>
+<text x="102" y="464" font-size="15" fill="#6B645A">Prices, limits and payments</text>
+<g filter="url(#sh)"><rect x="380" y="382" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="408" cy="414" r="15" fill="#1F1D1A"/><text x="408" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">1</text>
+<text x="432" y="420" font-size="18" font-weight="600" fill="#1F1D1A">Set up plans</text>
+<text x="400" y="454" font-size="15" fill="#6B645A">Price, products, branches,</text>
+<text x="400" y="474" font-size="15" fill="#6B645A">staff, storage and features</text>
+<line x1="639" y1="448.0" x2="653" y2="448.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="656" y="382" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="684" cy="414" r="15" fill="#1F1D1A"/><text x="684" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">2</text>
+<text x="708" y="420" font-size="18" font-weight="600" fill="#1F1D1A">Give a plan</text>
+<text x="676" y="454" font-size="15" fill="#6B645A">Assign, upgrade or downgrade</text>
+<text x="676" y="474" font-size="15" fill="#6B645A">any wholesaler</text>
+<line x1="915" y1="448.0" x2="929" y2="448.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="932" y="382" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="960" cy="414" r="15" fill="#1F1D1A"/><text x="960" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">3</text>
+<text x="984" y="420" font-size="18" font-weight="600" fill="#1F1D1A">Free trial</text>
+<text x="952" y="454" font-size="15" fill="#6B645A">Any plan at ₹0 with an end</text>
+<text x="952" y="474" font-size="15" fill="#6B645A">date</text>
+<line x1="1191" y1="448.0" x2="1205" y2="448.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1208" y="382" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1236" cy="414" r="15" fill="#1F1D1A"/><text x="1236" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">4</text>
+<text x="1260" y="420" font-size="18" font-weight="600" fill="#1F1D1A">Record payment</text>
+<text x="1228" y="454" font-size="15" fill="#6B645A">Bank, UPI or cash — saved in</text>
+<text x="1228" y="474" font-size="15" fill="#6B645A">payment history</text>
+<line x1="1467" y1="448.0" x2="1481" y2="448.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1484" y="382" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1512" cy="414" r="15" fill="#1F1D1A"/><text x="1512" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">5</text>
+<text x="1536" y="420" font-size="18" font-weight="600" fill="#1F1D1A">Renew</text>
+<text x="1504" y="454" font-size="15" fill="#6B645A">Extend the end date before it</text>
+<text x="1504" y="474" font-size="15" fill="#6B645A">expires</text>
+<rect x="60" y="548" width="1680" height="168" rx="20" fill="#F4EFE6"/>
+<g filter="url(#sh)"><rect x="76" y="566" width="284" height="132" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="566" width="8" height="132" rx="4" fill="#A67C2E"/>
+<text x="102" y="606" font-family="Georgia, serif" font-size="24" fill="#1F1D1A">Look after</text>
+<text x="102" y="633" font-family="Georgia, serif" font-size="24" fill="#1F1D1A">wholesalers</text>
+<text x="102" y="668" font-size="15" fill="#6B645A">Day-to-day account care</text>
+<g filter="url(#sh)"><rect x="380" y="566" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="408" cy="598" r="15" fill="#1F1D1A"/><text x="408" y="603" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">1</text>
+<text x="432" y="604" font-size="18" font-weight="600" fill="#1F1D1A">Dashboard</text>
+<text x="400" y="638" font-size="15" fill="#6B645A">Active wholesalers, branches,</text>
+<text x="400" y="658" font-size="15" fill="#6B645A">revenue, storage, new sign-ups</text>
+<line x1="639" y1="632.0" x2="653" y2="632.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="656" y="566" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="684" cy="598" r="15" fill="#1F1D1A"/><text x="684" y="603" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">2</text>
+<text x="708" y="604" font-size="18" font-weight="600" fill="#1F1D1A">Wholesaler details</text>
+<text x="676" y="638" font-size="15" fill="#6B645A">Usage against plan limits,</text>
+<text x="676" y="658" font-size="15" fill="#6B645A">users, branches, payments</text>
+<line x1="915" y1="632.0" x2="929" y2="632.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="932" y="566" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="960" cy="598" r="15" fill="#1F1D1A"/><text x="960" y="603" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">3</text>
+<text x="984" y="604" font-size="18" font-weight="600" fill="#1F1D1A">Open their admin</text>
+<text x="952" y="638" font-size="15" fill="#6B645A">See exactly what they see, to</text>
+<text x="952" y="658" font-size="15" fill="#6B645A">help them (support mode)</text>
+<line x1="1191" y1="632.0" x2="1205" y2="632.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1208" y="566" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1236" cy="598" r="15" fill="#1F1D1A"/><text x="1236" y="603" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">4</text>
+<text x="1260" y="604" font-size="18" font-weight="600" fill="#1F1D1A">Suspend</text>
+<text x="1228" y="638" font-size="15" fill="#6B645A">Unpaid or misuse: logins and</text>
+<text x="1228" y="658" font-size="15" fill="#6B645A">website stop at once</text>
+<line x1="1467" y1="632.0" x2="1481" y2="632.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1484" y="566" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1512" cy="598" r="15" fill="#1F1D1A"/><text x="1512" y="603" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">5</text>
+<text x="1536" y="604" font-size="18" font-weight="600" fill="#1F1D1A">Activate again</text>
+<text x="1504" y="638" font-size="15" fill="#6B645A">Everything comes back exactly</text>
+<text x="1504" y="658" font-size="15" fill="#6B645A">as it was</text>
+<rect x="60" y="732" width="1680" height="168" rx="20" fill="#F8F3EA"/>
+<g filter="url(#sh)"><rect x="76" y="750" width="284" height="132" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="750" width="8" height="132" rx="4" fill="#A67C2E"/>
+<text x="102" y="802" font-family="Georgia, serif" font-size="24" fill="#1F1D1A">Websites (domains)</text>
+<text x="102" y="832" font-size="15" fill="#6B645A">Every wholesaler&#x27;s web address</text>
+<g filter="url(#sh)"><rect x="380" y="750" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="408" cy="782" r="15" fill="#1F1D1A"/><text x="408" y="787" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">1</text>
+<text x="432" y="788" font-size="18" font-weight="600" fill="#1F1D1A">All domains</text>
+<text x="400" y="822" font-size="15" fill="#6B645A">One list of every wholesaler&#x27;s</text>
+<text x="400" y="842" font-size="15" fill="#6B645A">website address</text>
+<line x1="639" y1="816.0" x2="653" y2="816.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="656" y="750" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="684" cy="782" r="15" fill="#1F1D1A"/><text x="684" y="787" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">2</text>
+<text x="708" y="788" font-size="18" font-weight="600" fill="#1F1D1A">Check status</text>
+<text x="676" y="822" font-size="15" fill="#6B645A">Pending, Verified, Active —</text>
+<text x="676" y="842" font-size="15" fill="#6B645A">with the reason if stuck</text>
+<line x1="915" y1="816.0" x2="929" y2="816.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="932" y="750" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="960" cy="782" r="15" fill="#1F1D1A"/><text x="960" y="787" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">3</text>
+<text x="984" y="788" font-size="18" font-weight="600" fill="#1F1D1A">Stop duplicates</text>
+<text x="952" y="822" font-size="15" fill="#6B645A">The same address can never</text>
+<text x="952" y="842" font-size="15" fill="#6B645A">belong to two wholesalers</text>
+<line x1="1191" y1="816.0" x2="1205" y2="816.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1208" y="750" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1236" cy="782" r="15" fill="#1F1D1A"/><text x="1236" y="787" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">4</text>
+<text x="1260" y="788" font-size="18" font-weight="600" fill="#1F1D1A">Suspend domain</text>
+<text x="1228" y="822" font-size="15" fill="#6B645A">Take one website address</text>
+<text x="1228" y="842" font-size="15" fill="#6B645A">offline</text>
+<line x1="1467" y1="816.0" x2="1481" y2="816.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1484" y="750" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1512" cy="782" r="15" fill="#1F1D1A"/><text x="1512" y="787" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">5</text>
+<text x="1536" y="788" font-size="18" font-weight="600" fill="#1F1D1A">Restore</text>
+<text x="1504" y="822" font-size="15" fill="#6B645A">Bring the address back online</text>
+<text x="60" y="930" font-size="14" fill="#A67C2E" letter-spacing="3">GOOD TO KNOW</text>
+<g filter="url(#sh)"><rect x="60" y="946" width="402" height="104" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="60" y="946" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="82" y="986" font-size="18" font-weight="600" fill="#1F1D1A">Nothing is ever deleted</text>
+<text x="82" y="1012" font-size="15" fill="#6B645A">Suspend, downgrade or expiry only pauses —</text>
+<text x="82" y="1032" font-size="15" fill="#6B645A">data stays safe</text>
+<g filter="url(#sh)"><rect x="486" y="946" width="402" height="104" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="486" y="946" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="508" y="986" font-size="18" font-weight="600" fill="#1F1D1A">Expired plan</text>
+<text x="508" y="1012" font-size="15" fill="#6B645A">Website keeps working; new products, branches</text>
+<text x="508" y="1032" font-size="15" fill="#6B645A">and staff are paused</text>
+<g filter="url(#sh)"><rect x="912" y="946" width="402" height="104" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="912" y="946" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="934" y="986" font-size="18" font-weight="600" fill="#1F1D1A">Downgrade warning</text>
+<text x="934" y="1012" font-size="15" fill="#6B645A">You see a warning if they use more than the</text>
+<text x="934" y="1032" font-size="15" fill="#6B645A">new plan allows</text>
+<g filter="url(#sh)"><rect x="1338" y="946" width="402" height="104" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="1338" y="946" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="1360" y="986" font-size="18" font-weight="600" fill="#1F1D1A">Everything is recorded</text>
+<text x="1360" y="1012" font-size="15" fill="#6B645A">Activity log shows who changed what, and when</text>
+<rect x="60" y="1074" width="1680" height="70" rx="16" fill="#F5EDDC" stroke="#D9B25A"/>
+<text x="90" y="1117" font-size="17" font-weight="600" fill="#8A6422">Daily check (5 minutes):</text>
+<circle cx="330" cy="1111" r="5" fill="#A67C2E"/><text x="344" y="1117" font-size="16" fill="#1F1D1A">New demo requests</text>
+<circle cx="534.2" cy="1111" r="5" fill="#A67C2E"/><text x="548.2" y="1117" font-size="16" fill="#1F1D1A">Plans ending soon</text>
+<circle cx="738.4000000000001" cy="1111" r="5" fill="#A67C2E"/><text x="752.4000000000001" y="1117" font-size="16" fill="#1F1D1A">Domains stuck in setup</text>
+<circle cx="985.6000000000001" cy="1111" r="5" fill="#A67C2E"/><text x="999.6000000000001" y="1117" font-size="16" fill="#1F1D1A">Wholesalers near their limits</text>
+<circle cx="1293.0" cy="1111" r="5" fill="#A67C2E"/><text x="1307.0" y="1117" font-size="16" fill="#1F1D1A">Recent activity</text>
+</svg>

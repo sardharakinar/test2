@@ -1,0 +1,187 @@
+<div class="jh-page" style="max-width:1200px">
+  <a class="jh-link" routerLink="/app/products"><mat-icon style="vertical-align:middle;font-size:18px">arrow_back</mat-icon> Products</a>
+  @if (loading() && !product()) {
+    <jh-loading />
+  } @else {
+    <jh-page-header [title]="isNew() ? 'New product' : product()?.name" [subtitle]="isNew() ? 'Create the product in your central catalogue. Branch stock and images come next.' : product()?.code">
+      @if (!isNew()) {
+        <jh-chip [status]="product()?.status" />
+        @if (session.can(p.PRODUCTS_PUBLISH)) {
+          <button mat-stroked-button (click)="togglePublish()"><mat-icon>{{ product()?.status === 'PUBLISHED' ? 'visibility_off' : 'publish' }}</mat-icon> {{ product()?.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}</button>
+        }
+        @if (canEdit()) {
+          <button mat-stroked-button (click)="remove()"><mat-icon>delete</mat-icon> Delete</button>
+        }
+      }
+      @if (canEdit()) {
+        <button mat-flat-button (click)="save()" [disabled]="saving() || (!isNew() && !form.dirty && !variantsDirty())">
+          @if (saving()) {Saving…} @else {{{ isNew() ? 'Create product' : 'Save changes' }}}
+        </button>
+      }
+    </jh-page-header>
+
+    <mat-tab-group animationDuration="0" [mat-stretch-tabs]="false">
+      <mat-tab label="Details">
+        <div class="jh-grid jh-grid-3 jh-mt">
+          <div class="jh-card" style="grid-column:span 2">
+            <form [formGroup]="form" class="jh-form">
+              <mat-form-field><mat-label>Product code</mat-label><input matInput formControlName="code" style="text-transform:uppercase" /><mat-hint>Unique, e.g. RING001</mat-hint></mat-form-field>
+              <mat-form-field><mat-label>Category</mat-label>
+                <mat-select formControlName="categoryId"><mat-option [value]="null">Uncategorised</mat-option>
+                  @for (c of categories(); track c.id) {<mat-option [value]="c.id">{{ c.name }}</mat-option>}
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field class="span-2"><mat-label>Product name</mat-label><input matInput formControlName="name" /></mat-form-field>
+              <mat-form-field class="span-2"><mat-label>Description</mat-label><textarea matInput rows="4" formControlName="description"></textarea></mat-form-field>
+              <mat-form-field><mat-label>Central price (₹)</mat-label><input matInput type="number" formControlName="basePrice" /><mat-hint>Leave empty for "price on request"</mat-hint></mat-form-field>
+              <mat-form-field><mat-label>Gross weight (g)</mat-label><input matInput type="number" formControlName="grossWeight" /></mat-form-field>
+              <mat-form-field><mat-label>Material</mat-label><input matInput formControlName="material" placeholder="Yellow gold" /></mat-form-field>
+              <mat-form-field><mat-label>Purity</mat-label><input matInput formControlName="purity" placeholder="22K" /></mat-form-field>
+              <mat-form-field class="span-2"><mat-label>Tags (comma separated)</mat-label><input matInput formControlName="tags" /></mat-form-field>
+            </form>
+            <div class="jh-section-title">Specifications</div>
+            @for (s of specs.controls; track $index; let i = $index) {
+              <div class="jh-row" [formGroup]="s" style="flex-wrap:nowrap">
+                <mat-form-field style="max-width:220px"><mat-label>Label</mat-label><input matInput formControlName="label" /></mat-form-field>
+                <mat-form-field><mat-label>Value</mat-label><input matInput formControlName="value" /></mat-form-field>
+                @if (canEdit()) {<button mat-icon-button (click)="removeSpec(i)"><mat-icon>close</mat-icon></button>}
+              </div>
+            }
+            @if (canEdit()) {<button mat-stroked-button (click)="addSpec()"><mat-icon>add</mat-icon> Add specification</button>}
+          </div>
+          <div class="jh-stack">
+            <div class="jh-card" [formGroup]="form">
+              <div class="jh-card-title">Visibility</div>
+              <mat-form-field><mat-label>Status</mat-label>
+                <mat-select formControlName="status" [disabled]="!session.can(p.PRODUCTS_PUBLISH)">
+                  <mat-option value="DRAFT">Draft</mat-option><mat-option value="PUBLISHED">Published</mat-option><mat-option value="ARCHIVED">Archived</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-slide-toggle formControlName="isFeatured">Featured on storefront home</mat-slide-toggle>
+            </div>
+            <div class="jh-card" [formGroup]="form">
+              <div class="jh-card-title">SEO</div>
+              <mat-form-field><mat-label>URL name</mat-label><input matInput formControlName="slug" /><mat-hint>Auto-generated if empty</mat-hint></mat-form-field>
+              <mat-form-field><mat-label>Page title</mat-label><input matInput formControlName="seoTitle" /></mat-form-field>
+              <mat-form-field><mat-label>Meta description</mat-label><textarea matInput rows="3" formControlName="seoDescription"></textarea></mat-form-field>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Variants">
+        <div class="jh-card jh-mt">
+          <div class="jh-card-title">Variant attributes</div>
+          <p class="jh-muted">Add options such as Size, Purity, Colour, Length or Diamond quality. Leave empty for a product without variants.</p>
+          @for (a of attrs(); track $index; let i = $index) {
+            <div class="attr">
+              <mat-form-field><mat-label>Attribute</mat-label><input matInput [value]="a.name" (input)="setAttr(i, 'name', $any($event.target).value)" [disabled]="!canEdit()" /></mat-form-field>
+              <mat-form-field><mat-label>Values (comma separated)</mat-label><input matInput [value]="a.values" (input)="setAttr(i, 'values', $any($event.target).value)" placeholder="6, 7, 8, 9" [disabled]="!canEdit()" /></mat-form-field>
+              @if (canEdit()) {<button mat-icon-button (click)="removeAttr(i)"><mat-icon>close</mat-icon></button>}
+            </div>
+          }
+          @if (canEdit()) {
+            <div class="jh-row">
+              <button mat-stroked-button (click)="addAttr()"><mat-icon>add</mat-icon> Add attribute</button>
+              <button mat-flat-button (click)="generateVariants()"><mat-icon>auto_awesome</mat-icon> Generate variants</button>
+              <span class="jh-subtle">Existing variants keep their SKU, price and stock when the combination still exists.</span>
+            </div>
+          }
+        </div>
+        <div class="jh-card flush jh-mt">
+          <div class="jh-card-title" style="padding:18px 20px 0">Variants ({{ variants().length }}) @if (variantsDirty()) {<jh-chip label="Unsaved" tone="warning" />}</div>
+          @if (!variants().length) {
+            <p class="jh-muted" style="padding:0 20px 20px">No variants yet. A single standard variant using the product code as SKU is created automatically.</p>
+          } @else {
+            <div class="jh-table-wrap"><table class="jh-table vgrid">
+              <tr><th>Option</th><th>SKU</th><th>Price override (₹)</th><th>Weight (g)</th><th>Image</th><th>Active</th></tr>
+              @for (v of variants(); track $index; let i = $index) {
+                <tr>
+                  <td class="jh-strong">{{ variantLabel(v) }}</td>
+                  <td><input [value]="v.sku" (change)="updateVariant(i, 'sku', $any($event.target).value)" [disabled]="!canEdit()" /></td>
+                  <td><input type="number" [value]="v.price ?? ''" placeholder="Central price" (change)="updateVariant(i, 'price', $any($event.target).value)" [disabled]="!canEdit()" /></td>
+                  <td><input type="number" [value]="v.weight ?? ''" (change)="updateVariant(i, 'weight', $any($event.target).value)" [disabled]="!canEdit()" /></td>
+                  <td>
+                    <mat-select [value]="v.imageMediaId ?? null" (selectionChange)="updateVariant(i, 'imageMediaId', $event.value)" placeholder="Default" [disabled]="!canEdit() || isNew()" style="min-width:110px">
+                      <mat-option [value]="null">Default</mat-option>
+                      @for (m of product()?.media ?? []; track m.id; let k = $index) {@if (m.kind === 'IMAGE') {<mat-option [value]="m.id">Image {{ k + 1 }}</mat-option>}}
+                    </mat-select>
+                  </td>
+                  <td><mat-checkbox [checked]="v.isActive" (change)="updateVariant(i, 'isActive', $event.checked)" [disabled]="!canEdit()" /></td>
+                </tr>
+              }
+            </table></div>
+          }
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Images & video" [disabled]="isNew()">
+        <div class="jh-card jh-mt">
+          @if (session.can(p.MEDIA_UPLOAD)) {
+            <label class="drop">
+              <input type="file" hidden multiple [accept]="accept" (change)="onFiles($event)" />
+              <mat-icon>cloud_upload</mat-icon>
+              <div class="jh-strong">Upload images or video</div>
+              <div class="jh-subtle">JPEG, PNG, WebP, AVIF up to 10 MB · MP4 up to 100 MB. Thumbnails are generated automatically.</div>
+            </label>
+          }
+          @for (u of uploading(); track u.name) {
+            <div class="jh-mt"><div class="jh-subtle">{{ u.name }} — {{ u.pct }}%</div><mat-progress-bar mode="determinate" [value]="u.pct" /></div>
+          }
+          <div class="gallery jh-mt">
+            @for (m of product()?.media ?? []; track m.id; let i = $index) {
+              <div class="media" [class.hidden]="m.status === 'HIDDEN'">
+                @if (m.kind === 'VIDEO') {<video [src]="m.url" controls preload="metadata"></video>} @else {<img [src]="m.thumbUrl" [alt]="m.altText ?? ''" loading="lazy" />}
+                <div class="media-bar">
+                  @if (i === 0) {<jh-chip label="Cover" tone="gold" />}
+                  <span class="jh-spacer"></span>
+                  @if (canEdit()) {
+                    <button mat-icon-button (click)="moveMedia(i, -1)" [disabled]="i === 0" matTooltip="Move left"><mat-icon>chevron_left</mat-icon></button>
+                    <button mat-icon-button (click)="moveMedia(i, 1)" [disabled]="i === product().media.length - 1" matTooltip="Move right"><mat-icon>chevron_right</mat-icon></button>
+                    <button mat-icon-button (click)="updateMedia(m, { status: m.status === 'HIDDEN' ? 'READY' : 'HIDDEN' })" [matTooltip]="m.status === 'HIDDEN' ? 'Show' : 'Hide'"><mat-icon>{{ m.status === 'HIDDEN' ? 'visibility' : 'visibility_off' }}</mat-icon></button>
+                  }
+                  @if (session.can(p.MEDIA_DELETE)) {<button mat-icon-button (click)="deleteMedia(m)" matTooltip="Delete"><mat-icon>delete</mat-icon></button>}
+                </div>
+                <input [value]="m.altText ?? ''" placeholder="Alt text" (change)="updateMedia(m, { altText: $any($event.target).value || null })" [disabled]="!canEdit()" />
+              </div>
+            } @empty {
+              <p class="jh-muted">No images yet.</p>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Branch stock & pricing" [disabled]="isNew()">
+        @if (variantsDirty()) {<div class="jh-banner warning jh-mt"><mat-icon>info</mat-icon> Save your variant changes before editing branch stock.</div>}
+        @for (b of product()?.branches ?? []; track b.id) {
+          <div class="jh-card flush jh-mt">
+            <div class="jh-row" style="padding:16px 20px">
+              <div class="jh-card-title" style="margin:0">{{ b.name }}</div>
+              @if (b.isPrimary) {<jh-chip label="Primary" tone="gold" />}
+              @if (!b.isActive) {<jh-chip status="INACTIVE" />}
+              <span class="jh-spacer"></span>
+              <mat-slide-toggle [checked]="b.isVisible" (change)="setVisibility(b.id, $event.checked)" [disabled]="!canEdit()">Show at this branch</mat-slide-toggle>
+            </div>
+            <div class="jh-table-wrap"><table class="jh-table vgrid">
+              <tr><th>Variant</th><th>Stock</th><th>Central price</th><th>Branch price (₹)</th><th>Effective</th></tr>
+              @for (bv of b.variants; track bv.variantId) {
+                <tr>
+                  <td><div class="jh-strong">{{ variantById(bv.variantId)?.title }}</div><div class="jh-subtle jh-mono">{{ variantById(bv.variantId)?.sku }}</div></td>
+                  <td><div class="stockcell"><span class="jh-strong" [style.color]="bv.quantity <= 0 ? 'var(--jh-color-error)' : null">{{ bv.quantity }}</span>
+                    @if (session.can(p.INVENTORY_ADJUST)) {<button mat-icon-button (click)="adjust(b, bv)" matTooltip="Adjust stock" [disabled]="variantsDirty()"><mat-icon>edit_note</mat-icon></button>}
+                  </div></td>
+                  <td>{{ variantById(bv.variantId)?.effectiveCentralPrice | inr: 'On request' }}</td>
+                  <td><input class="price-in" type="number" [(ngModel)]="overrideDraft[b.id + ':' + bv.variantId]" placeholder="Use central" [disabled]="!session.can(p.PRICING_MANAGE)" /></td>
+                  <td>{{ bv.effectivePrice | inr: 'On request' }} @if (bv.overridePrice !== null) {<jh-chip label="Branch price" tone="gold" />}</td>
+                </tr>
+              }
+            </table></div>
+            @if (session.can(p.PRICING_MANAGE)) {
+              <div class="jh-row" style="padding:10px 20px;border-top:1px solid var(--jh-color-border)"><span class="jh-subtle">Leave a branch price empty to use the central price.</span><span class="jh-spacer"></span><button mat-stroked-button (click)="saveOverrides(b)">Save branch prices</button></div>
+            }
+          </div>
+        }
+      </mat-tab>
+    </mat-tab-group>
+  }
+</div>

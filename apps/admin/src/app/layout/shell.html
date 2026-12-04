@@ -1,0 +1,72 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav class="side" [mode]="isMobile() ? 'over' : 'side'" [opened]="isMobile() ? opened() : true" (closedStart)="opened.set(false)">
+    <div class="brand">
+      <div class="logo">JH</div>
+      <div>
+        <div class="brand-name">JewelleryHub</div>
+        <div class="brand-sub">{{ area === 'platform' ? 'Platform admin' : 'Wholesaler admin' }}</div>
+      </div>
+    </div>
+    @if (area === 'tenant') {
+      <div class="tenant-box">
+        <div class="tenant-name">{{ tenantName() }}</div>
+        <div class="tenant-role">{{ roleLabel() }}</div>
+        @if (memberships().length > 1 && !session.isSupport()) {
+          <button mat-stroked-button class="switch" [matMenuTriggerFor]="tenants"><mat-icon>swap_horiz</mat-icon> Switch business</button>
+          <mat-menu #tenants="matMenu">
+            @for (m of memberships(); track m.tenantId) {
+              <button mat-menu-item (click)="switchTenant(m.tenantId)">{{ m.tenantName }}</button>
+            }
+          </mat-menu>
+        }
+      </div>
+    }
+    <nav class="nav">
+      @for (item of nav(); track item.link) {
+        @if (item.section) {
+          <div class="nav-section">{{ item.section }}</div>
+        }
+        <a class="nav-item" [routerLink]="item.link" routerLinkActive="active" (click)="navClick()">
+          <mat-icon>{{ item.icon }}</mat-icon><span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+    @if (area === 'tenant' && session.context()) {
+      <a class="store-link" [href]="storefrontUrl + '/store/' + session.context()!.tenantSlug" target="_blank" rel="noopener">
+        <mat-icon>open_in_new</mat-icon> View storefront
+      </a>
+    }
+  </mat-sidenav>
+  <mat-sidenav-content class="content">
+    @if (session.isSupport()) {
+      <div class="support-banner">
+        <mat-icon>support_agent</mat-icon>
+        <span>Support mode — you are viewing <b>{{ tenantName() }}</b> as Super Admin. Actions are recorded in the activity log.</span>
+        <span class="jh-spacer"></span>
+        <button mat-stroked-button (click)="session.exitSupport()">Exit support mode</button>
+      </div>
+    }
+    <header class="topbar">
+      @if (isMobile()) {
+        <button mat-icon-button (click)="opened.set(!opened())" aria-label="Menu"><mat-icon>menu</mat-icon></button>
+      }
+      <span class="jh-spacer"></span>
+      <button mat-button class="user" [matMenuTriggerFor]="userMenu">
+        <span class="avatar">{{ initials() }}</span>
+        <span class="user-name">{{ session.user()?.name }}</span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="menu-head">
+          <div class="jh-strong">{{ session.user()?.name }}</div>
+          <div class="jh-subtle">{{ session.user()?.email }}</div>
+        </div>
+        @if (session.isSuperAdmin() && area === 'tenant') {
+          <button mat-menu-item (click)="session.exitSupport()"><mat-icon>admin_panel_settings</mat-icon> Platform admin</button>
+        }
+        <a mat-menu-item routerLink="/logout"><mat-icon>logout</mat-icon> Sign out</a>
+      </mat-menu>
+    </header>
+    <main><router-outlet /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,18 @@
+{
+  "name": "jewelryhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JewelleryHub multi-tenant SaaS for jewellery wholesalers (monorepo of independently deployable apps)",
+  "scripts": {
+    "install:all": "npm --prefix apps/backend install && npm --prefix apps/storefront install && npm --prefix apps/admin install",
+    "tokens": "node packages/shared-config/build-tokens.mjs",
+    "db:start": "npm --prefix apps/backend run db:start",
+    "db:setup": "npm --prefix apps/backend run db:deploy && npm --prefix apps/backend run db:seed",
+    "dev:api": "npm --prefix apps/backend run dev",
+    "dev:store": "npm --prefix apps/storefront run dev",
+    "dev:admin": "npm --prefix apps/admin start",
+    "test": "npm --prefix apps/backend test",
+    "build": "npm --prefix apps/backend run build && npm --prefix apps/storefront run build && npm --prefix apps/admin run build",
+    "guides:pdf": "node tools/guide-pdf/build.cjs"
+  }
+}

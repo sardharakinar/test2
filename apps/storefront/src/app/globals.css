@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-display: var(--font-cormorant), var(--jh-font-display);
+  --font-sans: var(--font-inter), var(--jh-font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--jh-color-background);
+  color: var(--jh-color-text);
+  font-family: var(--font-inter), var(--jh-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--jh-color-accent-soft);
+  color: var(--jh-color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--jh-color-accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .container-jh {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--jh-radius-pill);
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color var(--jh-motion-base), color var(--jh-motion-base), border-color var(--jh-motion-base), box-shadow var(--jh-motion-base);
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--jh-color-primary);
+    color: var(--jh-color-primary-contrast);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--jh-color-secondary);
+  }
+  .btn-accent {
+    background: var(--jh-color-accent);
+    color: var(--jh-color-white);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: var(--jh-color-accent-strong);
+  }
+  .btn-outline {
+    border: 1px solid var(--jh-color-border-strong);
+    color: var(--jh-color-text);
+    background: transparent;
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--jh-color-accent);
+    color: var(--jh-color-accent-strong);
+  }
+  .btn-whatsapp {
+    background: var(--jh-color-whatsapp);
+    color: var(--jh-color-white);
+  }
+  .btn-whatsapp:hover:not(:disabled) {
+    background: var(--jh-color-whatsapp-strong);
+  }
+  .card {
+    background: var(--jh-color-surface);
+    border: 1px solid var(--jh-color-border);
+    border-radius: var(--jh-radius-lg);
+  }
+  .input {
+    width: 100%;
+    border: 1px solid var(--jh-color-border-strong);
+    background: var(--jh-color-surface);
+    border-radius: var(--jh-radius-md);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.92rem;
+    color: var(--jh-color-text);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--jh-color-accent);
+    box-shadow: 0 0 0 3px var(--jh-color-accent-soft);
+  }
+  .label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--jh-color-text-muted);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.02em;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--jh-color-accent);
+    font-weight: 600;
+  }
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--jh-color-accent-light), transparent);
+  }
+}

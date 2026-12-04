@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B645A"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A67C2E"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1F7A4D"/>
+    </marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F1D1A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1800" height="1240" fill="#FAF7F2"/>
+
+  <text x="60" y="70" font-family="Georgia, serif" font-size="40" fill="#1F1D1A">JewelleryHub — how the whole system works</text>
+  <text x="60" y="104" font-size="18" fill="#6B645A">One platform, many wholesalers. Each wholesaler has its own website, branches, stock and enquiries — fully separated.</text>
+
+  <text x="60" y="160" font-size="14" fill="#A67C2E" letter-spacing="3">WHO USES IT</text>
+
+  <g filter="url(#sh)">
+    <rect x="60" y="176" width="440" height="150" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/>
+    <rect x="680" y="176" width="440" height="150" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/>
+    <rect x="1300" y="176" width="440" height="150" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/>
+  </g>
+  <circle cx="104" cy="222" r="22" fill="#F5EDDC"/><text x="104" y="229" text-anchor="middle" font-size="20" fill="#A67C2E">R</text>
+  <text x="140" y="216" font-size="22" font-weight="600" fill="#1F1D1A">Retailer / customer</text>
+  <text x="140" y="240" font-size="15" fill="#6B645A">No login needed</text>
+  <text x="84" y="278" font-size="15" fill="#3A3026">• Opens surana.com, picks a branch</text>
+  <text x="84" y="302" font-size="15" fill="#3A3026">• Browses, adds to enquiry, sends on WhatsApp</text>
+
+  <circle cx="724" cy="222" r="22" fill="#F5EDDC"/><text x="724" y="229" text-anchor="middle" font-size="20" fill="#A67C2E">W</text>
+  <text x="760" y="216" font-size="22" font-weight="600" fill="#1F1D1A">Wholesaler team</text>
+  <text x="760" y="240" font-size="15" fill="#6B645A">Owner · Central admin · Branch manager · Staff</text>
+  <text x="704" y="278" font-size="15" fill="#3A3026">• Products, stock, prices, catalogues</text>
+  <text x="704" y="302" font-size="15" fill="#3A3026">• Branch roles see only their own branch</text>
+
+  <circle cx="1344" cy="222" r="22" fill="#1F1D1A"/><text x="1344" y="229" text-anchor="middle" font-size="20" fill="#D9B25A">S</text>
+  <text x="1380" y="216" font-size="22" font-weight="600" fill="#1F1D1A">Super Admin (you)</text>
+  <text x="1380" y="240" font-size="15" fill="#6B645A">JewelleryHub platform owner</text>
+  <text x="1324" y="278" font-size="15" fill="#3A3026">• Creates wholesalers, assigns plans</text>
+  <text x="1324" y="302" font-size="15" fill="#3A3026">• Payments, domains, platform reports</text>
+
+  <line x1="280" y1="326" x2="280" y2="396" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="900" y1="326" x2="1180" y2="396" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1520" y1="326" x2="1400" y2="396" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+
+  <text x="60" y="390" font-size="14" fill="#A67C2E" letter-spacing="3">WHAT THEY OPEN</text>
+
+  <g filter="url(#sh)">
+    <rect x="60" y="404" width="760" height="190" rx="16" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="1.5"/>
+    <rect x="980" y="404" width="760" height="190" rx="16" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="1.5"/>
+  </g>
+  <text x="90" y="444" font-family="Georgia, serif" font-size="26" fill="#1F1D1A">Websites (Next.js)</text>
+  <text x="90" y="470" font-size="15" fill="#6B645A">jewelryhub.com · surana.com · abcjewellers.com — one app for all</text>
+  <rect x="90" y="488" width="340" height="86" rx="10" fill="#F4EFE6"/>
+  <text x="108" y="514" font-size="15" font-weight="600" fill="#1F1D1A">Marketing site</text>
+  <text x="108" y="538" font-size="14" fill="#6B645A">Features, pricing, book a demo</text>
+  <text x="108" y="560" font-size="14" fill="#6B645A">→ demo requests reach Super Admin</text>
+  <rect x="450" y="488" width="350" height="86" rx="10" fill="#F5EDDC"/>
+  <text x="468" y="514" font-size="15" font-weight="600" fill="#1F1D1A">Wholesaler store</text>
+  <text x="468" y="538" font-size="14" fill="#6B645A">Domain decides the wholesaler,</text>
+  <text x="468" y="560" font-size="14" fill="#6B645A">dropdown decides the branch</text>
+
+  <text x="1010" y="444" font-family="Georgia, serif" font-size="26" fill="#1F1D1A">Admin panel (Angular)</text>
+  <text x="1010" y="470" font-size="15" fill="#6B645A">admin.jewelryhub.com — one app, screens change by role</text>
+  <rect x="1010" y="488" width="340" height="86" rx="10" fill="#F4EFE6"/>
+  <text x="1028" y="514" font-size="15" font-weight="600" fill="#1F1D1A">Wholesaler area</text>
+  <text x="1028" y="538" font-size="14" fill="#6B645A">Dashboard, products, inventory,</text>
+  <text x="1028" y="560" font-size="14" fill="#6B645A">branches, enquiries, staff, domains</text>
+  <rect x="1370" y="488" width="350" height="86" rx="10" fill="#1F1D1A"/>
+  <text x="1388" y="514" font-size="15" font-weight="600" fill="#FAF7F2">Super Admin area</text>
+  <text x="1388" y="538" font-size="14" fill="#D8D0C1">Wholesalers, plans, payments,</text>
+  <text x="1388" y="560" font-size="14" fill="#D8D0C1">all domains, demo leads</text>
+
+  <line x1="440" y1="594" x2="700" y2="664" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="440" y="640" font-size="14" fill="#6B645A">public store data</text>
+  <line x1="1360" y1="594" x2="1100" y2="664" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1250" y="640" font-size="14" fill="#6B645A">login + secure APIs</text>
+
+  <text x="60" y="660" font-size="14" fill="#A67C2E" letter-spacing="3">THE BRAIN</text>
+  <g filter="url(#sh)">
+    <rect x="60" y="676" width="1680" height="230" rx="18" fill="#1F1D1A"/>
+  </g>
+  <text x="96" y="720" font-family="Georgia, serif" font-size="28" fill="#FAF7F2">Backend API (Node.js + Express)</text>
+  <text x="96" y="748" font-size="15" fill="#A99F8E">Every request is checked: who are you → which wholesaler → which branch → do you have permission → is it within your plan</text>
+
+  <g font-size="15" fill="#F3E9D2">
+    <rect x="96" y="770" width="250" height="54" rx="10" fill="#3A3026"/><text x="116" y="803">Login &amp; roles</text>
+    <rect x="362" y="770" width="250" height="54" rx="10" fill="#3A3026"/><text x="382" y="803">Wholesalers &amp; plans</text>
+    <rect x="628" y="770" width="250" height="54" rx="10" fill="#3A3026"/><text x="648" y="803">Domains &amp; DNS check</text>
+    <rect x="894" y="770" width="250" height="54" rx="10" fill="#3A3026"/><text x="914" y="803">Products &amp; variants</text>
+    <rect x="1160" y="770" width="250" height="54" rx="10" fill="#3A3026"/><text x="1180" y="803">Branch stock &amp; prices</text>
+    <rect x="1426" y="770" width="280" height="54" rx="10" fill="#3A3026"/><text x="1446" y="803">Transfers &amp; history</text>
+    <rect x="96" y="836" width="250" height="54" rx="10" fill="#3A3026"/><text x="116" y="869">Catalogues &amp; PDF</text>
+    <rect x="362" y="836" width="250" height="54" rx="10" fill="#3A3026"/><text x="382" y="869">Enquiries</text>
+    <rect x="628" y="836" width="250" height="54" rx="10" fill="#3A3026"/><text x="648" y="869">Images &amp; videos</text>
+    <rect x="894" y="836" width="250" height="54" rx="10" fill="#3A3026"/><text x="914" y="869">Staff &amp; permissions</text>
+    <rect x="1160" y="836" width="250" height="54" rx="10" fill="#3A3026"/><text x="1180" y="869">Plan limits</text>
+    <rect x="1426" y="836" width="280" height="54" rx="10" fill="#3A3026"/><text x="1446" y="869">Activity log</text>
+  </g>
+
+  <line x1="300" y1="906" x2="300" y2="966" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="740" y1="906" x2="740" y2="966" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1160" y1="906" x2="1160" y2="966" stroke="#6B645A" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1560" y1="906" x2="1560" y2="966" stroke="#1F7A4D" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <text x="60" y="958" font-size="14" fill="#A67C2E" letter-spacing="3">WHERE THINGS LIVE</text>
+  <g filter="url(#sh)">
+    <rect x="60" y="972" width="440" height="110" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/>
+    <rect x="530" y="972" width="420" height="110" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/>
+    <rect x="980" y="972" width="380" height="110" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/>
+    <rect x="1390" y="972" width="350" height="110" rx="16" fill="#E5F2EC" stroke="#1F7A4D"/>
+  </g>
+  <text x="86" y="1010" font-size="19" font-weight="600" fill="#1F1D1A">PostgreSQL database</text>
+  <text x="86" y="1036" font-size="14" fill="#6B645A">Supabase · every row tagged with its</text>
+  <text x="86" y="1058" font-size="14" fill="#6B645A">wholesaler — data never mixes</text>
+  <text x="556" y="1010" font-size="19" font-weight="600" fill="#1F1D1A">Cloudflare R2</text>
+  <text x="556" y="1036" font-size="14" fill="#6B645A">Product images, videos, PDFs</text>
+  <text x="556" y="1058" font-size="14" fill="#6B645A">Uploaded directly, one folder per wholesaler</text>
+  <text x="1006" y="1010" font-size="19" font-weight="600" fill="#1F1D1A">Vercel hosting</text>
+  <text x="1006" y="1036" font-size="14" fill="#6B645A">Connects custom domains</text>
+  <text x="1006" y="1058" font-size="14" fill="#6B645A">and issues HTTPS certificates</text>
+  <text x="1416" y="1010" font-size="19" font-weight="600" fill="#1F7A4D">WhatsApp</text>
+  <text x="1416" y="1036" font-size="14" fill="#2E5D47">Enquiry opens on the selected</text>
+  <text x="1416" y="1058" font-size="14" fill="#2E5D47">branch's own WhatsApp number</text>
+
+  <rect x="60" y="1112" width="1680" height="104" rx="16" fill="#F5EDDC" stroke="#D9B25A"/>
+  <text x="90" y="1146" font-size="14" fill="#8A6422" letter-spacing="3">A DAY IN THE SYSTEM</text>
+  <g font-size="15" fill="#1F1D1A">
+    <circle cx="104" cy="1182" r="14" fill="#A67C2E"/><text x="104" y="1187" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1</text>
+    <text x="126" y="1187">Super Admin adds Surana + plan</text>
+    <line x1="372" y1="1182" x2="396" y2="1182" stroke="#A67C2E" stroke-width="2" marker-end="url(#arrGold)"/>
+    <circle cx="420" cy="1182" r="14" fill="#A67C2E"/><text x="420" y="1187" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2</text>
+    <text x="442" y="1187">Owner adds branches, products, stock</text>
+    <line x1="720" y1="1182" x2="744" y2="1182" stroke="#A67C2E" stroke-width="2" marker-end="url(#arrGold)"/>
+    <circle cx="768" cy="1182" r="14" fill="#A67C2E"/><text x="768" y="1187" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3</text>
+    <text x="790" y="1187">surana.com verified &amp; live</text>
+    <line x1="984" y1="1182" x2="1008" y2="1182" stroke="#A67C2E" stroke-width="2" marker-end="url(#arrGold)"/>
+    <circle cx="1032" cy="1182" r="14" fill="#A67C2E"/><text x="1032" y="1187" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4</text>
+    <text x="1054" y="1187">Retailer picks Mumbai, enquires</text>
+    <line x1="1290" y1="1182" x2="1314" y2="1182" stroke="#A67C2E" stroke-width="2" marker-end="url(#arrGold)"/>
+    <circle cx="1338" cy="1182" r="14" fill="#1F7A4D"/><text x="1338" y="1187" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">5</text>
+    <text x="1360" y="1187">Mumbai gets WhatsApp + admin entry</text>
+  </g>
+</svg>

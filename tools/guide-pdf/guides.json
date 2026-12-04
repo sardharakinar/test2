@@ -1,0 +1,17 @@
+{
+  "title": "JewelleryHub Guides",
+  "subtitle": "How the platform works for every user — Super Admin, wholesaler owner, central admin, branch teams and retailers — plus the original project requirements.",
+  "output": "docs/JewelleryHub-Guides.pdf",
+  "guides": [
+    { "title": "How JewelleryHub works", "audience": "Everyone", "image": "docs/images/how-it-works-users.png" },
+    { "title": "Super Admin guide", "audience": "Platform owner", "image": "docs/images/super-admin-guide.png" },
+    { "title": "Owner guide", "audience": "Wholesaler owner", "image": "docs/images/owner-guide.png" },
+    { "title": "Central Admin guide", "audience": "Central admin", "image": "docs/images/central-admin-guide.png" },
+    { "title": "Branch guide", "audience": "Branch manager & staff", "image": "docs/images/branch-guide.png" },
+    { "title": "Shopping guide", "audience": "Retailers (customers)", "image": "docs/images/retailer-guide.png" },
+    { "title": "System overview (technical)", "audience": "Developers", "image": "docs/images/system-overview.png" }
+  ],
+  "appendix": [
+    { "title": "Original requirements (project prompts)", "audience": "Reference", "file": "docs/original-requirements.md" }
+  ]
+}

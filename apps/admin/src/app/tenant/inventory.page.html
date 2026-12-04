@@ -1,0 +1,160 @@
+<div class="jh-page">
+  <jh-page-header eyebrow="Operations" title="Inventory" subtitle="Stock is tracked per branch and per variant. Every change is recorded in the stock history.">
+    @if (session.can(p.TRANSFER_REQUEST)) {<button mat-flat-button (click)="newTransfer()"><mat-icon>swap_horiz</mat-icon> New transfer</button>}
+  </jh-page-header>
+  <mat-tab-group animationDuration="0" [mat-stretch-tabs]="false" (selectedIndexChange)="onTab($event)">
+    <mat-tab label="Branch stock">
+      <div class="jh-filters jh-mt">
+        <mat-form-field><mat-label>Branch</mat-label>
+          <mat-select [(ngModel)]="branchId" (selectionChange)="loadStock(1)">@for (b of branches(); track b.id) {<mat-option [value]="b.id">{{ b.name }}@if (b.isActive === false) { (inactive)}</mat-option>}</mat-select>
+        </mat-form-field>
+        <mat-form-field><mat-label>Search product, code or SKU</mat-label><input matInput [(ngModel)]="search" (keyup.enter)="loadStock(1)" /></mat-form-field>
+        <mat-button-toggle-group [(ngModel)]="stock" (change)="loadStock(1)">
+          <mat-button-toggle value="">All</mat-button-toggle><mat-button-toggle value="in">In stock</mat-button-toggle><mat-button-toggle value="low">Low</mat-button-toggle><mat-button-toggle value="out">Out</mat-button-toggle>
+        </mat-button-toggle-group>
+        <span class="jh-spacer"></span>
+        @if (dirtyOverrides().size) {<button mat-flat-button (click)="saveOverrides()"><mat-icon>save</mat-icon> Save {{ dirtyOverrides().size }} branch prices</button>}
+      </div>
+      <div class="jh-card flush">
+        @if (stockLoading()) {<mat-progress-bar mode="indeterminate" />}
+        @if (stockData(); as d) {
+          @if (d.items.length === 0) {
+            <jh-empty icon="inventory_2" title="Nothing matches" text="Try a different filter or branch." />
+          } @else {
+            <div class="jh-table-wrap"><table class="jh-table">
+              <tr><th>Product</th><th>Variant</th><th>Qty</th><th>Status</th><th>Central price</th><th>{{ d.branch.name }} price</th><th>Effective</th><th>Shown</th><th></th></tr>
+              @for (x of d.items; track x.variantId) {
+                <tr>
+                  <td><a class="jh-link" [routerLink]="['/app/products', x.productId]">{{ x.productName }}</a><div class="jh-subtle jh-mono">{{ x.productCode }} @if (x.productStatus !== 'PUBLISHED') {· {{ x.productStatus | label }}}</div></td>
+                  <td>{{ x.variantTitle }}<div class="jh-subtle jh-mono">{{ x.sku }}</div></td>
+                  <td class="jh-strong">{{ x.quantity }}</td>
+                  <td><jh-chip [status]="x.stockStatus" /></td>
+                  <td>{{ x.centralPrice | inr: 'On request' }}</td>
+                  <td><input class="price-in" type="number" [(ngModel)]="overrides[x.variantId]" (ngModelChange)="markOverride(x.variantId)" placeholder="Central" [disabled]="!session.can(p.PRICING_MANAGE)" /></td>
+                  <td>{{ x.effectivePrice | inr: 'On request' }}</td>
+                  <td>@if (x.isVisible) {<mat-icon class="jh-muted" style="font-size:18px">visibility</mat-icon>} @else {<mat-icon matTooltip="Hidden at this branch" style="font-size:18px;color:var(--jh-color-warning)">visibility_off</mat-icon>}</td>
+                  <td class="jh-right">@if (session.can(p.INVENTORY_ADJUST)) {<button mat-stroked-button (click)="adjust(x)">Adjust</button>}</td>
+                </tr>
+              }
+            </table></div>
+            <mat-paginator [length]="d.total" [pageIndex]="d.page - 1" [pageSize]="d.pageSize" [pageSizeOptions]="[25, 50, 100, 200]" (page)="stockPage($event)" />
+          }
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="All branches overview">
+      <div class="jh-filters jh-mt"><mat-form-field><mat-label>Search</mat-label><input matInput [(ngModel)]="matrixSearch" (keyup.enter)="loadMatrix()" /></mat-form-field></div>
+      <div class="jh-card flush">
+        @if (!matrix()) { <jh-loading /> } @else {
+          <div class="jh-table-wrap"><table class="jh-table">
+            <tr><th>Product</th>@for (b of matrix().branches; track b.id) {<th class="jh-right">{{ b.name }}</th>}<th class="jh-right">Total</th></tr>
+            @for (r of matrix().items; track r.id) {
+              <tr>
+                <td><a class="jh-link" [routerLink]="['/app/products', r.id]">{{ r.name }}</a><div class="jh-subtle jh-mono">{{ r.code }}</div></td>
+                @for (b of matrix().branches; track b.id) {<td class="jh-right" [style.color]="matrixValue(r, b.id) <= 0 ? 'var(--jh-color-error)' : null">{{ matrixValue(r, b.id) }}</td>}
+                <td class="jh-right jh-strong">{{ r.total }}</td>
+              </tr>
+            }
+          </table></div>
+          <mat-paginator [length]="matrix().total" [pageIndex]="matrix().page - 1" [pageSize]="matrix().pageSize" (page)="loadMatrix($event.pageIndex + 1)" />
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Stock history">
+      <div class="jh-filters jh-mt">
+        <mat-form-field><mat-label>Branch</mat-label>
+          <mat-select [(ngModel)]="historyBranch" (selectionChange)="loadHistory()">
+            <mat-option [value]="''">All my branches</mat-option>
+            @for (b of branches(); track b.id) {<mat-option [value]="b.id">{{ b.name }}</mat-option>}
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="jh-card flush">
+        @if (!history()) { <jh-loading /> } @else {
+          <div class="jh-table-wrap"><table class="jh-table">
+            <tr><th>When</th><th>Branch</th><th>Product</th><th>Type</th><th class="jh-right">Change</th><th class="jh-right">After</th><th>Reason</th><th>By</th></tr>
+            @for (h of history().items; track h.id) {
+              <tr>
+                <td class="jh-nowrap">{{ h.createdAt | date: 'd MMM, HH:mm' }}</td>
+                <td>{{ h.branch.name }}</td>
+                <td>{{ h.product.name }}<div class="jh-subtle jh-mono">{{ h.variant.sku }}</div></td>
+                <td><jh-chip [label]="h.type | label" [tone]="h.type.startsWith('TRANSFER') ? 'info' : 'neutral'" /></td>
+                <td class="jh-right" [class.chg-pos]="h.quantityChange > 0" [class.chg-neg]="h.quantityChange < 0">{{ h.quantityChange > 0 ? '+' : '' }}{{ h.quantityChange }}</td>
+                <td class="jh-right">{{ h.quantityAfter }}</td>
+                <td class="jh-muted">{{ h.reason ?? '' }}@if (h.transfer) { <span class="jh-mono">{{ h.transfer.reference }}</span>}</td>
+                <td>{{ h.user?.name ?? '—' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8" class="jh-muted">No stock movements yet.</td></tr>
+            }
+          </table></div>
+          <mat-paginator [length]="history().total" [pageIndex]="history().page - 1" [pageSize]="history().pageSize" (page)="loadHistory($event.pageIndex + 1)" />
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Low stock">
+      <div class="jh-card flush jh-mt">
+        @if (!low()) { <jh-loading /> } @else {
+          @if (lowError()) {
+            <div class="jh-banner gold" style="margin:16px"><mat-icon>workspace_premium</mat-icon><span>{{ lowError() }}</span><span class="jh-spacer"></span><a mat-stroked-button routerLink="/app/subscription">View plans</a></div>
+          } @else if (low()!.length === 0) {
+            <jh-empty icon="check_circle" title="All stocked up" text="No published product is below its low-stock threshold." />
+          } @else {
+            <div class="jh-table-wrap"><table class="jh-table">
+              <tr><th>Branch</th><th>Product</th><th>Variant</th><th class="jh-right">Qty</th><th class="jh-right">Alert at</th><th>Status</th><th></th></tr>
+              @for (r of low(); track r.branchId + r.variantId) {
+                <tr>
+                  <td>{{ r.branchName }}</td>
+                  <td><a class="jh-link" [routerLink]="['/app/products', r.productId]">{{ r.productName }}</a><div class="jh-subtle jh-mono">{{ r.productCode }}</div></td>
+                  <td>{{ r.variantTitle }}<div class="jh-subtle jh-mono">{{ r.sku }}</div></td>
+                  <td class="jh-right jh-strong">{{ r.quantity }}</td><td class="jh-right">{{ r.threshold }}</td>
+                  <td><jh-chip [status]="r.status" /></td>
+                  <td class="jh-right">@if (session.can(p.INVENTORY_ADJUST)) {<button mat-stroked-button (click)="branchId = r.branchId; adjust({ variantId: r.variantId, productName: r.productName, variantTitle: r.variantTitle, sku: r.sku, quantity: r.quantity })" >Restock</button>}</td>
+                </tr>
+              }
+            </table></div>
+          }
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Transfers">
+      <div class="jh-filters jh-mt">
+        <mat-button-toggle-group [(ngModel)]="transferStatus" (change)="loadTransfers()">
+          <mat-button-toggle value="">All</mat-button-toggle><mat-button-toggle value="REQUESTED">Pending</mat-button-toggle><mat-button-toggle value="COMPLETED">Completed</mat-button-toggle><mat-button-toggle value="REJECTED">Rejected</mat-button-toggle><mat-button-toggle value="CANCELLED">Cancelled</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+      @if (transferError()) {<div class="jh-banner gold jh-mb"><mat-icon>workspace_premium</mat-icon> {{ transferError() }}</div>}
+      <div class="jh-card flush">
+        @if (!transfers()) { <jh-loading /> } @else {
+          <div class="jh-table-wrap"><table class="jh-table">
+            <tr><th>Reference</th><th>From → To</th><th>Items</th><th>Status</th><th>Requested</th><th>Decision</th><th></th></tr>
+            @for (t of transfers().items; track t.id) {
+              <tr>
+                <td class="jh-mono jh-strong">{{ t.reference }}<div class="jh-subtle" style="font-family:var(--jh-font-body)">{{ t.note ?? '' }}</div></td>
+                <td class="jh-nowrap">{{ t.fromBranch.name }} → {{ t.toBranch.name }}</td>
+                <td>@for (i of t.items; track i.id) {<div>{{ i.product.name }} <span class="jh-subtle">{{ i.variant.title }}</span> × <b>{{ i.quantity }}</b></div>}</td>
+                <td><jh-chip [status]="t.status" /></td>
+                <td>{{ t.requestedBy?.name ?? '—' }}<div class="jh-subtle">{{ t.createdAt | ago }}</div></td>
+                <td>@if (t.decidedBy) {{{ t.decidedBy.name }}<div class="jh-subtle">{{ t.decidedAt | ago }}@if (t.decisionNote) { · {{ t.decisionNote }}}</div>}</td>
+                <td class="jh-right jh-nowrap">
+                  @if (canDecide(t)) {
+                    <button mat-flat-button (click)="decide(t, 'approve')">Approve</button>
+                    <button mat-button (click)="decide(t, 'reject')">Reject</button>
+                  }
+                  @if (canCancel(t)) {<button mat-button (click)="decide(t, 'cancel')">Cancel</button>}
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="jh-muted">No transfers.</td></tr>
+            }
+          </table></div>
+          <mat-paginator [length]="transfers().total" [pageIndex]="transfers().page - 1" [pageSize]="transfers().pageSize" (page)="loadTransfers($event.pageIndex + 1)" />
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

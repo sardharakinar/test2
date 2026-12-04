@@ -1,0 +1,6 @@
+{
+  "name": "@jewelryhub/guide-pdf",
+  "private": true,
+  "scripts": { "build": "node build.cjs" },
+  "dependencies": { "pdfkit": "^0.17.2" }
+}

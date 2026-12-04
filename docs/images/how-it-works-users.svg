@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1010" viewBox="0 0 1800 1010" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2B49A"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A4D"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F1D1A" flood-opacity="0.08"/></filter>
+</defs>
+<rect width="1800" height="1010" fill="#FAF7F2"/>
+<text x="60" y="72" font-family="Georgia, serif" font-size="42" fill="#1F1D1A">How JewelleryHub works — a simple guide</text>
+<text x="60" y="108" font-size="19" fill="#6B645A">Who does what, step by step. Your own jewellery website, your branches, your stock — and customers who reach you on WhatsApp.</text>
+<rect x="60" y="150" width="1680" height="152" rx="20" fill="#F4EFE6"/>
+<g filter="url(#sh)"><rect x="76" y="170" width="264" height="112" rx="16" fill="#1F1D1A" stroke="#E7DFD1"/></g>
+<rect x="76" y="170" width="8" height="112" rx="4" fill="#D9B25A"/>
+<text x="102" y="212" font-family="Georgia, serif" font-size="23" fill="#FAF7F2">JewelleryHub team</text>
+<text x="102" y="242" font-size="15" fill="#A99F8E">Sets up your business</text>
+<g filter="url(#sh)"><rect x="360" y="170" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="388" cy="202" r="15" fill="#1F1D1A"/><text x="388" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="412" y="208" font-size="17" font-weight="600" fill="#1F1D1A">Create your account</text>
+<text x="378" y="242" font-size="14.5" fill="#6B645A">Business name and owner</text>
+<text x="378" y="261" font-size="14.5" fill="#6B645A">login</text>
+<line x1="578" y1="226.0" x2="590" y2="226.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="593" y="170" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="621" cy="202" r="15" fill="#1F1D1A"/><text x="621" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="645" y="208" font-size="17" font-weight="600" fill="#1F1D1A">Choose a plan</text>
+<text x="611" y="242" font-size="14.5" fill="#6B645A">Starter, Professional or</text>
+<text x="611" y="261" font-size="14.5" fill="#6B645A">Premium</text>
+<line x1="811" y1="226.0" x2="823" y2="226.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="826" y="170" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="854" cy="202" r="15" fill="#1F1D1A"/><text x="854" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="878" y="208" font-size="17" font-weight="600" fill="#1F1D1A">Connect website</text>
+<text x="844" y="242" font-size="14.5" fill="#6B645A">Your own address, e.g.</text>
+<text x="844" y="261" font-size="14.5" fill="#6B645A">surana.com</text>
+<line x1="1044" y1="226.0" x2="1056" y2="226.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1059" y="170" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1087" cy="202" r="15" fill="#1F1D1A"/><text x="1087" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="1111" y="208" font-size="17" font-weight="600" fill="#1F1D1A">Ongoing support</text>
+<text x="1077" y="242" font-size="14.5" fill="#6B645A">Plan upgrades and</text>
+<text x="1077" y="261" font-size="14.5" fill="#6B645A">payments</text>
+<rect x="60" y="320" width="1680" height="152" rx="20" fill="#F8F3EA"/>
+<g filter="url(#sh)"><rect x="76" y="340" width="264" height="112" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="340" width="8" height="112" rx="4" fill="#A67C2E"/>
+<text x="102" y="382" font-family="Georgia, serif" font-size="23" fill="#1F1D1A">Business owner</text>
+<text x="102" y="412" font-size="15" fill="#6B645A">Runs the whole business</text>
+<g filter="url(#sh)"><rect x="360" y="340" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="388" cy="372" r="15" fill="#A67C2E"/><text x="388" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="412" y="378" font-size="17" font-weight="600" fill="#1F1D1A">Sign in</text>
+<text x="378" y="412" font-size="14.5" fill="#6B645A">From any computer or</text>
+<text x="378" y="431" font-size="14.5" fill="#6B645A">phone</text>
+<line x1="578" y1="396.0" x2="590" y2="396.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="593" y="340" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="621" cy="372" r="15" fill="#A67C2E"/><text x="621" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="645" y="378" font-size="17" font-weight="600" fill="#1F1D1A">Add your branches</text>
+<text x="611" y="412" font-size="14.5" fill="#6B645A">Surat, Mumbai,</text>
+<text x="611" y="431" font-size="14.5" fill="#6B645A">Ahmedabad…</text>
+<line x1="811" y1="396.0" x2="823" y2="396.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="826" y="340" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="854" cy="372" r="15" fill="#A67C2E"/><text x="854" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="878" y="378" font-size="17" font-weight="600" fill="#1F1D1A">Add products</text>
+<text x="844" y="412" font-size="14.5" fill="#6B645A">Photos, sizes, purity,</text>
+<text x="844" y="431" font-size="14.5" fill="#6B645A">price</text>
+<line x1="1044" y1="396.0" x2="1056" y2="396.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1059" y="340" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1087" cy="372" r="15" fill="#A67C2E"/><text x="1087" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="1111" y="378" font-size="17" font-weight="600" fill="#1F1D1A">Stock per branch</text>
+<text x="1077" y="412" font-size="14.5" fill="#6B645A">Each branch: own qty &amp;</text>
+<text x="1077" y="431" font-size="14.5" fill="#6B645A">price</text>
+<line x1="1277" y1="396.0" x2="1289" y2="396.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1292" y="340" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1320" cy="372" r="15" fill="#A67C2E"/><text x="1320" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">5</text>
+<text x="1344" y="378" font-size="17" font-weight="600" fill="#1F1D1A">Add your team</text>
+<text x="1310" y="412" font-size="14.5" fill="#6B645A">Managers and staff</text>
+<text x="1310" y="431" font-size="14.5" fill="#6B645A">logins</text>
+<line x1="1510" y1="396.0" x2="1522" y2="396.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1525" y="340" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1553" cy="372" r="15" fill="#A67C2E"/><text x="1553" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">6</text>
+<text x="1577" y="378" font-size="17" font-weight="600" fill="#1F1D1A">Share catalogues</text>
+<text x="1543" y="412" font-size="14.5" fill="#6B645A">Send a link or PDF on</text>
+<text x="1543" y="431" font-size="14.5" fill="#6B645A">WhatsApp</text>
+<rect x="60" y="490" width="1680" height="152" rx="20" fill="#F4EFE6"/>
+<g filter="url(#sh)"><rect x="76" y="510" width="264" height="112" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="510" width="8" height="112" rx="4" fill="#A67C2E"/>
+<text x="102" y="542" font-family="Georgia, serif" font-size="23" fill="#1F1D1A">Branch manager &amp;</text>
+<text x="102" y="568" font-family="Georgia, serif" font-size="23" fill="#1F1D1A">staff</text>
+<text x="102" y="600" font-size="15" fill="#6B645A">Look after one branch</text>
+<g filter="url(#sh)"><rect x="360" y="510" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="388" cy="542" r="15" fill="#A67C2E"/><text x="388" y="547" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="412" y="548" font-size="17" font-weight="600" fill="#1F1D1A">Sign in</text>
+<text x="378" y="582" font-size="14.5" fill="#6B645A">See only your own branch</text>
+<line x1="578" y1="566.0" x2="590" y2="566.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="593" y="510" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="621" cy="542" r="15" fill="#A67C2E"/><text x="621" y="547" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="645" y="548" font-size="17" font-weight="600" fill="#1F1D1A">Update stock</text>
+<text x="611" y="582" font-size="14.5" fill="#6B645A">Add, reduce or correct</text>
+<line x1="811" y1="566.0" x2="823" y2="566.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="826" y="510" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="854" cy="542" r="15" fill="#A67C2E"/><text x="854" y="547" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="878" y="548" font-size="17" font-weight="600" fill="#1F1D1A">Move stock</text>
+<text x="844" y="582" font-size="14.5" fill="#6B645A">Ask another branch to</text>
+<text x="844" y="601" font-size="14.5" fill="#6B645A">send</text>
+<line x1="1044" y1="566.0" x2="1056" y2="566.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1059" y="510" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1087" cy="542" r="15" fill="#A67C2E"/><text x="1087" y="547" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="1111" y="548" font-size="17" font-weight="600" fill="#1F1D1A">Answer enquiries</text>
+<text x="1077" y="582" font-size="14.5" fill="#6B645A">Mark contacted or</text>
+<text x="1077" y="601" font-size="14.5" fill="#6B645A">converted</text>
+<rect x="60" y="660" width="1680" height="152" rx="20" fill="#F8F3EA"/>
+<g filter="url(#sh)"><rect x="76" y="680" width="264" height="112" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="76" y="680" width="8" height="112" rx="4" fill="#A67C2E"/>
+<text x="102" y="712" font-family="Georgia, serif" font-size="23" fill="#1F1D1A">Retailer (your</text>
+<text x="102" y="738" font-family="Georgia, serif" font-size="23" fill="#1F1D1A">customer)</text>
+<text x="102" y="770" font-size="15" fill="#6B645A">Shops your collection</text>
+<g filter="url(#sh)"><rect x="360" y="680" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="388" cy="712" r="15" fill="#A67C2E"/><text x="388" y="717" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="412" y="718" font-size="17" font-weight="600" fill="#1F1D1A">Open your website</text>
+<text x="378" y="752" font-size="14.5" fill="#6B645A">No sign-up needed</text>
+<line x1="578" y1="736.0" x2="590" y2="736.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="593" y="680" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="621" cy="712" r="15" fill="#A67C2E"/><text x="621" y="717" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="645" y="718" font-size="17" font-weight="600" fill="#1F1D1A">Choose a branch</text>
+<text x="611" y="752" font-size="14.5" fill="#6B645A">Nearest showroom</text>
+<line x1="811" y1="736.0" x2="823" y2="736.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="826" y="680" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="854" cy="712" r="15" fill="#A67C2E"/><text x="854" y="717" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="878" y="718" font-size="17" font-weight="600" fill="#1F1D1A">Browse designs</text>
+<text x="844" y="752" font-size="14.5" fill="#6B645A">Real stock &amp; price there</text>
+<line x1="1044" y1="736.0" x2="1056" y2="736.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1059" y="680" width="215" height="112" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<circle cx="1087" cy="712" r="15" fill="#A67C2E"/><text x="1087" y="717" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="1111" y="718" font-size="17" font-weight="600" fill="#1F1D1A">Add to enquiry</text>
+<text x="1077" y="752" font-size="14.5" fill="#6B645A">Choose size and quantity</text>
+<line x1="1277" y1="736.0" x2="1289" y2="736.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1292" y="680" width="215" height="112" rx="14" fill="#E5F2EC" stroke="#1F7A4D"/></g>
+<circle cx="1320" cy="712" r="15" fill="#1F7A4D"/><text x="1320" y="717" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">5</text>
+<text x="1344" y="718" font-size="17" font-weight="600" fill="#1F7A4D">Send on WhatsApp</text>
+<text x="1310" y="752" font-size="14.5" fill="#2E5D47">Goes to that branch&#x27;s</text>
+<text x="1310" y="771" font-size="14.5" fill="#2E5D47">number</text>
+<line x1="1510" y1="736.0" x2="1522" y2="736.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1525" y="680" width="215" height="112" rx="14" fill="#E5F2EC" stroke="#1F7A4D"/></g>
+<circle cx="1553" cy="712" r="15" fill="#1F7A4D"/><text x="1553" y="717" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">6</text>
+<text x="1577" y="718" font-size="17" font-weight="600" fill="#1F7A4D">Branch replies</text>
+<text x="1543" y="752" font-size="14.5" fill="#2E5D47">You close the deal</text>
+<text x="1543" y="771" font-size="14.5" fill="#2E5D47">directly</text>
+<path d="M1399.5,680 C1399.5,640 1226.5,662 1186.5,626" fill="none" stroke="#1F7A4D" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ag)"/>
+<rect x="1142" y="644" width="170" height="28" rx="14" fill="#1F7A4D"/><text x="1227" y="663" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">enquiry arrives</text>
+<text x="60" y="844" font-size="14" fill="#A67C2E" letter-spacing="3">GOOD TO KNOW</text>
+<g filter="url(#sh)"><rect x="60" y="860" width="402" height="96" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="60" y="860" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="82" y="902" font-size="18" font-weight="600" fill="#1F1D1A">Every branch is separate</text>
+<text x="82" y="930" font-size="15" fill="#6B645A">Own stock, own price, own WhatsApp number</text>
+<g filter="url(#sh)"><rect x="486" y="860" width="402" height="96" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="486" y="860" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="508" y="902" font-size="18" font-weight="600" fill="#1F1D1A">Staff see only their branch</text>
+<text x="508" y="930" font-size="15" fill="#6B645A">Owners and central admins see everything</text>
+<g filter="url(#sh)"><rect x="912" y="860" width="402" height="96" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="912" y="860" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="934" y="902" font-size="18" font-weight="600" fill="#1F1D1A">No online payment</text>
+<text x="934" y="930" font-size="15" fill="#6B645A">Customers enquire; you deal with them directly</text>
+<g filter="url(#sh)"><rect x="1338" y="860" width="402" height="96" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
+<rect x="1338" y="860" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="1360" y="902" font-size="18" font-weight="600" fill="#1F1D1A">Your data is private</text>
+<text x="1360" y="930" font-size="15" fill="#6B645A">Other businesses on JewelleryHub never see it</text>
+</svg>

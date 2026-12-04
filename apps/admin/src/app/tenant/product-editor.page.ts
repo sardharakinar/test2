@@ -1,0 +1,377 @@
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { firstValueFrom } from 'rxjs';
+import { KIT } from '../shared/kit';
+import { Api } from '../core/api.service';
+import { Notify } from '../core/notify.service';
+import { Session } from '../core/session.service';
+import { Confirm } from '../shared/dialogs';
+import { Uploader, ACCEPT } from '../shared/upload.service';
+import { StockAdjustDialog } from '../shared/stock-adjust.dialog';
+import { P } from '../core/models';
+
+interface VariantRow {
+  id?: string;
+  sku: string;
+  title?: string;
+  attributes: Record<string, string>;
+  price: number | null;
+  weight: number | null;
+  isActive: boolean;
+  imageMediaId?: string | null;
+}
+
+@Component({
+  selector: 'jh-product-editor',
+  imports: [KIT],
+  templateUrl: './product-editor.page.html',
+  styles: [`.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.media{border:1px solid var(--jh-color-border);border-radius:var(--jh-radius-md);overflow:hidden;background:var(--jh-color-surface)}.media img,.media video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--jh-color-surface-muted)}.media.hidden img{opacity:.4}.media-bar{display:flex;align-items:center;padding:2px 4px}.media input{border:0;border-top:1px solid var(--jh-color-border);width:100%;padding:6px 8px;font:inherit;font-size:12px;background:transparent}.attr{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center}.vgrid input{width:100%;border:1px solid var(--jh-color-border);border-radius:6px;padding:6px 8px;font:inherit;background:var(--jh-color-white)}.vgrid td{padding:6px 8px}.stockcell{display:flex;align-items:center;gap:4px}.price-in{width:110px!important}.drop{border:2px dashed var(--jh-color-border-strong);border-radius:var(--jh-radius-lg);padding:24px;text-align:center;color:var(--jh-color-text-muted);cursor:pointer}.drop:hover{border-color:var(--jh-color-accent);background:var(--jh-color-accent-soft)}`],
+})
+export class ProductEditorPage implements OnInit {
+  id = input<string>();
+  private api = inject(Api);
+  private notify = inject(Notify);
+  private router = inject(Router);
+  private confirm = inject(Confirm);
+  private uploader = inject(Uploader);
+  private dialog = inject(MatDialog);
+  private fb = inject(FormBuilder);
+  session = inject(Session);
+  p = P;
+  accept = ACCEPT.media;
+
+  product = signal<any>(null);
+  categories = signal<any[]>([]);
+  loading = signal(false);
+  saving = signal(false);
+  uploading = signal<{ name: string; pct: number }[]>([]);
+  isNew = computed(() => !this.id());
+  canEdit = computed(() => this.session.can(P.PRODUCTS_MANAGE));
+
+  form = this.fb.nonNullable.group({
+    code: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9._/-]{2,40}$/)]],
+    name: ['', [Validators.required, Validators.minLength(2)]],
+    slug: [''],
+    categoryId: [null as string | null],
+    description: [''],
+    basePrice: [null as number | null],
+    material: [''],
+    purity: [''],
+    grossWeight: [null as number | null],
+    status: ['DRAFT' as 'DRAFT' | 'PUBLISHED' | 'ARCHIVED'],
+    isFeatured: [false],
+    tags: [''],
+    seoTitle: [''],
+    seoDescription: [''],
+    specifications: this.fb.array<FormGroup>([]),
+  });
+  attrs = signal<{ name: string; values: string }[]>([]);
+  variants = signal<VariantRow[]>([]);
+  variantsDirty = signal(false);
+  overrideDraft: Record<string, number | null> = {};
+
+  get specs() {
+    return this.form.controls.specifications as FormArray<FormGroup>;
+  }
+
+  async ngOnInit() {
+    this.categories.set(await firstValueFrom(this.api.get('/api/admin/categories')).catch(() => []));
+    if (!this.canEdit()) this.form.disable();
+    if (this.id()) await this.load();
+    else {
+      this.addSpec('Metal', '');
+      this.addSpec('Purity', '');
+    }
+  }
+
+  async load() {
+    this.loading.set(true);
+    try {
+      const p = await firstValueFrom(this.api.get(`/api/admin/products/${this.id()}`));
+      this.product.set(p);
+      this.form.patchValue({
+        code: p.code,
+        name: p.name,
+        slug: p.slug,
+        categoryId: p.categoryId,
+        description: p.description ?? '',
+        basePrice: p.basePrice,
+        material: p.material ?? '',
+        purity: p.purity ?? '',
+        grossWeight: p.grossWeight,
+        status: p.status,
+        isFeatured: p.isFeatured,
+        tags: (p.tags ?? []).join(', '),
+        seoTitle: p.seoTitle ?? '',
+        seoDescription: p.seoDescription ?? '',
+      });
+      this.specs.clear();
+      for (const s of p.specifications ?? []) this.addSpec(s.label, s.value);
+      this.attrs.set((p.variantAttributes ?? []).map((a: any) => ({ name: a.name, values: a.values.join(', ') })));
+      this.variants.set(p.variants.filter((v: any) => v.isActive || true).map((v: any) => ({ id: v.id, sku: v.sku, title: v.title, attributes: v.attributes ?? {}, price: v.price, weight: v.weight, isActive: v.isActive, imageMediaId: v.imageMediaId })));
+      this.variantsDirty.set(false);
+      this.form.markAsPristine();
+      this.overrideDraft = {};
+      for (const b of p.branches) for (const v of b.variants) this.overrideDraft[b.id + ':' + v.variantId] = v.overridePrice;
+    } catch (e) {
+      this.notify.error(e);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  addSpec(label = '', value = '') {
+    this.specs.push(this.fb.nonNullable.group({ label: [label], value: [value] }));
+    this.form.markAsDirty();
+  }
+
+  removeSpec(i: number) {
+    this.specs.removeAt(i);
+    this.form.markAsDirty();
+  }
+
+  addAttr() {
+    this.attrs.update((a) => [...a, { name: a.length === 0 ? 'Size' : '', values: '' }]);
+  }
+
+  removeAttr(i: number) {
+    this.attrs.update((a) => a.filter((_, k) => k !== i));
+  }
+
+  setAttr(i: number, key: 'name' | 'values', value: string) {
+    this.attrs.update((a) => a.map((x, k) => (k === i ? { ...x, [key]: value } : x)));
+  }
+
+  attrDefs() {
+    return this.attrs()
+      .map((a) => ({ name: a.name.trim(), values: [...new Set(a.values.split(',').map((v) => v.trim()).filter(Boolean))] }))
+      .filter((a) => a.name && a.values.length);
+  }
+
+  generateVariants() {
+    const defs = this.attrDefs();
+    const code = (this.form.value.code || 'SKU').toUpperCase();
+    if (!defs.length) {
+      const existing = this.variants()[0];
+      this.variants.set([{ id: existing?.id, sku: existing?.sku ?? code, attributes: {}, price: existing?.price ?? null, weight: existing?.weight ?? null, isActive: true }]);
+      this.variantsDirty.set(true);
+      return;
+    }
+    const combos = defs.reduce<Record<string, string>[]>((acc, d) => acc.flatMap((c) => d.values.map((v) => ({ ...c, [d.name]: v }))), [{}]);
+    const old = this.variants();
+    const key = (a: Record<string, string>) => defs.map((d) => a[d.name]).join('|');
+    this.variants.set(
+      combos.map((a) => {
+        const match = old.find((o) => key(o.attributes) === key(a));
+        return (
+          match ?? {
+            sku: `${code}-${Object.values(a).map((v) => v.replace(/[^A-Za-z0-9]/g, '')).join('-')}`.toUpperCase(),
+            attributes: a,
+            price: null,
+            weight: null,
+            isActive: true,
+          }
+        );
+      }),
+    );
+    this.variantsDirty.set(true);
+  }
+
+  updateVariant(i: number, key: keyof VariantRow, value: any) {
+    this.variants.update((vs) => vs.map((v, k) => (k === i ? { ...v, [key]: value } : v)));
+    this.variantsDirty.set(true);
+  }
+
+  variantLabel(v: VariantRow) {
+    const vals = Object.values(v.attributes ?? {});
+    return vals.length ? vals.join(' / ') : 'Standard';
+  }
+
+  private num(v: any) {
+    return v === null || v === undefined || v === '' ? null : Number(v);
+  }
+
+  private payload() {
+    const v = this.form.getRawValue();
+    return {
+      code: v.code.toUpperCase(),
+      name: v.name,
+      ...(v.slug ? { slug: v.slug } : {}),
+      categoryId: v.categoryId || null,
+      description: v.description || null,
+      basePrice: this.num(v.basePrice),
+      material: v.material || null,
+      purity: v.purity || null,
+      grossWeight: this.num(v.grossWeight),
+      status: v.status,
+      isFeatured: v.isFeatured,
+      tags: v.tags.split(',').map((t) => t.trim()).filter(Boolean),
+      seoTitle: v.seoTitle || null,
+      seoDescription: v.seoDescription || null,
+      specifications: v.specifications.filter((s: any) => s.label && s.value),
+    };
+  }
+
+  private variantPayload() {
+    return this.variants().map((v, i) => ({
+      ...(v.id ? { id: v.id } : {}),
+      sku: v.sku.toUpperCase(),
+      attributes: v.attributes,
+      price: this.num(v.price),
+      weight: this.num(v.weight),
+      isActive: v.isActive,
+      imageMediaId: v.imageMediaId ?? null,
+      sortOrder: i,
+    }));
+  }
+
+  async save() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.notify.info('Please complete the required fields');
+      return;
+    }
+    this.saving.set(true);
+    try {
+      if (this.isNew()) {
+        if (this.attrDefs().length && !this.variants().length) this.generateVariants();
+        const body = { ...this.payload(), variantAttributes: this.attrDefs(), ...(this.variants().length ? { variants: this.variantPayload() } : {}) };
+        const p = await firstValueFrom(this.api.post('/api/admin/products', body));
+        this.notify.success('Product created — now add images and branch stock');
+        this.router.navigate(['/app/products', p.id], { replaceUrl: true });
+        return;
+      }
+      if (this.form.dirty) {
+        await firstValueFrom(this.api.patch(`/api/admin/products/${this.id()}`, this.payload()));
+      }
+      if (this.variantsDirty()) {
+        await firstValueFrom(this.api.put(`/api/admin/products/${this.id()}/variants`, { variantAttributes: this.attrDefs(), variants: this.variantPayload() }));
+      }
+      this.notify.success('Product saved');
+      await this.load();
+    } catch (e) {
+      this.notify.error(e);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  async togglePublish() {
+    const publish = this.product().status !== 'PUBLISHED';
+    try {
+      await firstValueFrom(this.api.post(`/api/admin/products/${this.id()}/publish`, { publish }));
+      this.notify.success(publish ? 'Published to the storefront' : 'Moved to draft');
+      await this.load();
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
+  async remove() {
+    if (!(await this.confirm.ask({ title: 'Delete product?', message: 'It is removed from the storefront and catalogues. Stock history is kept for reports.', danger: true, confirmText: 'Delete' }))) return;
+    try {
+      await firstValueFrom(this.api.delete(`/api/admin/products/${this.id()}`));
+      this.notify.success('Product deleted');
+      this.router.navigate(['/app/products']);
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
+  async onFiles(ev: Event) {
+    const input = ev.target as HTMLInputElement;
+    const files = [...(input.files ?? [])];
+    input.value = '';
+    for (const f of files) {
+      this.uploading.update((u) => [...u, { name: f.name, pct: 0 }]);
+      try {
+        await this.uploader.upload(f, {
+          purpose: 'PRODUCT',
+          productId: this.id(),
+          altText: this.form.value.name,
+          onProgress: (pct) => this.uploading.update((u) => u.map((x) => (x.name === f.name ? { ...x, pct } : x))),
+        });
+      } catch (e) {
+        this.notify.error(e);
+      } finally {
+        this.uploading.update((u) => u.filter((x) => x.name !== f.name));
+      }
+    }
+    if (files.length) {
+      this.notify.success('Media uploaded');
+      await this.load();
+    }
+  }
+
+  async moveMedia(i: number, dir: -1 | 1) {
+    const list = [...this.product().media];
+    const j = i + dir;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    try {
+      await firstValueFrom(this.api.put(`/api/admin/products/${this.id()}/media-order`, { mediaIds: list.map((m: any) => m.id) }));
+      this.product.update((p) => ({ ...p, media: list }));
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
+  async updateMedia(m: any, patch: Record<string, unknown>) {
+    try {
+      const r = await firstValueFrom(this.api.patch(`/api/admin/media/${m.id}`, patch));
+      this.product.update((p) => ({ ...p, media: p.media.map((x: any) => (x.id === m.id ? r : x)) }));
+      if (patch['status']) this.notify.success(patch['status'] === 'HIDDEN' ? 'Hidden from storefront' : 'Visible on storefront');
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
+  async deleteMedia(m: any) {
+    if (!(await this.confirm.ask({ title: 'Delete this file?', message: 'It is permanently removed from storage.', danger: true, confirmText: 'Delete' }))) return;
+    try {
+      await firstValueFrom(this.api.delete(`/api/admin/media/${m.id}`));
+      this.product.update((p) => ({ ...p, media: p.media.filter((x: any) => x.id !== m.id) }));
+      this.notify.success('Deleted');
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
+  async setVisibility(branchId: string, isVisible: boolean) {
+    try {
+      const p = await firstValueFrom(this.api.put(`/api/admin/products/${this.id()}/branch-visibility`, { settings: [{ branchId, isVisible }] }));
+      this.product.set(p);
+      this.notify.success(isVisible ? 'Visible at this branch' : 'Hidden at this branch');
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
+  variantById(id: string) {
+    return this.product()?.variants.find((v: any) => v.id === id);
+  }
+
+  async adjust(b: any, bv: any) {
+    const v = this.variantById(bv.variantId);
+    const r = await firstValueFrom(
+      this.dialog.open(StockAdjustDialog, { width: '440px', data: { branchId: b.id, branchName: b.name, variantId: bv.variantId, label: `${this.product().name} · ${v?.title ?? ''} (${v?.sku})`, current: bv.quantity } }).afterClosed(),
+    );
+    if (r) await this.load();
+  }
+
+  async saveOverrides(b: any) {
+    const items = b.variants.map((bv: any) => {
+      const raw = this.overrideDraft[b.id + ':' + bv.variantId];
+      return { variantId: bv.variantId, price: raw === null || raw === undefined || String(raw) === '' ? null : Number(raw) };
+    });
+    try {
+      await firstValueFrom(this.api.put('/api/admin/pricing/overrides', { branchId: b.id, items }));
+      this.notify.success(`Prices saved for ${b.name}`);
+      await this.load();
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+}
