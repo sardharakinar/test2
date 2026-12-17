@@ -7,9 +7,10 @@ A multi-tenant SaaS for jewellery wholesalers. Each wholesaler gets a branded we
 | `apps/backend` | Node.js, Express 5, TypeScript, Prisma 7, PostgreSQL | http://localhost:4000 (docs: `/api/docs`) |
 | `apps/storefront` | Next.js 16, React, Tailwind CSS v4 | http://localhost:3000 |
 | `apps/admin` | Angular 21, Angular Material (Super Admin and Wholesaler areas) | http://localhost:4300 |
-| `packages/shared-config` | Design tokens → `tokens.css` (Next) and `_tokens.scss` (Angular) | `npm run tokens` |
 
-Each app has its own `package.json` and can be built and deployed on its own. **All guides in one PDF: [docs/JewelleryHub-Guides.pdf](docs/JewelleryHub-Guides.pdf)** (rebuild with `npm run guides:pdf`; includes the [original requirements](docs/original-requirements.md)).
+Each app has its own `package.json`, its own design tokens (colours, fonts, radius, shadows) and can be built and deployed on its own. **All guides in one PDF: [docs/JewelleryHub-Guides.pdf](docs/JewelleryHub-Guides.pdf)** (rebuild with `npm run guides:pdf`; includes the [original requirements](docs/original-requirements.md)).
+
+**Step-by-step local setup: [docs/run-locally.md](docs/run-locally.md)**
 
 More detail: [how it works (for users)](docs/how-it-works.md) · [Owner guide](docs/owner-guide.md) · [Central Admin guide](docs/central-admin-guide.md) · [Branch guide](docs/branch-guide.md) · [Retailer guide](docs/retailer-guide.md) · [Super Admin guide](docs/super-admin-guide.md) · [system overview (technical diagram)](docs/system-overview.md) · [testing checklist](docs/testing-checklist.md) · [architecture](docs/architecture.md) · [database](docs/database.md) · [API](docs/api.md) · [deployment and cost note](docs/deployment.md).
 

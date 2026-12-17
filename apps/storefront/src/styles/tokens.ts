@@ -1,4 +1,3 @@
-// Generated from packages/shared-config/tokens.json by build-tokens.mjs. Edit the JSON, then run: npm run tokens
 export const tokens = {
   "color": {
     "background": "#FAF7F2",

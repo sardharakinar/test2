@@ -86,4 +86,4 @@ The state machine is `PENDING_SETUP → PENDING_VERIFICATION | VERIFICATION_FAIL
 | Permissions in code, grants in DB | Permissions are part of the code contract. Per-person grants are data. |
 | Raw SQL for storefront listing | Branch price, stock, visibility, filters and sort in one indexed query, which scales to 10k products per tenant. |
 | `embedded-postgres` for local dev and tests | A real PostgreSQL 17 without Docker or system installs. Production uses Supabase. |
-| Design tokens in `packages/shared-config/tokens.json` | One source, generated into Tailwind (`tokens.css`) and Angular (`_tokens.scss`). Tenant colours override the CSS variables at runtime. |
+| Separate design tokens per app | The storefront owns `src/styles/tokens.css` (+ `tokens.ts`) and the admin owns `src/styles/_tokens.scss`. Nothing is shared, so each app's look can change on its own. Tenant colours override the storefront CSS variables at runtime. |

@@ -5,7 +5,7 @@ One Angular 21 app with two areas:
 - **Super Admin** (`/platform/...`): wholesalers, plans, subscriptions & payments, all domains, demo requests, activity log, and "Open admin" support mode.
 - **Wholesaler Admin** (`/app/...`): dashboard, products (variants, media, branch stock/prices/visibility, Excel import/export), categories, inventory (branch stock, all-branch overview, history, low stock, transfers), branches & reports, catalogues (share link, WhatsApp, PDF), enquiries, staff & permissions, domains (DNS setup and verification), settings, subscription, activity log.
 
-Standalone components, signals, Reactive Forms, Angular Material themed from `packages/shared-config/tokens.json`.
+Standalone components, signals, Reactive Forms, Angular Material themed from this app's own design tokens in `src/styles/_tokens.scss`.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ cd apps/admin && npm install && npm start  # terminal 3: http://localhost:4300
 
 `ng serve` uses `proxy.conf.json` to forward `/api` and `/media` to `http://localhost:4000`, so the auth cookies are same-origin. If you serve on a different port (for example `npx ng serve --port 4300` when 4200 is busy), add that origin to `CORS_ORIGINS` in `apps/backend/.env` — the API rejects state-changing requests from unknown origins.
 
-Design tokens: edit `packages/shared-config/tokens.json`, then run `node packages/shared-config/build-tokens.mjs` to regenerate `src/styles/_tokens.scss`.
+Design tokens (colours, fonts, radius, shadows) belong to this app only: edit `src/styles/_tokens.scss` directly. The browser theme colour is the `theme-color` meta tag in `src/index.html`.
 
 ## Environment
 

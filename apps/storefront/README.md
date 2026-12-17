@@ -11,7 +11,7 @@ npm run dev        # http://localhost:3000  (backend must run on :4000)
 npm run build && npm start
 ```
 
-Design tokens come from `packages/shared-config/tokens.json`. Regenerate `src/styles/tokens.css` with `node ../../packages/shared-config/build-tokens.mjs`.
+Design tokens (colours, fonts, radius, shadows) belong to this app only: edit `src/styles/tokens.css`. `src/styles/tokens.ts` holds the same values for TypeScript (for example the browser theme colour in `layout.tsx`), so keep the two files in step.
 
 ## Environment
 

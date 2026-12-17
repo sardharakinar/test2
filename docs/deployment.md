@@ -48,7 +48,7 @@ The apps are independent, so any of them can move to another host. The hosting-p
 ## 5. Storefront (Vercel)
 
 - Root directory `apps/storefront`.
-- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://jewelryhub.com`, `PLATFORM_HOSTS=jewelryhub.com,www.jewelryhub.com`, `NEXT_PUBLIC_MEDIA_HOSTS=media.jewelryhub.com`.
+- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://jewelryhub.com`, `PLATFORM_HOSTS=jewelryhub.com,www.jewelryhub.com`, `NEXT_PUBLIC_MEDIA_HOSTS=https://media.jewelryhub.com` (include `https://`).
 - Add `jewelryhub.com` and `www.jewelryhub.com` to the project.
 
 ## 6. Customer domains (Vercel adapter)
