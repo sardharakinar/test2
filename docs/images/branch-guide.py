@@ -16,11 +16,11 @@ a(f'<rect width="{W}" height="{H}" fill="#FAF7F2"/>')
 a(f'<rect x="0" y="0" width="{W}" height="150" fill="#1F1D1A"/>')
 a('<text x="60" y="70" font-family="Georgia, serif" font-size="42" fill="#FAF7F2">Branch guide — for managers and staff</text>')
 a('<text x="60" y="108" font-size="19" fill="#D8D0C1">How to run your branch every day: check enquiries, keep stock correct, share stock with other branches and serve customers.</text>')
-a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel → choose “Wholesaler” · you only ever see your own branch</text>')
+a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel · you only ever see your own branch</text>')
 
 lanes=[
  ("Start your day","Your branch at a glance",[
-   ("Sign in","Choose Wholesaler; you see only your own branch"),
+   ("Sign in","Your email and password; you see only your branch"),
    ("Dashboard","Your branch's enquiries, stock and alerts"),
    ("New enquiries","Who asked, for which pieces and sizes"),
    ("Low stock","Pieces that are running out at your branch"),

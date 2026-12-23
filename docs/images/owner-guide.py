@@ -16,7 +16,7 @@ a(f'<rect width="{W}" height="{H}" fill="#FAF7F2"/>')
 a(f'<rect x="0" y="0" width="{W}" height="150" fill="#1F1D1A"/>')
 a('<text x="60" y="70" font-family="Georgia, serif" font-size="42" fill="#FAF7F2">Owner guide — using your admin panel</text>')
 a('<text x="60" y="108" font-size="19" fill="#D8D0C1">For the business owner: set up once, add products, run your branches every day and share catalogues with retailers.</text>')
-a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel → choose “Wholesaler”</text>')
+a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel with your email and password</text>')
 
 lanes=[
  ("First day setup","Do this once",[

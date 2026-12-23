@@ -15,7 +15,7 @@ import { P } from '../core/models';
   selector: 'jh-inventory',
   imports: [KIT],
   templateUrl: './inventory.page.html',
-  styles: [`.price-in{width:110px;border:1px solid var(--jh-color-border);border-radius:6px;padding:6px 8px;font:inherit;background:var(--jh-color-white)}.chg-pos{color:var(--jh-color-success);font-weight:600}.chg-neg{color:var(--jh-color-error);font-weight:600}`],
+  styleUrl: './inventory.page.scss',
 })
 export class InventoryPage implements OnInit {
   private api = inject(Api);

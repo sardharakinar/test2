@@ -53,6 +53,11 @@ const schema = z.object({
   PLATFORM_HOSTS: list,
   STOREFRONT_PROXY_SECRET: z.string().optional().transform((v) => (v && v.length >= 24 ? v : undefined)),
   MAIL_FROM: z.string().default('JewelleryHub <no-reply@jewelryhub.com>'),
+  SUPER_ADMIN_LOGIN_KEY: z
+    .string()
+    .optional()
+    .transform((v) => v || undefined)
+    .refine((v) => !v || v.length >= 24, 'SUPER_ADMIN_LOGIN_KEY must be at least 24 characters'),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -66,6 +71,10 @@ const e = parsed.data;
 if (e.NODE_ENV === 'production') {
   if (e.ALLOW_LOCAL_DEMO_DOMAINS) {
     console.error('ALLOW_LOCAL_DEMO_DOMAINS must be false in production');
+    process.exit(1);
+  }
+  if (!e.SUPER_ADMIN_LOGIN_KEY) {
+    console.error('SUPER_ADMIN_LOGIN_KEY is required in production (at least 24 characters)');
     process.exit(1);
   }
   if (e.STORAGE_DRIVER === 'r2' && !(e.R2_ACCOUNT_ID && e.R2_ACCESS_KEY_ID && e.R2_SECRET_ACCESS_KEY && e.R2_BUCKET)) {

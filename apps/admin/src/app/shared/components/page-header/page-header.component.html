@@ -1,0 +1,12 @@
+<div class="jh-page-header">
+  <div>
+    @if (eyebrow()) {
+      <div class="jh-eyebrow">{{ eyebrow() }}</div>
+    }
+    <h1 class="jh-title">{{ title() }}</h1>
+    @if (subtitle()) {
+      <p class="jh-subtitle">{{ subtitle() }}</p>
+    }
+  </div>
+  <div class="jh-actions"><ng-content /></div>
+</div>

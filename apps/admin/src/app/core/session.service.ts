@@ -83,8 +83,8 @@ export class Session {
     this.branches.set(await firstValueFrom(this.api.get<BranchRef[]>('/api/admin/branches')));
   }
 
-  async login(email: string, password: string) {
-    const me = await firstValueFrom(this.api.post<Me>('/api/auth/login', { email, password }));
+  async login(email: string, password: string, adminKey?: string, remember = true) {
+    const me = await firstValueFrom(this.api.post<Me>('/api/auth/login', { email, password, remember, ...(adminKey ? { adminKey } : {}) }));
     this.me.set(me);
     this.loaded.set(true);
     this.context.set(null);

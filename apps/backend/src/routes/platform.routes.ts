@@ -1,5 +1,6 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import { platformController as c } from '../controllers/platform.controller';
+import { LOGIN_IMAGE_MAX_BYTES } from '../services/appearance.service';
 import { requireSuperAdmin } from '../middleware/authenticate';
 import { validate } from '../middleware/validate';
 import { idParam } from '../validators/common';
@@ -38,3 +39,6 @@ r.get('/payments', validate(pageQuery, 'query'), c.listPayments);
 r.get('/demo-requests', validate(pageQuery, 'query'), c.listDemoRequests);
 r.patch('/demo-requests/:id', pid, validate(demoRequestUpdateSchema), c.updateDemoRequest);
 r.get('/audit-logs', validate(pageQuery, 'query'), c.auditLogs);
+r.get('/appearance', c.getAppearance);
+r.put('/appearance/login-image', express.raw({ type: () => true, limit: LOGIN_IMAGE_MAX_BYTES + 1024 }), c.setLoginImage);
+r.delete('/appearance/login-image', c.removeLoginImage);

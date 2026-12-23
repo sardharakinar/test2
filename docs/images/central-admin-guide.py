@@ -16,11 +16,11 @@ a(f'<rect width="{W}" height="{H}" fill="#FAF7F2"/>')
 a(f'<rect x="0" y="0" width="{W}" height="150" fill="#1F1D1A"/>')
 a('<text x="60" y="70" font-family="Georgia, serif" font-size="42" fill="#FAF7F2">Central Admin guide — running all branches</text>')
 a('<text x="60" y="108" font-size="19" fill="#D8D0C1">For the person who runs the business with the owner: products, prices, stock and enquiries across every branch.</text>')
-a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel → choose “Wholesaler” · you see all branches</text>')
+a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel · you see all branches</text>')
 
 lanes=[
  ("See the whole business","All branches together",[
-   ("Sign in","Choose Wholesaler; you see every branch"),
+   ("Sign in","Your email and password; you see every branch"),
    ("Dashboard","Enquiries, stock and alerts for all branches"),
    ("Branch reports","Each branch side by side, plus the total"),
    ("Stock overview","Every product across every branch"),

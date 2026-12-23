@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { prisma } from '../lib/prisma';
 import { env } from '../config/env';
 import { AppError, badRequest, unauthorized } from '../lib/errors';
@@ -13,6 +14,15 @@ const LOCK_MINUTES = 15;
 const DUMMY_HASH = bcrypt.hashSync('not-a-real-password-0', 10);
 
 export const hashPassword = (plain: string) => bcrypt.hash(plain, 12);
+
+function superAdminKeyOk(given: string | undefined) {
+  const expected = env.SUPER_ADMIN_LOGIN_KEY;
+  if (!expected) return !env.isProd;
+  if (!given) return false;
+  const a = createHash('sha256').update(given).digest();
+  const b = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(a, b);
+}
 
 interface ClientInfo {
   ip?: string;
@@ -35,7 +45,7 @@ async function issueSession(user: { id: string; isSuperAdmin: boolean }, client:
 }
 
 export const authService = {
-  async login(email: string, password: string, client: ClientInfo) {
+  async login(email: string, password: string, client: ClientInfo, adminKey?: string) {
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
       await bcrypt.compare(password, DUMMY_HASH);
@@ -54,6 +64,9 @@ export const authService = {
           lockedUntil: failed >= MAX_FAILED ? new Date(Date.now() + LOCK_MINUTES * 60_000) : null,
         },
       });
+      throw unauthorized('Incorrect email or password.', 'INVALID_CREDENTIALS');
+    }
+    if (user.isSuperAdmin && !superAdminKeyOk(adminKey)) {
       throw unauthorized('Incorrect email or password.', 'INVALID_CREDENTIALS');
     }
     if (!user.isActive) throw unauthorized('This account has been deactivated.', 'ACCOUNT_DISABLED');

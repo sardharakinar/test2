@@ -187,6 +187,8 @@ Add this line to `C:\Windows\System32\drivers\etc\hosts` (open Notepad as Admini
 
 ### A8. Admin — Super Admin (`superadmin@jewelryhub.demo`)
 
+Sign in at `/super-admin/<SUPER_ADMIN_LOGIN_KEY>`. On the normal `/login` page, and with a wrong key, the same account must get "Incorrect email or password".
+
 | Action | Expected |
 |---|---|
 | Dashboard | Total / active wholesalers, branches, plan distribution, media usage, revenue, recent activity |

@@ -27,6 +27,7 @@ const PLATFORM_NAV: NavItem[] = [
   { label: 'Payments', icon: 'receipt_long', link: '/platform/payments' },
   { label: 'Domains', icon: 'language', link: '/platform/domains' },
   { label: 'Demo requests', icon: 'mark_email_unread', link: '/platform/demo-requests' },
+  { label: 'Login page', icon: 'wallpaper', link: '/platform/login-page' },
   { label: 'Activity log', icon: 'history', link: '/platform/audit' },
 ];
 

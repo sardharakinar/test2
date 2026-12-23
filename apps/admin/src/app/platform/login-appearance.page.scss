@@ -1,0 +1,18 @@
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.preview { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--jh-color-primary) center / cover no-repeat; border: 1px solid var(--jh-color-border); }
+.preview .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 13, 25, 0.3), rgba(11, 13, 25, 0) 35%, rgba(11, 13, 25, 0) 55%, rgba(11, 13, 25, 0.85)); }
+.preview .copy { position: absolute; left: 24px; right: 40%; bottom: 22px; color: #fff; }
+.preview .copy b { display: block; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.preview .copy span { font-size: 12px; opacity: 0.85; }
+.preview .form { position: absolute; top: 14px; right: 14px; bottom: 14px; width: 34%; border-radius: 10px; background: rgba(255, 255, 255, 0.96); padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; }
+.preview .form i { display: block; height: 10px; border-radius: 4px; background: var(--jh-color-surface-muted); }
+.preview .form i.btn { height: 18px; background: var(--jh-color-accent); margin-top: 6px; }
+.preview .form i.h { width: 60%; height: 12px; background: var(--jh-color-border-strong); }
+.tag { position: absolute; top: 14px; left: 14px; padding: 4px 10px; border-radius: 999px; font-size: 11px; color: #fff; background: rgba(0, 0, 0, 0.45); }
+.side h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.side p { margin: 0 0 14px; color: var(--jh-color-text-muted); }
+.side ul { margin: 0 0 18px; padding-left: 18px; color: var(--jh-color-text-muted); line-height: 1.8; }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.actions button { width: 100%; }
+.meta { margin-top: 14px; font-size: 12px; color: var(--jh-color-text-subtle); }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }

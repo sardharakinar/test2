@@ -7,7 +7,7 @@
 <rect x="0" y="0" width="1800" height="150" fill="#1F1D1A"/>
 <text x="60" y="70" font-family="Georgia, serif" font-size="42" fill="#FAF7F2">Branch guide — for managers and staff</text>
 <text x="60" y="108" font-size="19" fill="#D8D0C1">How to run your branch every day: check enquiries, keep stock correct, share stock with other branches and serve customers.</text>
-<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel → choose “Wholesaler” · you only ever see your own branch</text>
+<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel · you only ever see your own branch</text>
 <rect x="60" y="180" width="1680" height="168" rx="20" fill="#F4EFE6"/>
 <g filter="url(#sh)"><rect x="76" y="198" width="284" height="132" rx="16" fill="#FFFFFF" stroke="#E7DFD1"/></g>
 <rect x="76" y="198" width="8" height="132" rx="4" fill="#A67C2E"/>
@@ -16,8 +16,8 @@
 <g filter="url(#sh)"><rect x="380" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
 <circle cx="408" cy="230" r="15" fill="#1F1D1A"/><text x="408" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">1</text>
 <text x="432" y="236" font-size="18" font-weight="600" fill="#1F1D1A">Sign in</text>
-<text x="400" y="270" font-size="15" fill="#6B645A">Choose Wholesaler; you see</text>
-<text x="400" y="290" font-size="15" fill="#6B645A">only your own branch</text>
+<text x="400" y="270" font-size="15" fill="#6B645A">Your email and password; you</text>
+<text x="400" y="290" font-size="15" fill="#6B645A">see only your branch</text>
 <line x1="639" y1="264.0" x2="653" y2="264.0" stroke="#C2B49A" stroke-width="2" marker-end="url(#ar)"/>
 <g filter="url(#sh)"><rect x="656" y="198" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E7DFD1"/></g>
 <circle cx="684" cy="230" r="15" fill="#1F1D1A"/><text x="684" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#D9B25A">2</text>

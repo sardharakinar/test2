@@ -25,6 +25,8 @@ services:
         generateValue: true
       - key: MEDIA_SIGNING_SECRET
         generateValue: true
+      - key: SUPER_ADMIN_LOGIN_KEY
+        generateValue: true
       - key: COOKIE_SECURE
         value: "true"
       - key: COOKIE_SAMESITE

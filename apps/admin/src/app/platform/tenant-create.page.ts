@@ -12,66 +12,8 @@ const PHONE = /^\+?[0-9 ()-]{7,20}$/;
 @Component({
   selector: 'jh-tenant-create',
   imports: [KIT, MatStepperModule],
-  template: `
-    <div class="jh-page" style="max-width:900px">
-      <jh-page-header eyebrow="Wholesalers" title="New wholesaler" subtitle="Creates the business, its owner login, the first branch and the subscription in one step." />
-      <div class="jh-card">
-        <mat-stepper linear #stepper [orientation]="'horizontal'">
-          <mat-step [stepControl]="business" label="Business">
-            <form [formGroup]="business" class="jh-form jh-mt">
-              <mat-form-field class="span-2"><mat-label>Business name</mat-label><input matInput formControlName="name" (input)="suggestSlug()" /></mat-form-field>
-              <mat-form-field><mat-label>Store URL name</mat-label><input matInput formControlName="slug" /><mat-hint>/store/{{ business.value.slug || '…' }}</mat-hint></mat-form-field>
-              <mat-form-field><mat-label>Business email</mat-label><input matInput formControlName="email" /></mat-form-field>
-              <mat-form-field><mat-label>Phone</mat-label><input matInput formControlName="phone" placeholder="+91 98250 12345" /></mat-form-field>
-              <mat-form-field><mat-label>WhatsApp</mat-label><input matInput formControlName="whatsapp" placeholder="+91 98250 12345" /></mat-form-field>
-              <mat-form-field><mat-label>City</mat-label><input matInput formControlName="city" /></mat-form-field>
-              <mat-form-field><mat-label>State</mat-label><input matInput formControlName="state" /></mat-form-field>
-            </form>
-            <div class="jh-row jh-mt"><span class="jh-spacer"></span><button mat-flat-button matStepperNext>Next</button></div>
-          </mat-step>
-          <mat-step [stepControl]="owner" label="Owner login">
-            <form [formGroup]="owner" class="jh-form jh-mt">
-              <mat-form-field><mat-label>Owner name</mat-label><input matInput formControlName="name" /></mat-form-field>
-              <mat-form-field><mat-label>Owner email (login)</mat-label><input matInput formControlName="email" /></mat-form-field>
-              <mat-form-field><mat-label>Temporary password</mat-label><input matInput formControlName="password" /><mat-hint>8+ characters, a letter and a number</mat-hint></mat-form-field>
-              <mat-form-field><mat-label>Owner phone</mat-label><input matInput formControlName="phone" /></mat-form-field>
-            </form>
-            <div class="jh-row jh-mt"><button mat-button matStepperPrevious>Back</button><span class="jh-spacer"></span><button mat-flat-button matStepperNext>Next</button></div>
-          </mat-step>
-          <mat-step [stepControl]="branch" label="First branch">
-            <form [formGroup]="branch" class="jh-form jh-mt">
-              <mat-form-field><mat-label>Branch name</mat-label><input matInput formControlName="name" placeholder="Surat Branch" /></mat-form-field>
-              <mat-form-field><mat-label>City</mat-label><input matInput formControlName="city" /></mat-form-field>
-              <mat-form-field><mat-label>Branch WhatsApp</mat-label><input matInput formControlName="whatsapp" /></mat-form-field>
-              <mat-form-field><mat-label>Branch phone</mat-label><input matInput formControlName="phone" /></mat-form-field>
-            </form>
-            <div class="jh-row jh-mt"><button mat-button matStepperPrevious>Back</button><span class="jh-spacer"></span><button mat-flat-button matStepperNext>Next</button></div>
-          </mat-step>
-          <mat-step [stepControl]="plan" label="Plan">
-            <form [formGroup]="plan" class="jh-mt">
-              <div class="jh-grid jh-grid-3">
-                @for (p of plans(); track p.id) {
-                  <button type="button" class="plan" [class.on]="plan.value.planId === p.id" (click)="plan.patchValue({ planId: p.id })">
-                    <div class="jh-strong" style="font-size:16px">{{ p.name }}</div>
-                    <div class="price">{{ p.priceMonthly | inr }}<span class="jh-subtle">/month</span></div>
-                    <div class="jh-subtle">{{ p.productLimit | number }} products · {{ p.branchLimit }} branches · {{ p.staffLimit }} staff</div>
-                  </button>
-                }
-              </div>
-              <div class="jh-form jh-mt">
-                <mat-form-field><mat-label>Billing cycle</mat-label><mat-select formControlName="billingCycle"><mat-option value="MONTHLY">Monthly</mat-option><mat-option value="ANNUAL">Annual</mat-option></mat-select></mat-form-field>
-                <mat-form-field><mat-label>Trial / custom period (days, optional)</mat-label><input matInput type="number" formControlName="subscriptionDays" /></mat-form-field>
-              </div>
-            </form>
-            <div class="jh-row jh-mt"><button mat-button matStepperPrevious>Back</button><span class="jh-spacer"></span>
-              <button mat-flat-button (click)="create()" [disabled]="busy() || plan.invalid">@if (busy()) {Creating…} @else {Create wholesaler}</button>
-            </div>
-          </mat-step>
-        </mat-stepper>
-      </div>
-    </div>
-  `,
-  styles: [`.plan{border:1px solid var(--jh-color-border);background:var(--jh-color-surface);border-radius:var(--jh-radius-lg);padding:16px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px}.plan.on{border-color:var(--jh-color-accent);box-shadow:0 0 0 3px var(--jh-color-accent-soft)}.price{font-family:var(--jh-font-display);font-size:28px;font-weight:600}`],
+  templateUrl: './tenant-create.page.html',
+  styleUrl: './tenant-create.page.scss',
 })
 export class TenantCreatePage implements OnInit {
   private api = inject(Api);

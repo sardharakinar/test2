@@ -4,10 +4,12 @@ import { prisma } from '../src/lib/prisma';
 
 export const app = createApp();
 export const PASSWORD = 'Demo@12345';
+export const SUPER_ADMIN = 'superadmin@jewelryhub.demo';
 
 export async function login(email: string, password = PASSWORD) {
   const agent = request.agent(app);
-  const res = await agent.post('/api/auth/login').send({ email, password });
+  const adminKey = email === SUPER_ADMIN ? process.env.SUPER_ADMIN_LOGIN_KEY : undefined;
+  const res = await agent.post('/api/auth/login').send({ email, password, adminKey });
   if (res.status !== 200) throw new Error(`login failed for ${email}: ${res.status} ${JSON.stringify(res.body)}`);
   return agent;
 }

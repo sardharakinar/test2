@@ -22,6 +22,7 @@ export default defineConfig({
       API_PUBLIC_URL: 'http://localhost:4000',
       CORS_ORIGINS: 'http://localhost:4200,http://localhost:3000',
       PLATFORM_HOSTS: 'localhost,jewelryhub.com',
+      SUPER_ADMIN_LOGIN_KEY: 'test-super-admin-key-0123456789-abcdef',
     },
   },
 });

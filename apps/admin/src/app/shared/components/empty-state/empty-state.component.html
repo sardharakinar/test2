@@ -1,0 +1,8 @@
+<div class="jh-empty">
+  <mat-icon>{{ icon() }}</mat-icon>
+  <h3>{{ title() }}</h3>
+  @if (text()) {
+    <p>{{ text() }}</p>
+  }
+  <ng-content />
+</div>

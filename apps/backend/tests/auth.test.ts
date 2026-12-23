@@ -74,12 +74,67 @@ describe('authentication', () => {
     const token = new URL(forgot.body.devResetUrl).searchParams.get('token')!;
     expect((await request(app).post('/api/auth/reset-password').send({ token, password: 'NewPass123' })).status).toBe(200);
     expect((await request(app).post('/api/auth/reset-password').send({ token, password: 'NewPass456' })).status).toBe(400);
-    expect((await request(app).post('/api/auth/login').send({ email, password: 'NewPass123' })).status).toBe(200);
+    expect((await request(app).post('/api/auth/login').send({ email, password: 'NewPass123', adminKey: process.env.SUPER_ADMIN_LOGIN_KEY })).status).toBe(200);
   });
 
   it('blocks cross-site state-changing requests from untrusted origins', async () => {
     const res = await request(app).post('/api/auth/login').set('Origin', 'https://evil.example').send({ email: 'owner@surana.demo', password: PASSWORD });
     expect(res.status).toBe(403);
     expect(res.body.error.code).toBe('ORIGIN_NOT_ALLOWED');
+  });
+});
+
+describe('super admin login key', () => {
+  const email = 'superadmin@jewelryhub.demo';
+  const key = process.env.SUPER_ADMIN_LOGIN_KEY!;
+
+  it('rejects the super admin without the key, like a wrong password', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email, password: PASSWORD });
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('INVALID_CREDENTIALS');
+  });
+
+  it('rejects the super admin with a wrong key', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email, password: PASSWORD, adminKey: 'wrong-key-0123456789-0123456789' });
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('INVALID_CREDENTIALS');
+  });
+
+  it('does not lock the account after attempts without the key', async () => {
+    for (let i = 0; i < 6; i++) await request(app).post('/api/auth/login').send({ email, password: PASSWORD });
+    const user = await prisma.user.findUniqueOrThrow({ where: { email } });
+    expect(user.lockedUntil).toBeNull();
+    const ok = await request(app).post('/api/auth/login').send({ email, password: PASSWORD, adminKey: key });
+    expect(ok.status).toBe(200);
+  });
+
+  it('signs in the super admin with the right key', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email, password: PASSWORD, adminKey: key });
+    expect(res.status).toBe(200);
+  });
+
+  it('lets wholesaler users sign in without any key', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email: 'owner@surana.demo', password: PASSWORD });
+    expect(res.status).toBe(200);
+  });
+});
+
+describe('remember me', () => {
+  const rt = (res: { headers: Record<string, unknown> }) => ([] as string[]).concat((res.headers['set-cookie'] as string[]) ?? []).find((c) => c.startsWith('jh_rt='))!;
+
+  it('keeps the refresh cookie for days by default', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email: 'owner@surana.demo', password: PASSWORD });
+    expect(res.status).toBe(200);
+    expect(rt(res)).toMatch(/Max-Age=\d+/);
+  });
+
+  it('uses a browser-session cookie when remember is false, also after refresh', async () => {
+    const agent = request.agent(app);
+    const res = await agent.post('/api/auth/login').send({ email: 'owner@surana.demo', password: PASSWORD, remember: false });
+    expect(res.status).toBe(200);
+    expect(rt(res)).not.toMatch(/Max-Age|Expires=(?!Thu, 01 Jan 1970)/);
+    const refreshed = await agent.post('/api/auth/refresh').send({});
+    expect(refreshed.status).toBe(200);
+    expect(rt(refreshed)).not.toMatch(/Max-Age|Expires=(?!Thu, 01 Jan 1970)/);
   });
 });

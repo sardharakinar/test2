@@ -16,50 +16,7 @@ interface Item {
 @Component({
   selector: 'jh-transfer-dialog',
   imports: [KIT],
-  template: `
-    <h2 mat-dialog-title>Stock transfer</h2>
-    <mat-dialog-content>
-      <div class="jh-form">
-        <mat-form-field><mat-label>From branch (sends stock)</mat-label>
-          <mat-select [(ngModel)]="fromBranchId">@for (b of branches(); track b.id) {<mat-option [value]="b.id" [disabled]="b.id === toBranchId">{{ b.name }}</mat-option>}</mat-select>
-        </mat-form-field>
-        <mat-form-field><mat-label>To branch (receives stock)</mat-label>
-          <mat-select [(ngModel)]="toBranchId">@for (b of branches(); track b.id) {<mat-option [value]="b.id" [disabled]="b.id === fromBranchId">{{ b.name }}</mat-option>}</mat-select>
-        </mat-form-field>
-      </div>
-      <div class="jh-section-title">Items</div>
-      <div class="jh-row" style="flex-wrap:nowrap;align-items:flex-start">
-        <mat-form-field style="flex:2"><mat-label>Search product</mat-label>
-          <input matInput [matAutocomplete]="auto" (input)="search$.next($any($event.target).value)" />
-          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="pick($event.option.value)" [displayWith]="display">
-            @for (p of results(); track p.id) {<mat-option [value]="p">{{ p.name }} · {{ p.code }}</mat-option>}
-          </mat-autocomplete>
-        </mat-form-field>
-        <mat-form-field style="flex:1.4"><mat-label>Variant</mat-label>
-          <mat-select [(ngModel)]="variantId" [disabled]="!variants().length">@for (v of variants(); track v.id) {<mat-option [value]="v.id">{{ v.title }} ({{ v.sku }})</mat-option>}</mat-select>
-        </mat-form-field>
-        <mat-form-field style="flex:.7"><mat-label>Qty</mat-label><input matInput type="number" min="1" [(ngModel)]="qty" /></mat-form-field>
-        <button mat-stroked-button style="margin-top:8px" (click)="add()" [disabled]="!variantId || qty < 1">Add</button>
-      </div>
-      <table class="jh-table">
-        @for (i of items(); track i.variantId) {
-          <tr><td>{{ i.label }}</td><td class="jh-strong">× {{ i.quantity }}</td><td class="jh-right"><button mat-icon-button (click)="remove(i.variantId)"><mat-icon>close</mat-icon></button></td></tr>
-        } @empty {
-          <tr><td class="jh-muted">No items added yet.</td></tr>
-        }
-      </table>
-      <mat-form-field class="jh-mt"><mat-label>Note</mat-label><input matInput [(ngModel)]="note" /></mat-form-field>
-      @if (canDirect()) {
-        <mat-checkbox [(ngModel)]="executeNow">Transfer immediately (I approve for the sending branch)</mat-checkbox>
-      } @else {
-        <p class="jh-subtle">The sending branch must approve this request before stock moves.</p>
-      }
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Cancel</button>
-      <button mat-flat-button (click)="submit()" [disabled]="busy() || !items().length || !fromBranchId || !toBranchId">{{ executeNow ? 'Transfer now' : 'Send request' }}</button>
-    </mat-dialog-actions>
-  `,
+  templateUrl: './transfer.dialog.html',
 })
 export class TransferDialog implements OnInit {
   data = inject<{ fromBranchId?: string; toBranchId?: string }>(MAT_DIALOG_DATA, { optional: true });

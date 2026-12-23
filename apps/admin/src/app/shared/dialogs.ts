@@ -17,22 +17,7 @@ interface ConfirmData {
 @Component({
   selector: 'jh-confirm',
   imports: [MatDialogModule, MatButtonModule, FormsModule, MatFormFieldModule, MatInputModule],
-  template: `
-    <h2 mat-dialog-title>{{ data.title }}</h2>
-    <mat-dialog-content>
-      <p class="jh-dialog-text">{{ data.message }}</p>
-      @if (data.prompt) {
-        <mat-form-field appearance="outline" class="jh-full">
-          <mat-label>{{ data.prompt }}</mat-label>
-          <textarea matInput rows="2" [(ngModel)]="note"></textarea>
-        </mat-form-field>
-      }
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Cancel</button>
-      <button mat-flat-button [class.jh-danger]="data.danger" (click)="ref.close(data.prompt ? { note } : true)">{{ data.confirmText ?? 'Confirm' }}</button>
-    </mat-dialog-actions>
-  `,
+  templateUrl: './dialogs.html',
 })
 export class ConfirmDialog {
   data = inject<ConfirmData>(MAT_DIALOG_DATA);

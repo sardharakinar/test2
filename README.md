@@ -12,7 +12,7 @@ Each app has its own `package.json`, its own design tokens (colours, fonts, radi
 
 **Step-by-step local setup: [docs/run-locally.md](docs/run-locally.md)**
 
-More detail: [how it works (for users)](docs/how-it-works.md) · [Owner guide](docs/owner-guide.md) · [Central Admin guide](docs/central-admin-guide.md) · [Branch guide](docs/branch-guide.md) · [Retailer guide](docs/retailer-guide.md) · [Super Admin guide](docs/super-admin-guide.md) · [system overview (technical diagram)](docs/system-overview.md) · [testing checklist](docs/testing-checklist.md) · [architecture](docs/architecture.md) · [database](docs/database.md) · [API](docs/api.md) · [deployment and cost note](docs/deployment.md).
+More detail: [how it works (for users)](docs/how-it-works.md) · [what changes where, and how fast](docs/change-effects.md) · [Owner guide](docs/owner-guide.md) · [Central Admin guide](docs/central-admin-guide.md) · [Branch guide](docs/branch-guide.md) · [Retailer guide](docs/retailer-guide.md) · [Super Admin guide](docs/super-admin-guide.md) · [system overview (technical diagram)](docs/system-overview.md) · [testing checklist](docs/testing-checklist.md) · [architecture](docs/architecture.md) · [database](docs/database.md) · [API](docs/api.md) · [deployment and cost note](docs/deployment.md).
 
 ## Quick start (Windows, macOS or Linux; Node 22)
 
@@ -40,7 +40,7 @@ All accounts use the password **`Demo@12345`**.
 
 | Login (admin at :4300) | Role | Sees |
 |---|---|---|
-| superadmin@jewelryhub.demo | Super Admin | All wholesalers, plans, payments, domains |
+| superadmin@jewelryhub.demo | Super Admin, **only at** `/super-admin/<SUPER_ADMIN_LOGIN_KEY>` | All wholesalers, plans, payments, domains |
 | owner@surana.demo | Owner | All of Surana: 4 branches, staff, domains |
 | admin@surana.demo | Central Admin | All branches, no staff or domain management |
 | surat.manager@surana.demo / mumbai.manager@… / rajkot.manager@… | Branch Manager | Only their branch |

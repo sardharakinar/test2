@@ -12,6 +12,7 @@ const storeParam = validate(z.object({ tenantSlug: z.string().trim().toLowerCase
 
 r.use(publicReadLimiter);
 r.get('/plans', c.plans);
+r.get('/login-appearance', c.loginAppearance);
 r.post('/demo-requests', publicWriteLimiter, validate(demoRequestSchema), c.demoRequest);
 r.get('/storefront/domain-resolution', validate(domainResolutionQuery, 'query'), c.resolveDomain);
 r.get('/store/:tenantSlug', storeParam, c.store);

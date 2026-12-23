@@ -2,7 +2,7 @@
 
 ![Branch guide: for managers and staff](images/branch-guide.png)
 
-Sign in at the admin panel, choose **Wholesaler**, and use the email and password your owner gave you. You only ever see **your own branch**.
+Sign in at the admin panel and use the email and password your owner gave you. You only ever see **your own branch**.
 
 ## 1. Start your day
 

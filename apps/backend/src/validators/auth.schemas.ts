@@ -10,6 +10,8 @@ export const passwordSchema = z
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email('Enter a valid email address'),
   password: z.string().min(1, 'Password is required').max(128),
+  adminKey: z.string().max(200).optional(),
+  remember: z.boolean().optional(),
 });
 
 export const forgotPasswordSchema = z.object({ email: z.string().trim().toLowerCase().email() });

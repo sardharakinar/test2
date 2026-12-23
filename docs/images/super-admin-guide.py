@@ -16,7 +16,7 @@ a(f'<rect width="{W}" height="{H}" fill="#FAF7F2"/>')
 a(f'<rect x="0" y="0" width="{W}" height="150" fill="#1F1D1A"/>')
 a('<text x="60" y="70" font-family="Georgia, serif" font-size="42" fill="#FAF7F2">Super Admin guide — running JewelleryHub</text>')
 a('<text x="60" y="108" font-size="19" fill="#D8D0C1">Everything you do as the platform owner: bring in wholesalers, manage plans and payments, look after accounts and websites.</text>')
-a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at the admin panel → choose “Super Admin”</text>')
+a('<text x="60" y="134" font-size="15" fill="#D9B25A">Sign in at your private Super Admin link: /super-admin/&lt;secret key&gt;</text>')
 
 lanes=[
  ("Bring in a new wholesaler","From first call to live website",[

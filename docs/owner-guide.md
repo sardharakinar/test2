@@ -2,7 +2,7 @@
 
 ![Owner guide: using your admin panel](images/owner-guide.png)
 
-Sign in at the admin panel, choose **Wholesaler**, and enter the email and password JewelleryHub gave you. You can change your password after signing in.
+Sign in at the admin panel and enter the email and password JewelleryHub gave you. You can change your password after signing in.
 
 ## 1. First day setup (do this once)
 

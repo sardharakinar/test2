@@ -2,7 +2,7 @@
 
 ![Central Admin guide: running all branches](images/central-admin-guide.png)
 
-A Central Admin runs the business alongside the owner and sees **every branch** with one login. Sign in at the admin panel and choose **Wholesaler**.
+A Central Admin runs the business alongside the owner and sees **every branch** with one login. Sign in at the admin panel with your email and password.
 
 ## 1. See the whole business
 

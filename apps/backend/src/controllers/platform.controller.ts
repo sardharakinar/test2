@@ -1,10 +1,14 @@
 import type { Request, Response } from 'express';
 import { platformService } from '../services/platform.service';
+import { appearanceService } from '../services/appearance.service';
 
 const uid = (req: Request) => req.auth!.userId;
 const id = (req: Request) => req.params.id as string;
 
 export const platformController = {
+  getAppearance: async (_req: Request, res: Response) => res.json(await appearanceService.get()),
+  setLoginImage: async (req: Request, res: Response) => res.json(await appearanceService.setLoginImage(req.body, uid(req), req.ip)),
+  removeLoginImage: async (req: Request, res: Response) => res.json(await appearanceService.removeLoginImage(uid(req), req.ip)),
   dashboard: async (_req: Request, res: Response) => res.json(await platformService.dashboard()),
   listTenants: async (req: Request, res: Response) => res.json(await platformService.listTenants(req.query as never)),
   getTenant: async (req: Request, res: Response) => res.json(await platformService.getTenant(id(req))),

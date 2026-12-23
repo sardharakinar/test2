@@ -78,15 +78,16 @@ function fillContents(pageIndex) {
 }
 
 function imagePage(g) {
-  doc.addPage({ size: 'A4', layout: 'landscape', margin: 30 });
+  const img = path.join(root, g.image);
+  const meta = doc.openImage(img);
+  doc.addPage({ size: 'A4', layout: meta.height > meta.width ? 'portrait' : 'landscape', margin: 30 });
   const W = doc.page.width;
   const H = doc.page.height;
   doc.rect(0, 0, W, H).fill(C.ivory);
   doc.font('display').fontSize(18).fillColor(C.ink).text(g.title, 30, 22, { lineBreak: false });
   doc.font('body').fontSize(10).fillColor(C.muted).text(`For: ${g.audience}`, 30, 46, { lineBreak: false });
-  const img = path.join(root, g.image);
   const top = 66;
-  doc.image(img, 30, top, { fit: [W - 60, H - top - 36], align: 'center', valign: 'top' });
+  doc.image(meta, 30, top, { fit: [W - 60, H - top - 36], align: 'center', valign: 'top' });
   tocEntries.push({ section: 'Guides', title: g.title, audience: g.audience, page: doc.bufferedPageRange().count });
 }
 

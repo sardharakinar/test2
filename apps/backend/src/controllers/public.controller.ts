@@ -3,6 +3,7 @@ import { storefrontService } from '../services/storefront.service';
 import { enquiryService } from '../services/enquiry.service';
 import { domainService } from '../services/domain.service';
 import { platformService } from '../services/platform.service';
+import { appearanceService } from '../services/appearance.service';
 
 const slug = (req: Request) => req.params.tenantSlug as string;
 type ProductsQuery = { branch?: string; category?: string; q?: string; minPrice?: number; maxPrice?: number; availability?: 'in_stock' | 'all'; sort?: never; featured?: string; page: number; pageSize: number };
@@ -13,6 +14,11 @@ function cache(res: Response, seconds: number) {
 }
 
 export const publicController = {
+  async loginAppearance(_req: Request, res: Response) {
+    cache(res, 60);
+    const a = await appearanceService.get();
+    res.json({ loginImageUrl: a.loginImageUrl });
+  },
   plans: async (_req: Request, res: Response) => {
     cache(res, 300);
     res.json({ plans: await platformService.listPlans(false), features: platformService.featureCatalog() });

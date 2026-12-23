@@ -9,12 +9,7 @@ import { Notify } from '../core/notify.service';
 @Component({
   selector: 'jh-platform-audit',
   imports: [KIT, AuditTable],
-  template: `
-    <div class="jh-page">
-      <jh-page-header eyebrow="Platform" title="Activity log" subtitle="Every administrative change across the platform." />
-      <jh-audit-table [data]="data()" [showTenant]="true" (page)="load($event)" />
-    </div>
-  `,
+  templateUrl: './audit.page.html',
 })
 export class PlatformAuditPage implements OnInit {
   private api = inject(Api);

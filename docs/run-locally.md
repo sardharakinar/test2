@@ -70,21 +70,24 @@ copy apps\storefront\.env.example apps\storefront\.env.local
 
 The admin panel needs no settings file.
 
-### Step 6: Set the 3 secret keys
+### Step 6: Set the 4 secret keys
 
-1. Run this command **3 times**. Each run prints a different random key:
+1. Run this command **4 times**. Each run prints a different random key:
 
    ```bash
    node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
    ```
 
-2. Open `apps\backend\.env` in VS Code and replace the three `change-me-…` values with the three keys:
+2. Open `apps\backend\.env` in VS Code. Replace the three `change-me-…` values, and put the fourth key after `SUPER_ADMIN_LOGIN_KEY=` at the end:
 
    ```
    JWT_ACCESS_SECRET=<first key>
    JWT_REFRESH_SECRET=<second key>
    MEDIA_SIGNING_SECRET=<third key>
+   SUPER_ADMIN_LOGIN_KEY=<fourth key>
    ```
+
+   The fourth key is the secret part of the **Super Admin sign-in link** (see Part B).
 
 3. Save the file. Leave everything else as it is.
 
@@ -150,9 +153,11 @@ Tip: in VS Code, the **split terminal** button lets you see all 4 side by side.
 
 Every account uses the password **`Demo@12345`**.
 
+The normal sign-in page (http://localhost:4300) is for wholesalers and their staff. **The Super Admin signs in only at the secret link** `http://localhost:4300/super-admin/<SUPER_ADMIN_LOGIN_KEY>`, using the key from `apps\backend\.env`. On the normal page, the Super Admin account answers "Incorrect email or password".
+
 | Email | Role | What they see |
 |---|---|---|
-| `superadmin@jewelryhub.demo` | Super Admin | All wholesalers, plans, payments, domains |
+| `superadmin@jewelryhub.demo` | Super Admin (secret link only) | All wholesalers, plans, payments, domains |
 | `owner@surana.demo` | Owner | All of Surana: 4 branches, staff, domains |
 | `admin@surana.demo` | Central Admin | All branches |
 | `surat.manager@surana.demo` | Branch Manager | Only Surat |
@@ -241,6 +246,7 @@ The last command applies any new database changes. Then start as usual (Part B).
 | Website or admin says it can't reach the server | Terminal 2 (API) isn't running, or Terminal 1 (database) stopped. Start them first. |
 | `db:setup` fails with a connection error | The database isn't running. Start Terminal 1 (`npm run db:start`) and wait for "ready". |
 | Login says "too many failed attempts" | The account is locked for 15 minutes after repeated wrong passwords. Restarting doesn't unlock it, because the lock is saved in the database. Wait 15 minutes, log in with another demo account, or reset the demo data (Part D). |
+| Super Admin gets "Incorrect email or password" | Use the secret link `/super-admin/<key>`, not the normal page. Check the key matches `SUPER_ADMIN_LOGIN_KEY` in `apps\backend\.env`, and restart Terminal 2 after changing it. |
 | Product images are missing | Run Step 8 again, or reset the demo data (Part D). |
 | Changes in `.env` don't apply | Stop and restart the affected terminal (Ctrl + C, then the command again). |
 | `npm run install:all` fails halfway | Run it again. Check your internet connection; some packages are large. |

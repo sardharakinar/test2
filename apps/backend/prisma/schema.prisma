@@ -833,3 +833,12 @@ model DemoRequest {
   @@index([status, createdAt])
   @@map("demo_requests")
 }
+
+model PlatformSetting {
+  key         String   @id
+  value       Json
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("platform_settings")
+}

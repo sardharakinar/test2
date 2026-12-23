@@ -38,7 +38,8 @@ The apps are independent, so any of them can move to another host. The hosting-p
    - `CORS_ORIGINS=https://admin.jewelryhub.com,https://jewelryhub.com`
    - `COOKIE_DOMAIN=` (leave empty when the admin proxies `/api`, see step 4)
 3. Health check: `/api/health`. API docs: `/api/docs`.
-4. **Do not use `STORAGE_DRIVER=local` on Render.** The service disk is ephemeral and uploads would be lost on restart.
+4. **Super Admin sign-in link.** Render generates `SUPER_ADMIN_LOGIN_KEY` (Environment tab → reveal). The Super Admin signs in only at `https://admin.jewelryhub.com/super-admin/<that key>`. The normal sign-in page refuses the Super Admin account. The API will not start in production without this key. To change the link, change the value and redeploy.
+5. **Do not use `STORAGE_DRIVER=local` on Render.** The service disk is ephemeral and uploads would be lost on restart.
 
 ## 4. Admin (Vercel)
 

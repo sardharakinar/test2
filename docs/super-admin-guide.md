@@ -2,7 +2,7 @@
 
 ![Super Admin guide: running JewelleryHub](images/super-admin-guide.png)
 
-You are the owner of the JewelleryHub platform. Sign in to the admin panel and choose **Super Admin**.
+You are the owner of the JewelleryHub platform. Sign in at your **private Super Admin link**, `admin.yourdomain.com/super-admin/<your secret key>`. The normal sign-in page is only for wholesalers. Keep the link private and bookmark it.
 
 ## 1. Bring in a new wholesaler
 
@@ -39,6 +39,13 @@ You are the owner of the JewelleryHub platform. Sign in to the admin panel and c
 3. **Stop duplicates.** The same address can never belong to two wholesalers. If someone tries, you see who already owns it.
 4. **Suspend domain.** Take one website address offline without suspending the whole wholesaler.
 5. **Restore.** Bring the address back online.
+
+## 5. Login page picture
+
+1. **Open Login page** in the left menu. You see a preview of the sign-in page.
+2. **Upload picture.** JPEG, PNG, WebP or AVIF, up to 8 MB, at least 600 × 600 px. Portrait 1200 × 1600 px looks best.
+3. **It shows on** the sign-in, forgot password and reset password pages for everyone, within about a minute.
+4. **Use built-in picture.** Deletes your upload and brings back the built-in jewellery picture. If nothing is uploaded, the built-in picture is always shown.
 
 ## Good to know
 

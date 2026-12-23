@@ -1,0 +1,13 @@
+<div class="jh-card jh-stat">
+  <div class="jh-stat-top">
+    <span class="jh-stat-label">{{ label() }}</span>
+    @if (icon()) {
+      <mat-icon class="jh-stat-icon">{{ icon() }}</mat-icon>
+    }
+  </div>
+  <div class="jh-stat-value">{{ value() }}</div>
+  @if (hint()) {
+    <div class="jh-stat-hint">{{ hint() }}</div>
+  }
+  <ng-content />
+</div>

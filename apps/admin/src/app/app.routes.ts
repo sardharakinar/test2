@@ -5,6 +5,7 @@ import { P } from './core/models';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: 'login', canActivate: [guestGuard], loadComponent: () => import('./auth/login.page').then((m) => m.LoginPage) },
+  { path: 'super-admin/:key', canActivate: [guestGuard], loadComponent: () => import('./auth/login.page').then((m) => m.LoginPage) },
   { path: 'forgot-password', loadComponent: () => import('./auth/forgot.page').then((m) => m.ForgotPage) },
   { path: 'reset-password', loadComponent: () => import('./auth/reset.page').then((m) => m.ResetPage) },
   { path: 'logout', loadComponent: () => import('./auth/logout.page').then((m) => m.LogoutPage) },
@@ -25,6 +26,7 @@ export const routes: Routes = [
       { path: 'domains/:domainId', loadComponent: () => import('./shared/domains/domain-detail.page').then((m) => m.DomainDetailPage), data: { mode: 'platform' } },
       { path: 'demo-requests', loadComponent: () => import('./platform/demo-requests.page').then((m) => m.DemoRequestsPage) },
       { path: 'audit', loadComponent: () => import('./platform/audit.page').then((m) => m.PlatformAuditPage) },
+      { path: 'login-page', loadComponent: () => import('./platform/login-appearance.page').then((m) => m.LoginAppearancePage) },
     ],
   },
   {
