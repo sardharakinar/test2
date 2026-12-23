@@ -433,31 +433,54 @@ h4 {
   overflow-x: auto;
 }
 table.jh-table {
+  --jh-table-border: #e1e7ef;
+  --jh-table-header-bg: #f4f5f7;
+  --jh-table-hover: #f6f7fa;
   width: 100%;
   border-collapse: collapse;
+  background: var(--jh-color-white);
+  letter-spacing: normal;
 }
 table.jh-table th {
+  height: 48px;
+  padding: 5px 10px;
   text-align: left;
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: none;
   letter-spacing: normal;
-  color: var(--jh-color-text-muted);
-  font-weight: 600;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--jh-color-border);
+  color: var(--jh-color-text);
+  background: var(--jh-table-header-bg);
+  border-bottom: 1px solid var(--jh-table-border);
   white-space: nowrap;
-  background: var(--jh-color-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 table.jh-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--jh-color-border);
+  height: 42px;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--jh-color-text-muted);
+  background: var(--jh-color-white);
+  border-bottom: 1px solid var(--jh-table-border);
   vertical-align: middle;
+}
+table.jh-table td b,
+table.jh-table td strong {
+  color: var(--jh-color-text);
 }
 table.jh-table tr.clickable {
   cursor: pointer;
 }
 table.jh-table tr:hover td {
-  background: var(--jh-color-row-hover);
+  background: var(--jh-table-hover);
+  color: var(--jh-color-text);
+}
+table.jh-table tr.selected td,
+table.jh-table tr.checked td {
+  background: var(--jh-color-accent-soft);
+  color: var(--jh-color-accent-strong);
 }
 table.jh-table tr:last-child td {
   border-bottom: none;
@@ -473,15 +496,29 @@ table.jh-table tr:last-child td {
   display: block;
 }
 .jh-filters {
+  position: sticky;
+  top: 60px;
+  z-index: 4;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 12px;
+  margin: -8px 0 12px;
+  padding: 8px 0 10px;
+  background: var(--jh-color-background);
+  box-shadow: 0 -8px 0 var(--jh-color-background);
+}
+.mat-mdc-tab-group .mat-mdc-tab-body-wrapper,
+.mat-mdc-tab-group .mat-mdc-tab-body.mat-mdc-tab-body-active,
+.mat-mdc-tab-group .mat-mdc-tab-body-active .mat-mdc-tab-body-content {
+  overflow: visible;
 }
 .jh-filters .mat-mdc-form-field {
   width: auto;
   min-width: 180px;
+}
+.jh-filters > .mat-mdc-form-field:first-child {
+  min-width: 280px;
 }
 .jh-filters .mat-mdc-form-field-subscript-wrapper {
   display: none;

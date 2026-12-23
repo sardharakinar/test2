@@ -1,8 +1,18 @@
 .wrap {
   background: transparent;
   min-height: calc(100vh - 60px);
+  overflow: visible;
+}
+.wrap ::ng-deep > .mat-drawer-content {
+  overflow: visible;
+}
+.wrap ::ng-deep > .mat-drawer-backdrop {
+  position: fixed;
 }
 .drawer {
+  position: fixed;
+  top: 60px;
+  bottom: 0;
   width: min(480px, 100vw);
 }
 .drawer-in {
