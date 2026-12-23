@@ -7,7 +7,9 @@ type Query = Record<string, string | number | boolean | null | undefined>;
 
 function toParams(q?: Query) {
   let p = new HttpParams();
-  if (q) for (const [k, v] of Object.entries(q)) if (v !== null && v !== undefined && v !== '') p = p.set(k, String(v));
+  if (q)
+    for (const [k, v] of Object.entries(q))
+      if (v !== null && v !== undefined && v !== '') p = p.set(k, String(v));
   return p;
 }
 

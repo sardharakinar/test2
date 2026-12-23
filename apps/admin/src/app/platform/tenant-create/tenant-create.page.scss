@@ -1,0 +1,21 @@
+.plan {
+  border: 1px solid var(--jh-color-border);
+  background: var(--jh-color-surface);
+  border-radius: var(--jh-radius-lg);
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.plan.on {
+  border-color: var(--jh-color-accent);
+  box-shadow: 0 0 0 3px var(--jh-color-accent-soft);
+}
+.price {
+  font-family: var(--jh-font-display);
+  font-size: 22px;
+  font-weight: 500;
+}

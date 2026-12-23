@@ -24,7 +24,10 @@ export class Uploader {
 
   async upload(file: File, opts: UploadOptions) {
     const auth = await firstValueFrom(
-      this.api.post<{ mediaId: string; upload: { url: string; method: 'PUT'; headers: Record<string, string> } }>('/api/admin/media/upload-url', {
+      this.api.post<{
+        mediaId: string;
+        upload: { url: string; method: 'PUT'; headers: Record<string, string> };
+      }>('/api/admin/media/upload-url', {
         purpose: opts.purpose,
         mimeType: file.type,
         sizeBytes: file.size,
@@ -37,15 +40,19 @@ export class Uploader {
     let url = auth.upload.url;
     try {
       const u = new URL(url, location.origin);
-      if (u.pathname.startsWith('/api/media/local-upload') && u.origin !== location.origin) url = u.pathname + u.search;
+      if (u.pathname.startsWith('/api/media/local-upload') && u.origin !== location.origin)
+        url = u.pathname + u.search;
     } catch {}
     await firstValueFrom(
-      this.http.put(url, file, { headers: auth.upload.headers, reportProgress: true, observe: 'events' }).pipe(
-        tap((e) => {
-          if (e.type === HttpEventType.UploadProgress && e.total) opts.onProgress?.(Math.round((e.loaded / e.total) * 100));
-        }),
-        filter((e) => e.type === HttpEventType.Response),
-      ),
+      this.http
+        .put(url, file, { headers: auth.upload.headers, reportProgress: true, observe: 'events' })
+        .pipe(
+          tap((e) => {
+            if (e.type === HttpEventType.UploadProgress && e.total)
+              opts.onProgress?.(Math.round((e.loaded / e.total) * 100));
+          }),
+          filter((e) => e.type === HttpEventType.Response),
+        ),
     );
     return firstValueFrom(this.api.post<any>(`/api/admin/media/${auth.mediaId}/confirm`));
   }

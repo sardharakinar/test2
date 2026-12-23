@@ -12,6 +12,11 @@ export class Sparkline {
     const v = this.values();
     if (!v.length) return '';
     const max = Math.max(1, ...v);
-    return v.map((n, i) => `${(i / Math.max(1, v.length - 1)) * this.w},${this.h - 4 - (n / max) * (this.h - 8)}`).join(' ');
+    return v
+      .map(
+        (n, i) =>
+          `${(i / Math.max(1, v.length - 1)) * this.w},${this.h - 4 - (n / max) * (this.h - 8)}`,
+      )
+      .join(' ');
   });
 }

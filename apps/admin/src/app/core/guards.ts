@@ -32,7 +32,8 @@ export const tenantGuard: CanActivateFn = async () => {
   const notify = inject(Notify);
   const me = await session.ensureLoaded();
   if (!me) return router.createUrlTree(['/login']);
-  if (me.user.isSuperAdmin && !session.activeTenantId()) return router.createUrlTree(['/platform/tenants']);
+  if (me.user.isSuperAdmin && !session.activeTenantId())
+    return router.createUrlTree(['/platform/tenants']);
   try {
     await session.loadContext();
     return true;

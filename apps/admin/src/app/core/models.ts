@@ -22,7 +22,14 @@ export interface Membership {
 }
 
 export interface Me {
-  user: { id: string; name: string; email: string; phone: string | null; isSuperAdmin: boolean; lastLoginAt: string | null };
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string | null;
+    isSuperAdmin: boolean;
+    lastLoginAt: string | null;
+  };
   memberships: Membership[];
 }
 

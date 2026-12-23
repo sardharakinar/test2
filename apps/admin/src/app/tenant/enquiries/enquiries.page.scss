@@ -1,0 +1,36 @@
+.wrap {
+  background: transparent;
+  min-height: calc(100vh - 60px);
+}
+.drawer {
+  width: min(480px, 100vw);
+}
+.drawer-in {
+  padding: 22px;
+}
+.count {
+  border: 1px solid var(--jh-color-border);
+  background: var(--jh-color-surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--jh-color-text-muted);
+}
+.count b {
+  color: var(--jh-color-text);
+  margin-left: 4px;
+}
+.count.on {
+  border-color: var(--jh-color-accent);
+  background: var(--jh-color-accent-soft);
+  color: var(--jh-color-accent-strong);
+}
+.msg {
+  white-space: pre-wrap;
+  font-family: inherit;
+  background: var(--jh-color-surface-muted);
+  padding: 12px;
+  border-radius: var(--jh-radius-md);
+  font-size: 13px;
+}

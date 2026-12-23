@@ -29,10 +29,14 @@ export const refreshInterceptor: HttpInterceptorFn = (req, next) => {
   const session = inject(Session);
   const router = inject(Router);
   const path = req.url.replace(api.base, '');
-  const skip = path.startsWith('/api/auth/login') || path.startsWith('/api/auth/refresh') || path.startsWith('/api/auth/logout');
+  const skip =
+    path.startsWith('/api/auth/login') ||
+    path.startsWith('/api/auth/refresh') ||
+    path.startsWith('/api/auth/logout');
   return next(req).pipe(
     catchError((err: unknown) => {
-      if (!(err instanceof HttpErrorResponse) || err.status !== 401 || skip || !isApiPath(path)) return throwError(() => err);
+      if (!(err instanceof HttpErrorResponse) || err.status !== 401 || skip || !isApiPath(path))
+        return throwError(() => err);
       if (refreshing) {
         return refreshed$.pipe(
           filter((v) => v !== null),

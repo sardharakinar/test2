@@ -15,7 +15,9 @@ export class LoginAppearance {
 
   load(force = false) {
     if (this.loading && !force) return this.loading;
-    this.loading = firstValueFrom(this.api.get<{ loginImageUrl: string | null }>('/api/public/login-appearance'))
+    this.loading = firstValueFrom(
+      this.api.get<{ loginImageUrl: string | null }>('/api/public/login-appearance'),
+    )
       .then((r) => this.customUrl.set(r.loginImageUrl))
       .catch(() => this.customUrl.set(null))
       .finally(() => this.loaded.set(true));

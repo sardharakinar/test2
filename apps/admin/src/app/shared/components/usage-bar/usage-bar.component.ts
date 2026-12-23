@@ -11,5 +11,11 @@ export class UsageBar {
   usedText = input<string | null>(null);
   limitText = input<string | null>(null);
   warn = input(true);
-  pct = computed(() => (this.limit() ? Math.min(100, Math.round((this.used() / this.limit()) * 100)) : this.used() ? 100 : 0));
+  pct = computed(() =>
+    this.limit()
+      ? Math.min(100, Math.round((this.used() / this.limit()) * 100))
+      : this.used()
+        ? 100
+        : 0,
+  );
 }

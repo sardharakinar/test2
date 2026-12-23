@@ -1,0 +1,41 @@
+.plan-name {
+  font-family: var(--jh-font-display);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 4px 0 8px;
+}
+.price {
+  font-family: var(--jh-font-display);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 8px 0 4px;
+}
+.current {
+  border-color: var(--jh-color-accent);
+  box-shadow: 0 0 0 3px var(--jh-color-accent-soft);
+}
+.feat {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feat li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.feat mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--jh-color-success);
+}
+.feat li.off {
+  color: var(--jh-color-text-subtle);
+}
+.feat li.off mat-icon {
+  color: var(--jh-color-text-subtle);
+}

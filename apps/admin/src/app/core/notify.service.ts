@@ -3,7 +3,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 
-const UPGRADE_CODES = new Set(['PLAN_LIMIT_REACHED', 'PLAN_FEATURE_UNAVAILABLE', 'SUBSCRIPTION_INACTIVE']);
+const UPGRADE_CODES = new Set([
+  'PLAN_LIMIT_REACHED',
+  'PLAN_FEATURE_UNAVAILABLE',
+  'SUBSCRIPTION_INACTIVE',
+]);
 
 export function errorMessage(err: unknown): string {
   if (err instanceof HttpErrorResponse) {
@@ -16,7 +20,8 @@ export function errorMessage(err: unknown): string {
 }
 
 export function errorCode(err: unknown): string | null {
-  if (err instanceof HttpErrorResponse) return (err.error as { error?: { code?: string } } | null)?.error?.code ?? null;
+  if (err instanceof HttpErrorResponse)
+    return (err.error as { error?: { code?: string } } | null)?.error?.code ?? null;
   return null;
 }
 
@@ -37,7 +42,10 @@ export class Notify {
     const code = errorCode(err);
     const message = errorMessage(err);
     if (code && UPGRADE_CODES.has(code)) {
-      const ref = this.snack.open(message, 'View plans', { duration: 10000, panelClass: 'jh-snack-upgrade' });
+      const ref = this.snack.open(message, 'View plans', {
+        duration: 10000,
+        panelClass: 'jh-snack-upgrade',
+      });
       ref.onAction().subscribe(() => this.router.navigate(['/app/subscription']));
       return;
     }

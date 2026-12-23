@@ -1,7 +1,14 @@
 <div class="jh-usage">
   <div class="jh-usage-row">
     <span>{{ label() }}</span>
-    <span class="jh-muted">{{ usedText() ?? used() }}@if (limitText() !== '') { / {{ limitText() ?? limit() }}}</span>
+    <span class="jh-muted"
+      >{{ usedText() ?? used() }}
+      @if (limitText() !== '') {
+        / {{ limitText() ?? limit() }}
+      }
+    </span>
   </div>
-  <div class="jh-bar"><div class="jh-bar-fill" [class.over]="warn() && pct() >= 90" [style.width.%]="pct()"></div></div>
+  <div class="jh-bar">
+    <div class="jh-bar-fill" [class.over]="warn() && pct() >= 90" [style.width.%]="pct()"></div>
+  </div>
 </div>
