@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "@/lib/config";
+import { MARKETING_URL } from "@/lib/config";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -24,7 +24,7 @@ export default async function SiteStatus({ params }: { params: Promise<{ code: s
         <h1 className="mt-6 font-display text-5xl">{page.title}</h1>
         <p className="mt-4 text-text-muted">{page.body}</p>
         <p className="mt-10 text-xs text-text-subtle">
-          Powered by <a href={SITE_URL} className="hover:text-accent">JewelleryHub</a>
+          Powered by <a href={MARKETING_URL} className="tap hover:text-accent">JewelleryHub</a>
         </p>
       </div>
     </main>

@@ -119,4 +119,11 @@ body {
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--jh-color-accent-light), transparent);
   }
+
+  .tap,
+  nav[aria-label="Breadcrumb"] a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    margin-block: -0.375rem;
+  }
 }

@@ -5,7 +5,8 @@ A multi-tenant SaaS for jewellery wholesalers. Each wholesaler gets a branded we
 | App | Stack | Dev URL |
 |---|---|---|
 | `apps/backend` | Node.js, Express 5, TypeScript, Prisma 7, PostgreSQL | http://localhost:4000 (docs: `/api/docs`) |
-| `apps/storefront` | Next.js 16, React, Tailwind CSS v4 | http://localhost:3000 |
+| `apps/marketing` | Next.js 16, React, Tailwind CSS v4 (JewelleryHub sales site: features, pricing, demo, book a demo) | http://localhost:3001 |
+| `apps/storefront` | Next.js 16, React, Tailwind CSS v4 (customer jewellery stores only) | http://localhost:3000 |
 | `apps/admin` | Angular 21, Angular Material (Super Admin and Wholesaler areas) | http://localhost:4300 |
 
 Each app has its own `package.json`, its own design tokens (colours, fonts, radius, shadows) and can be built and deployed on its own. **All guides in one PDF: [docs/JewelleryHub-Guides.pdf](docs/JewelleryHub-Guides.pdf)** (rebuild with `npm run guides:pdf`; includes the [original requirements](docs/original-requirements.md)).
@@ -22,12 +23,14 @@ Docker and a system-wide PostgreSQL are not needed. In development the backend r
 npm run install:all
 cp apps/backend/.env.example apps/backend/.env        # then set the three secrets (48 random bytes each)
 cp apps/storefront/.env.example apps/storefront/.env.local
+cp apps/marketing/.env.example apps/marketing/.env.local
 
 npm run db:start     # terminal 1: local PostgreSQL on :5433 (keep running)
 npm run db:setup     # once: migrations and demo data
 npm run dev:api      # terminal 2
 npm run dev:store    # terminal 3
-npm run dev:admin    # terminal 4
+npm run dev:marketing # terminal 4
+npm run dev:admin    # terminal 5
 ```
 
 Generate a secret with: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`
@@ -49,7 +52,8 @@ All accounts use the password **`Demo@12345`**.
 
 Storefront walk-through:
 
-- http://localhost:3000: the marketing site.
+- http://localhost:3001: the JewelleryHub sales site (features, pricing, demo, book a demo).
+- http://localhost:3000: the customer store. It opens the Surana demo store (`DEFAULT_STORE_SLUG`).
 - http://localhost:3000/store/surana: switch the branch in the header. The Diamond Ring shows **Surat 50 · Mumbai 25 · Ahmedabad 10 · Rajkot 15** in stock, Mumbai shows its own price (₹46,800), and Ahmedabad size 8 is out of stock.
 - Add items to the enquiry list and send it. WhatsApp opens to **the selected branch's** number with the branch, codes, variants and quantities filled in.
 - http://localhost:3000/store/abc-jewellers: a separate tenant with separate data.

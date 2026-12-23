@@ -56,7 +56,7 @@ export function PricingCards({ data }: { data: PlansResponse | null }) {
           <div key={p.id} className={`card flex flex-col p-8 ${hot ? "border-accent shadow-lg ring-1 ring-accent/40" : ""}`}>
             <div className="flex items-center justify-between">
               <h3 className="font-display text-3xl">{p.name}</h3>
-              {hot && <span className="rounded-pill bg-accent-soft px-3 py-1 text-xs font-medium text-accent-strong">Most chosen</span>}
+              {hot && <span className="rounded-pill bg-accent-soft px-3 py-1 text-xs font-medium text-accent-strong">Recommended</span>}
             </div>
             {p.description && <p className="mt-2 text-sm text-text-muted">{p.description}</p>}
             <p className="mt-6">

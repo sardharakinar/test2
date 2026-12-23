@@ -46,11 +46,22 @@ The apps are independent, so any of them can move to another host. The hosting-p
 - Root directory `apps/admin`, build `npm run build`, output `dist/admin/browser`.
 - `vercel.json` rewrites `/api/*` and `/media/*` to the Render URL, so the browser talks to `admin.jewelryhub.com/api`. Auth cookies are first-party and need no `SameSite=None`.
 
-## 5. Storefront (Vercel)
+## 5. Sales website (Vercel)
+
+The JewelleryHub sales site (home, features, pricing, demo, book a demo, contact) is its own project.
+
+- Root directory `apps/marketing`.
+- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://jewelryhub.com`, `NEXT_PUBLIC_STORE_URL=https://stores.jewelryhub.com`.
+- Add `jewelryhub.com` and `www.jewelryhub.com` to the project.
+
+## 5b. Customer stores (Vercel)
+
+The store app shows only jewellery products. Every wholesaler domain points here.
 
 - Root directory `apps/storefront`.
-- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://jewelryhub.com`, `PLATFORM_HOSTS=jewelryhub.com,www.jewelryhub.com`, `NEXT_PUBLIC_MEDIA_HOSTS=https://media.jewelryhub.com` (include `https://`).
-- Add `jewelryhub.com` and `www.jewelryhub.com` to the project.
+- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://stores.jewelryhub.com`, `NEXT_PUBLIC_MARKETING_URL=https://jewelryhub.com`, `PLATFORM_HOSTS=stores.jewelryhub.com`, `NEXT_PUBLIC_MEDIA_HOSTS=https://media.jewelryhub.com` (include `https://`). Leave `DEFAULT_STORE_SLUG` empty so `stores.jewelryhub.com/` sends visitors to the sales site; demo stores open at `stores.jewelryhub.com/store/<slug>`.
+- Add `stores.jewelryhub.com` to the project.
+- On Render set `STOREFRONT_URL=https://stores.jewelryhub.com` and add `https://jewelryhub.com` to `CORS_ORIGINS` (the Book a Demo form posts from the sales site).
 
 ## 6. Customer domains (Vercel adapter)
 

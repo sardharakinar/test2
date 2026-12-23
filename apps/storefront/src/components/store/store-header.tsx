@@ -61,7 +61,7 @@ export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: s
           <span className="truncate font-display text-xl leading-none text-text sm:text-2xl">{store.storeName}</span>
         </BranchLink>
 
-        <form onSubmit={search} role="search" className="ml-auto hidden max-w-sm flex-1 items-center md:flex">
+        <form onSubmit={search} role="search" className="ml-auto hidden max-w-sm flex-1 items-center lg:flex">
           <label htmlFor="store-search" className="sr-only">Search products</label>
           <div className="relative w-full">
             <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-subtle" />
@@ -69,7 +69,7 @@ export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: s
           </div>
         </form>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <div className="hidden md:block">
             <BranchSelector />
           </div>
@@ -99,7 +99,7 @@ export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: s
       {menu && (
         <div className="border-t border-border bg-background lg:hidden">
           <div className="container-jh py-4">
-            <form onSubmit={search} role="search" className="mb-3 md:hidden">
+            <form onSubmit={search} role="search" className="mb-3">
               <label htmlFor="store-search-m" className="sr-only">Search products</label>
               <input id="store-search-m" name="q" placeholder="Search by name or code" className="input rounded-pill" />
             </form>

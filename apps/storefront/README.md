@@ -1,6 +1,6 @@
 # JewelleryHub Storefront (Next.js)
 
-Customer-facing app: the JewelleryHub marketing site and every wholesaler's branded storefront, served by one Next.js 16 deployment.
+Customer store app: every wholesaler's branded jewellery website (products, catalogues, branches, WhatsApp enquiry). It shows jewellery only. The JewelleryHub sales site (features, pricing, demo) is a separate app in `apps/marketing`.
 
 ## Run
 
@@ -20,14 +20,16 @@ Design tokens (colours, fonts, radius, shadows) belong to this app only: edit `s
 | `NEXT_PUBLIC_API_URL` | Backend URL used by the browser (lead forms) |
 | `API_URL` | Backend URL used server-side (defaults to `NEXT_PUBLIC_API_URL`) |
 | `NEXT_PUBLIC_ADMIN_URL` | Admin app URL for the Login link |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL of the marketing site |
-| `PLATFORM_HOSTS` | Hostnames that show the marketing site (everything else is resolved as a wholesaler domain) |
+| `NEXT_PUBLIC_SITE_URL` | Platform URL of this store app (e.g. `https://stores.jewelryhub.com`) |
+| `NEXT_PUBLIC_MARKETING_URL` | JewelleryHub sales site, used by the "Powered by JewelleryHub" link |
+| `DEFAULT_STORE_SLUG` | Store served at the root of a platform host, like its own domain (`surana` locally: `http://localhost:3000/products?branch=rajkot`). `/store/<slug>` still opens other stores. Empty: `/` redirects to the sales site |
+| `PLATFORM_HOSTS` | Hostnames of this app itself (everything else is resolved as a wholesaler domain) |
 | `NEXT_PUBLIC_MEDIA_HOSTS` | Comma-separated media URL patterns allowed for `next/image` (e.g. your R2 public URL) |
 | `NEXT_PUBLIC_IMAGE_OPTIMIZE` | `true` to use the Next image optimiser; default serves backend thumbnails directly |
 
 ## Routes
 
-Marketing: `/`, `/features`, `/how-it-works`, `/pricing`, `/about`, `/contact`, `/book-demo`, `/login`, `/demo`.
+Platform host: with `DEFAULT_STORE_SLUG` set, every path outside `/store/`, `/site-status/` and `/api/` is served from that store at the root; otherwise `/` redirects to the sales site.
 
 Store (path mode `/store/<tenant>`; on a custom domain the same pages are served from `/`):
 `/`, `/products`, `/products/<slug>`, `/catalogues`, `/catalogues/<slug>`, `/enquiry`, `/branches`, `/sitemap.xml`, `/robots.txt`.
@@ -42,7 +44,7 @@ The enquiry list is stored in `localStorage` per tenant. Sending posts to `/<bas
 
 ## Domain resolution (`src/proxy.ts`)
 
-1. If the Host is a platform host, the marketing site is served.
+1. If the Host is a platform host, the path is served as is (`/store/<tenant>/...`).
 2. Otherwise the Host (port removed) is resolved via `GET /api/public/storefront/domain-resolution` (cached 30 s in memory).
 3. `ACTIVE` → rewrite to `/store/<tenant><path>` and set `x-store-base: ""` so links are root-relative. Secondary domains / `www` redirect (308) to the primary domain when the backend returns `redirectTo`.
 4. Any other status → a neutral page under `/site-status/*` that never reveals another tenant's data. Paths like `/store/<other-tenant>` on a custom domain return 404.

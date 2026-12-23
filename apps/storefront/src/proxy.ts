@@ -7,6 +7,8 @@ const PLATFORM = (process.env.PLATFORM_HOSTS || process.env.NEXT_PUBLIC_PLATFORM
   .filter(Boolean);
 const DEV = process.env.NODE_ENV !== "production";
 const DEV_HOST_COOKIE = "jh_dev_host";
+const DEFAULT_STORE = (process.env.DEFAULT_STORE_SLUG || "").trim().toLowerCase();
+const OWN_PATHS = ["/store/", "/site-status/", "/api/", "/_next/"];
 const TTL = 30_000;
 
 type Resolution =
@@ -82,6 +84,9 @@ export async function proxy(req: NextRequest) {
   const headers = cleanHeaders(req);
 
   if (!host || isPlatform(host) || url.pathname.startsWith("/api/storefront-health")) {
+    if (DEFAULT_STORE && host && !OWN_PATHS.some((p) => url.pathname.startsWith(p))) {
+      return serveStore(url, headers, DEFAULT_STORE, host);
+    }
     return NextResponse.next({ request: { headers } });
   }
 
@@ -101,17 +106,22 @@ export async function proxy(req: NextRequest) {
     return NextResponse.redirect(`${proto}://${r.redirectTo}${port}${url.pathname}${url.search}`, 308);
   }
 
-  const target = url.clone();
-  let path = url.pathname;
-  if (path.startsWith("/store/") || path.startsWith("/site-status/")) {
+  if (url.pathname.startsWith("/store/") || url.pathname.startsWith("/site-status/")) {
+    const target = url.clone();
     target.pathname = "/site-status/not-found";
     return NextResponse.rewrite(target, { request: { headers }, status: 404 });
   }
+  return serveStore(url, headers, r.tenantSlug, r.hostname);
+}
+
+function serveStore(url: NextRequest["nextUrl"], headers: Headers, tenantSlug: string, hostname: string) {
+  const target = url.clone();
+  let path = url.pathname;
   if (path === "/robots.txt") path = "/robots-store.txt";
-  target.pathname = `/store/${r.tenantSlug}${path === "/" ? "" : path}`;
+  target.pathname = `/store/${tenantSlug}${path === "/" ? "" : path}`;
   headers.set("x-store-base", "");
-  headers.set("x-store-tenant", r.tenantSlug);
-  headers.set("x-store-host", r.hostname);
+  headers.set("x-store-tenant", tenantSlug);
+  headers.set("x-store-host", hostname);
   return NextResponse.rewrite(target, { request: { headers } });
 }
 

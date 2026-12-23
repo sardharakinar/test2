@@ -13,7 +13,7 @@ export default function LoginPage() {
         <p className="mt-3 text-sm text-text-muted">Wholesaler owners, branch managers, staff and platform administrators sign in to the admin panel.</p>
         <a href={`${ADMIN_URL}/login`} className="btn btn-primary mt-8 w-full">Continue to admin panel</a>
         <p className="mt-6 text-xs text-text-subtle">
-          Retailers and customers do not need an account — just <Link href="/demo" className="text-accent underline">browse a store</Link> and enquire on WhatsApp.
+          Retailers and customers do not need an account — just <Link href="/demo" className="tap text-accent underline">browse a store</Link> and enquire on WhatsApp.
         </p>
       </div>
     </section>

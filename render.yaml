@@ -58,4 +58,4 @@ services:
       - key: ALLOW_LOCAL_DEMO_DOMAINS
         value: "false"
       - key: PLATFORM_HOSTS
-        value: jewelryhub.com,www.jewelryhub.com
+        value: jewelryhub.com,www.jewelryhub.com,stores.jewelryhub.com

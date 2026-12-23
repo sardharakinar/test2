@@ -72,7 +72,7 @@ export default async function StoreHome({ params, searchParams }: { params: Para
               <p className="eyebrow">Selected for you</p>
               <h2 id="feat-h" className="mt-2 font-display text-4xl">Featured designs</h2>
             </div>
-            <Link href={storeHref(base, "/products", branch.slug, { sort: "featured" })} className="text-sm text-accent-strong hover:underline">View all</Link>
+            <Link href={storeHref(base, "/products", branch.slug, { sort: "featured" })} className="tap text-sm text-accent-strong hover:underline">View all</Link>
           </div>
           <div className="mt-8">
             <ProductGrid items={featured.items} base={base} branch={branch.slug} stockDisplayMode={featured.stockDisplayMode} showPrices={featured.showPrices} />
@@ -86,7 +86,7 @@ export default async function StoreHome({ params, searchParams }: { params: Para
             <p className="eyebrow">Just added</p>
             <h2 id="new-h" className="mt-2 font-display text-4xl">New arrivals</h2>
           </div>
-          <Link href={storeHref(base, "/products", branch.slug)} className="text-sm text-accent-strong hover:underline">View all</Link>
+          <Link href={storeHref(base, "/products", branch.slug)} className="tap text-sm text-accent-strong hover:underline">View all</Link>
         </div>
         <div className="mt-8">
           {latest.items.length ? (
@@ -104,7 +104,11 @@ export default async function StoreHome({ params, searchParams }: { params: Para
             {catalogues.items.slice(0, 3).map((c) => (
               <Link key={c.id} href={storeHref(base, `/catalogues/${c.slug}`, branch.slug)} className="card group overflow-hidden">
                 <div className="relative aspect-[16/9] bg-primary">
-                  {c.coverUrl && <Image src={c.coverUrl} alt="" fill sizes="(min-width:768px) 33vw, 100vw" unoptimized={IMAGE_UNOPTIMIZED} loading="lazy" className="object-cover" />}
+                  {c.coverUrl ? (
+                    <Image src={c.coverUrl} alt="" fill sizes="(min-width:768px) 33vw, 100vw" unoptimized={IMAGE_UNOPTIMIZED} loading="lazy" className="object-cover" />
+                  ) : (
+                    <span className="grid h-full place-items-center px-6 text-center font-display text-3xl text-accent-light">{c.title}</span>
+                  )}
                 </div>
                 <div className="p-5">
                   <p className="font-display text-2xl group-hover:text-accent-strong">{c.title}</p>
@@ -121,7 +125,7 @@ export default async function StoreHome({ params, searchParams }: { params: Para
           <p className="eyebrow">Visit or message us</p>
           <h2 className="mt-2 font-display text-4xl">Your selected branch</h2>
           <p className="mt-3 text-text-muted">Stock and prices on this website are shown for {branch.name}. Change the branch at the top of the page any time.</p>
-          <Link href={storeHref(base, "/branches", branch.slug)} className="mt-5 inline-block text-sm text-accent-strong hover:underline">See all {store.branches.length} branches</Link>
+          <Link href={storeHref(base, "/branches", branch.slug)} className="tap mt-5 text-sm text-accent-strong hover:underline">See all {store.branches.length} branches</Link>
         </div>
         <BranchCard branch={branch} selected />
       </section>

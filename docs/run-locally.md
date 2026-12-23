@@ -1,6 +1,6 @@
 # Run JewelleryHub on your computer
 
-Step-by-step guide to start the whole project locally: the database, the backend API, the website (storefront) and the admin panel. Written for Windows. macOS and Linux work the same way; use `cp` instead of `copy`.
+Step-by-step guide to start the whole project locally: the database, the backend API, the customer store website, the JewelleryHub sales website and the admin panel. Written for Windows. macOS and Linux work the same way; use `cp` instead of `copy`.
 
 You do **not** need Docker or a PostgreSQL install. The project starts its own PostgreSQL database.
 
@@ -12,10 +12,11 @@ You do **not** need Docker or a PostgreSQL install. The project starts its own P
 |---|---|---|---|
 | 1 | Database (PostgreSQL 17) | `apps/backend` | `localhost:5433` |
 | 2 | Backend API | `apps/backend` | http://localhost:4000 |
-| 3 | Website (storefront) | `apps/storefront` | http://localhost:3000 |
-| 4 | Admin panel | `apps/admin` | http://localhost:4300 |
+| 3 | Customer store website (jewellery products only) | `apps/storefront` | http://localhost:3000 |
+| 4 | JewelleryHub sales website (features, pricing, demo) | `apps/marketing` | http://localhost:3001 |
+| 5 | Admin panel | `apps/admin` | http://localhost:4300 |
 
-Each part runs in its **own terminal window**, so you will have 4 terminals open while working.
+Each part runs in its **own terminal window**, so you will have 5 terminals open while working.
 
 ---
 
@@ -66,6 +67,7 @@ This takes 3–10 minutes the first time. It installs the backend, website and a
 ```bash
 copy apps\backend\.env.example apps\backend\.env
 copy apps\storefront\.env.example apps\storefront\.env.local
+copy apps\marketing\.env.example apps\marketing\.env.local
 ```
 
 The admin panel needs no settings file.
@@ -131,22 +133,23 @@ One-time setup is finished.
 
 ## Part B: Start the project (every day)
 
-Open **4 terminals**, each in `D:\Backups\jewelryhub`, and run one command in each. Start them in this order.
+Open **5 terminals**, each in `D:\Backups\jewelryhub`, and run one command in each. Start them in this order.
 
 | Terminal | Command | Ready when you see |
 |---|---|---|
 | 1 | `npm run db:start` | `Local PostgreSQL 17 ready` |
 | 2 | `npm run dev:api` | `JewelleryHub API listening on http://localhost:4000` |
 | 3 | `npm run dev:store` | `Ready` and `http://localhost:3000` |
-| 4 | `npm run dev:admin` | `Local: http://localhost:4300/` |
+| 4 | `npm run dev:marketing` | `Ready` and `http://localhost:3001` |
+| 5 | `npm run dev:admin` | `Local: http://localhost:4300/` |
 
-Tip: in VS Code, the **split terminal** button lets you see all 4 side by side.
+Tip: in VS Code, the **split terminal** button lets you see all 5 side by side.
 
 ### Check that everything works
 
 1. http://localhost:4000/api/health should show an "ok" response.
-2. http://localhost:3000 should open the JewelleryHub marketing website.
-3. http://localhost:3000/store/surana should open the **Surana demo store**. Change the branch at the top and check that stock and prices change.
+2. http://localhost:3001 should open the JewelleryHub sales website (features, pricing, demo, book a demo).
+3. http://localhost:3000 should open the **Surana demo store** (customers only see jewellery here). http://localhost:3000/store/abc-jewellers opens the second demo store. Change the branch at the top and check that stock and prices change.
 4. http://localhost:4300 should open the **admin login**.
 
 ### Demo logins (admin at http://localhost:4300)

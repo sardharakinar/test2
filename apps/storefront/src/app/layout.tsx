@@ -9,8 +9,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "JewelleryHub — Websites & catalogues for jewellery wholesalers", template: "%s · JewelleryHub" },
-  description: "Give your jewellery wholesale business its own branded website, multi-branch stock, online catalogues and WhatsApp enquiries.",
+  title: { default: "Jewellery store", template: "%s" },
+  description: "Browse jewellery collections, check branch stock and enquire on WhatsApp.",
 };
 
 export const viewport: Viewport = {

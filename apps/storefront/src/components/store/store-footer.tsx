@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_URL } from "@/lib/config";
+import { MARKETING_URL } from "@/lib/config";
 import type { StoreInfo } from "@/lib/types";
 
 export function StoreFooter({ store }: { store: StoreInfo }) {
@@ -18,7 +18,7 @@ export function StoreFooter({ store }: { store: StoreInfo }) {
         </div>
       </div>
       <div className="border-t border-border py-4 text-center text-xs text-text-subtle">
-        © {new Date().getFullYear()} {store.tenant.name} · Powered by <Link href={SITE_URL} className="hover:text-accent">JewelleryHub</Link>
+        © {new Date().getFullYear()} {store.tenant.name} · Powered by <Link href={MARKETING_URL} className="tap hover:text-accent">JewelleryHub</Link>
       </div>
     </footer>
   );
