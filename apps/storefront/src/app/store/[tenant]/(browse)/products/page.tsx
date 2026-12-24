@@ -7,6 +7,7 @@ import { getStoreBase } from "@/lib/store-base";
 import { ProductGrid } from "@/components/store/product-grid";
 import { Pagination } from "@/components/store/pagination";
 import { FiltersPanel } from "@/components/store/filters-panel";
+import { AutoFilterForm } from "@/components/store/auto-filter-form";
 
 type Params = Promise<{ tenant: string }>;
 
@@ -67,7 +68,7 @@ export default async function ProductsPage({ params, searchParams }: { params: P
       </nav>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-5xl">{q ? `Results for “${q}”` : cat ? cat.name : "All jewellery"}</h1>
+          <h1 className="text-3xl font-normal uppercase tracking-[0.04em]">{q ? `Results for “${q}”` : cat ? cat.name : "All jewellery"}</h1>
           <p className="mt-2 text-sm text-text-muted">
             {list.total} {list.total === 1 ? "design" : "designs"} available at <strong className="font-medium text-text">{branch.name}</strong>
           </p>
@@ -77,11 +78,11 @@ export default async function ProductsPage({ params, searchParams }: { params: P
       <div className="mt-8 grid gap-10 lg:grid-cols-[240px_1fr] *:min-w-0">
         <aside aria-label="Filters">
           <FiltersPanel activeCount={[q, category, availability, minPrice, maxPrice].filter((v) => v !== undefined && v !== "").length}>
-          <form method="get" action={storeHref(base, "/products")} className="card space-y-5 p-5 lg:sticky lg:top-40">
+          <AutoFilterForm action={storeHref(base, "/products")} className="card space-y-5 p-5 lg:sticky lg:top-40">
             <input type="hidden" name="branch" value={branch.slug} />
             <div>
               <label htmlFor="f-q" className="label">Search</label>
-              <input id="f-q" name="q" defaultValue={q} placeholder="Name or code" className="input" />
+              <input id="f-q" name="q" type="search" defaultValue={q} placeholder="Name or code" autoComplete="off" className="input" />
             </div>
             <div>
               <label htmlFor="f-cat" className="label">Category</label>
@@ -114,10 +115,10 @@ export default async function ProductsPage({ params, searchParams }: { params: P
               </select>
             </div>
             <div className="flex gap-2">
-              <button type="submit" className="btn btn-primary flex-1 px-4 py-2">Apply</button>
-              {filtered && <Link href={storeHref(base, "/products", branch.slug)} className="btn btn-outline px-4 py-2">Clear</Link>}
+              <button type="submit" className="btn btn-primary flex-1 px-4 py-2 group-data-enhanced/filters:hidden">Apply</button>
+              {filtered && <Link href={storeHref(base, "/products", branch.slug)} scroll={false} className="btn btn-outline flex-1 px-4 py-2">Clear filters</Link>}
             </div>
-          </form>
+          </AutoFilterForm>
           </FiltersPanel>
         </aside>
 
@@ -129,7 +130,7 @@ export default async function ProductsPage({ params, searchParams }: { params: P
             </>
           ) : (
             <div className="card grid place-items-center p-14 text-center">
-              <p className="font-display text-3xl">No designs match</p>
+              <p className="text-xl font-normal uppercase tracking-[0.03em]">No designs match</p>
               <p className="mt-2 max-w-md text-sm text-text-muted">Nothing matches these filters at {branch.name}. Try removing a filter or check another branch.</p>
               <Link href={storeHref(base, "/products", branch.slug)} className="btn btn-outline mt-6">Clear filters</Link>
             </div>

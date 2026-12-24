@@ -38,7 +38,8 @@ export const api = {
   products: (slug: string, params: Record<string, string | number | undefined>) => get<ProductList>(`${t(slug)}/products${qs(params)}`),
   product: (slug: string, product: string, branch?: string) => get<ProductDetail>(`${t(slug)}/products/${encodeURIComponent(product)}${qs({ branch })}`),
   catalogues: (slug: string, branch?: string) => get<CatalogueList>(`${t(slug)}/catalogues${qs({ branch })}`),
-  catalogue: (slug: string, catalogue: string, branch?: string) => get<CatalogueDetail>(`${t(slug)}/catalogues/${encodeURIComponent(catalogue)}${qs({ branch })}`),
+  catalogue: (slug: string, catalogue: string, branch?: string, filters: Record<string, string | number | undefined> = {}) =>
+    get<CatalogueDetail>(`${t(slug)}/catalogues/${encodeURIComponent(catalogue)}${qs({ branch, ...filters })}`),
   sitemap: (slug: string) => get<SitemapData>(`${t(slug)}/sitemap-data`),
 };
 

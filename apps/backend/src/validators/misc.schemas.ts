@@ -87,6 +87,15 @@ export const publicProductsQuery = z.object({
 
 export const publicBranchQuery = z.object({ branch: z.string().trim().max(80).optional() });
 
+export const publicCatalogueQuery = z.object({
+  branch: z.string().trim().max(80).optional(),
+  q: z.string().trim().max(100).optional(),
+  minPrice: z.coerce.number().min(0).optional(),
+  maxPrice: z.coerce.number().min(0).optional(),
+  availability: z.enum(['in_stock', 'all']).optional(),
+  sort: z.enum(['price_asc', 'price_desc', 'name', 'featured']).optional(),
+});
+
 export const publicEnquirySchema = z.object({
   branch: z.string().trim().min(1).max(80),
   items: z.array(z.object({ productId: z.string().uuid(), variantId: z.string().uuid().optional(), quantity: z.number().int().min(1).max(10000) })).min(1).max(50),

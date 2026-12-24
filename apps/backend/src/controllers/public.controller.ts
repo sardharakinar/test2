@@ -6,6 +6,7 @@ import { platformService } from '../services/platform.service';
 import { appearanceService } from '../services/appearance.service';
 
 const slug = (req: Request) => req.params.tenantSlug as string;
+type CatalogueQuery = { branch?: string; q?: string; minPrice?: number; maxPrice?: number; availability?: 'in_stock' | 'all'; sort?: 'price_asc' | 'price_desc' | 'name' | 'featured' };
 type ProductsQuery = { branch?: string; category?: string; q?: string; minPrice?: number; maxPrice?: number; availability?: 'in_stock' | 'all'; sort?: never; featured?: string; page: number; pageSize: number };
 
 function cache(res: Response, seconds: number) {
@@ -67,7 +68,16 @@ export const publicController = {
   },
   catalogue: async (req: Request, res: Response) => {
     cache(res, 30);
-    res.json(await storefrontService.catalogue(slug(req), req.params.catalogue as string, (req.query as { branch?: string }).branch));
+    const q = req.query as unknown as CatalogueQuery;
+    res.json(
+      await storefrontService.catalogue(slug(req), req.params.catalogue as string, q.branch, {
+        q: q.q,
+        minPrice: q.minPrice,
+        maxPrice: q.maxPrice,
+        availability: q.availability,
+        sort: q.sort,
+      }),
+    );
   },
   sitemap: async (req: Request, res: Response) => {
     cache(res, 600);

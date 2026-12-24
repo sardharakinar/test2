@@ -371,7 +371,7 @@ export const storefrontService = {
     };
   },
 
-  async catalogue(slug: string, catalogueSlug: string, branchParam?: string) {
+  async catalogue(slug: string, catalogueSlug: string, branchParam?: string, filters: Pick<ListArgs, 'q' | 'minPrice' | 'maxPrice' | 'availability' | 'sort'> = {}) {
     const tenant = await loadTenant(slug);
     const branches = await activeBranches(tenant.id);
     const c = await prisma.catalogue.findFirst({
@@ -382,7 +382,7 @@ export const storefrontService = {
     const requested = branchParam ?? (c.branch?.isActive ? c.branch.slug : undefined);
     const { branch, fallback } = pickBranch(branches, requested);
     const ids = c.products.map((p) => p.productId);
-    const list = ids.length ? await listForBranch({ ...tenant, showPrices: tenant.showPrices && c.showPrices }, branch, { productIds: ids, pageSize: 60 }) : { items: [], total: 0 };
+    const list = ids.length ? await listForBranch({ ...tenant, showPrices: tenant.showPrices && c.showPrices }, branch, { ...filters, productIds: ids, pageSize: 60 }) : { items: [], total: 0 };
     return {
       branch: publicBranch(branch, tenant),
       branchFallback: fallback,
@@ -397,6 +397,7 @@ export const storefrontService = {
       },
       items: list.items,
       total: list.total,
+      catalogueTotal: ids.length,
     };
   },
 

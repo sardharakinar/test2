@@ -178,6 +178,7 @@ export interface CatalogueDetail {
   catalogue: { id: string; slug: string; title: string; description: string | null; coverUrl: string | null; showPrices: boolean; updatedAt: string };
   items: ProductCardData[];
   total: number;
+  catalogueTotal: number;
 }
 
 export interface Plan {
