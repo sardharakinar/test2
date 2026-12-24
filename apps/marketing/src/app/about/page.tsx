@@ -14,7 +14,7 @@ export default function AboutPage() {
           <p>We are a new company and are onboarding our first wholesalers. We would rather show you the product working than show you numbers we do not have yet.</p>
         </div>
         <div className="card p-8">
-          <h2 className="font-display text-3xl">What we care about</h2>
+          <h2 className="section-title">What we care about</h2>
           <ul className="mt-5 space-y-4 text-sm text-text-muted">
             <li><strong className="text-text">Your brand first.</strong> Your customers see your name and domain, not ours.</li>
             <li><strong className="text-text">Your data stays yours.</strong> Every business is isolated and access is checked on the server.</li>

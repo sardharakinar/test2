@@ -18,7 +18,7 @@ export function BranchCard({ branch, selected = false, compact = false, action }
     <div className={`card flex flex-col p-6 ${selected ? "border-accent ring-1 ring-accent/40" : ""}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-2xl">{branch.name}</h3>
+          <h3 className="text-lg font-normal">{branch.name}</h3>
           {branch.isPrimary && <p className="mt-0.5 text-[11px] uppercase tracking-widest text-accent">Main branch</p>}
         </div>
         {selected && <span className="rounded-pill bg-accent-soft px-2.5 py-1 text-[11px] font-medium text-accent-strong">Selected</span>}

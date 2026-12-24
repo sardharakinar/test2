@@ -68,7 +68,7 @@ export function EnquiryCart() {
     return (
       <div className="card mx-auto max-w-xl p-10 text-center" role="status">
         <p className="eyebrow">Enquiry ready</p>
-        <h2 className="mt-3 font-display text-4xl">Continue in WhatsApp</h2>
+        <h2 className="mt-3 text-2xl font-normal uppercase tracking-[0.03em]">Continue in WhatsApp</h2>
         <p className="mt-3 text-sm text-text-muted">Your enquiry <strong className="text-text">{result.reference}</strong> has been prepared for {result.branch.name}. If WhatsApp did not open, use the button below.</p>
         <a href={result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp mt-7"><IconWhatsApp /> Open WhatsApp</a>
         <div className="mt-6"><BranchLink path="/products" className="text-sm text-accent-strong underline">Continue browsing</BranchLink></div>
@@ -81,7 +81,7 @@ export function EnquiryCart() {
   if (!cart.items.length) {
     return (
       <div className="card mx-auto max-w-xl p-12 text-center">
-        <h2 className="font-display text-3xl">Your enquiry list is empty</h2>
+        <h2 className="text-xl font-normal uppercase tracking-[0.03em]">Your enquiry list is empty</h2>
         <p className="mt-3 text-sm text-text-muted">Add designs you are interested in, then send them to a branch on WhatsApp in one message.</p>
         <BranchLink path="/products" className="btn btn-primary mt-7">Browse jewellery</BranchLink>
       </div>
@@ -99,11 +99,11 @@ export function EnquiryCart() {
                 {i.imageUrl && <Image src={i.imageUrl} alt="" fill sizes="80px" unoptimized={IMAGE_UNOPTIMIZED} className="object-cover" />}
               </BranchLink>
               <div className="min-w-0 flex-1">
-                <BranchLink path={`/products/${i.slug}`} className="font-display text-xl leading-tight hover:text-accent-strong">{i.name}</BranchLink>
+                <BranchLink path={`/products/${i.slug}`} className="text-base font-normal leading-tight hover:text-theme">{i.name}</BranchLink>
                 <p className="mt-0.5 text-xs text-text-muted">Code {i.code}{i.variantLabel !== "Standard" ? ` · ${i.variantLabel}` : ""}</p>
                 <div className="mt-3 flex items-center gap-3">
                   <label className="sr-only" htmlFor={`q-${i.variantId}`}>Quantity for {i.name}</label>
-                  <div className="flex items-center rounded-pill border border-border-strong">
+                  <div className="flex items-center rounded-md border border-border-strong">
                     <button type="button" aria-label={`Decrease ${i.name}`} className="h-9 w-9" onClick={() => cart.setQty(i.variantId, i.quantity - 1)}>−</button>
                     <input id={`q-${i.variantId}`} type="number" min={1} max={10000} value={i.quantity} onChange={(e) => cart.setQty(i.variantId, Number(e.target.value))} className="w-12 border-0 bg-transparent text-center text-sm focus:outline-none" />
                     <button type="button" aria-label={`Increase ${i.name}`} className="h-9 w-9" onClick={() => cart.setQty(i.variantId, i.quantity + 1)}>+</button>
@@ -119,7 +119,7 @@ export function EnquiryCart() {
 
       <section aria-labelledby="send-h">
         <form onSubmit={send} className="card space-y-4 p-6 lg:sticky lg:top-40">
-          <h2 id="send-h" className="font-display text-3xl">Send enquiry</h2>
+          <h2 id="send-h" className="text-xl font-normal uppercase tracking-[0.03em]">Send enquiry</h2>
           <div>
             <p className="label">Send to branch</p>
             <BranchSelector variant="bar" />

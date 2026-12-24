@@ -7,7 +7,7 @@ export function SectionHeading({ eyebrow, title, intro, center = false }: { eyeb
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-4xl leading-tight text-text md:text-5xl">{title}</h2>
+      <h2 className="section-title mt-3">{title}</h2>
       {intro && <p className="mt-4 text-base leading-relaxed text-text-muted">{intro}</p>}
     </div>
   );
@@ -27,8 +27,8 @@ export function FeatureGrid() {
     <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
       {FEATURES.map((f, i) => (
         <div key={f.title} className="bg-surface p-8">
-          <span className="font-display text-sm text-accent">0{i + 1}</span>
-          <h3 className="mt-3 font-display text-2xl text-text">{f.title}</h3>
+          <span className="text-xs font-medium text-accent">0{i + 1}</span>
+          <h3 className="mt-3 text-base font-medium uppercase tracking-[0.04em] text-text">{f.title}</h3>
           <p className="mt-3 text-sm leading-relaxed text-text-muted">{f.body}</p>
         </div>
       ))}
@@ -45,7 +45,7 @@ const LIMIT_ROWS: { label: string; get: (p: PlansResponse["plans"][number]) => s
 
 export function PricingCards({ data }: { data: PlansResponse | null }) {
   if (!data || !data.plans.length) {
-    return <p className="card p-8 text-center text-sm text-text-muted">Pricing is being updated. Please <Link className="text-accent underline" href="/contact">contact us</Link> for current plans.</p>;
+    return <p className="card p-8 text-center text-sm text-text-muted">Pricing is being updated. Please <Link className="text-text underline hover:text-theme" href="/contact">contact us</Link> for current plans.</p>;
   }
   const highlight = data.plans.length > 1 ? data.plans[Math.floor(data.plans.length / 2)]!.id : null;
   return (
@@ -55,12 +55,12 @@ export function PricingCards({ data }: { data: PlansResponse | null }) {
         return (
           <div key={p.id} className={`card flex flex-col p-8 ${hot ? "border-accent shadow-lg ring-1 ring-accent/40" : ""}`}>
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-3xl">{p.name}</h3>
-              {hot && <span className="rounded-pill bg-accent-soft px-3 py-1 text-xs font-medium text-accent-strong">Recommended</span>}
+              <h3 className="text-lg font-medium uppercase tracking-[0.06em] text-text">{p.name}</h3>
+              {hot && <span className="rounded-md bg-theme px-3 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-white">Recommended</span>}
             </div>
             {p.description && <p className="mt-2 text-sm text-text-muted">{p.description}</p>}
             <p className="mt-6">
-              <span className="font-display text-5xl text-text">{formatInr(p.priceMonthly)}</span>
+              <span className="text-3xl font-medium text-text">{formatInr(p.priceMonthly)}</span>
               <span className="text-sm text-text-muted"> / month</span>
             </p>
             <dl className="mt-6 space-y-2 border-y border-border py-5 text-sm">
@@ -106,9 +106,9 @@ export function Faq() {
     <div className="divide-y divide-border rounded-xl border border-border bg-surface">
       {FAQS.map((f) => (
         <details key={f.q} className="group p-6 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl text-text">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-normal text-text">
             {f.q}
-            <span className="text-2xl text-accent transition-transform group-open:rotate-45">+</span>
+            <span className="text-xl text-text-muted transition-transform group-open:rotate-45">+</span>
           </summary>
           <p className="mt-3 text-sm leading-relaxed text-text-muted">{f.a}</p>
         </details>
@@ -120,15 +120,13 @@ export function Faq() {
 export function CtaBand() {
   return (
     <section className="container-jh mt-24">
-      <div className="relative overflow-hidden rounded-xl bg-primary px-8 py-16 text-center text-primary-contrast md:px-16">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-accent/40" />
-        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-accent/30" />
-        <p className="eyebrow">See it with your products</p>
-        <h2 className="mx-auto mt-3 max-w-2xl font-display text-4xl md:text-5xl">A website your retailers will actually use</h2>
+      <div className="relative overflow-hidden rounded-lg bg-primary px-8 py-20 text-center text-primary-contrast md:px-16">
+                        <p className="eyebrow !text-accent-light">See it with your products</p>
+        <h2 className="section-title mx-auto mt-3 max-w-2xl !text-primary-contrast">A website your retailers will actually use</h2>
         <p className="mx-auto mt-4 max-w-xl text-sm text-primary-contrast/75">Book a 30-minute walkthrough. We will show the storefront, branch stock and WhatsApp enquiries using a demo business.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/book-demo" className="btn btn-accent">Book a Demo</Link>
-          <Link href="/demo" className="btn border border-primary-contrast/30 text-primary-contrast hover:border-accent-light">Explore Demo Store</Link>
+          <Link href="/book-demo" className="btn border-primary-contrast bg-primary-contrast text-[13px] uppercase tracking-[0.08em] text-text hover:bg-transparent hover:text-primary-contrast">Book a Demo</Link>
+          <Link href="/demo" className="btn border-primary-contrast text-[13px] uppercase tracking-[0.08em] text-primary-contrast hover:bg-primary-contrast hover:text-text">Explore Demo Store</Link>
         </div>
       </div>
     </section>
@@ -137,11 +135,11 @@ export function CtaBand() {
 
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
   return (
-    <section className="border-b border-border bg-surface-muted/50">
-      <div className="container-jh py-16 md:py-20">
+    <section className="border-b border-border bg-surface-alt">
+      <div className="container-jh py-16 text-center md:py-20">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl font-display text-5xl leading-tight md:text-6xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-muted">{intro}</p>
+        <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-normal leading-tight md:text-[3.375rem]">{title}</h1>
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-text-muted">{intro}</p>
       </div>
     </section>
   );

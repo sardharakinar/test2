@@ -81,19 +81,43 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
         stockDisplayMode={d.stockDisplayMode}
         showPrices={d.showPrices}
         availableAtBranch={d.availableAtBranch}
-      />
+      >
+        <section className="card p-6" aria-labelledby="branch-h">
+          <p className="eyebrow">Selected branch</p>
+          <h2 id="branch-h" className="mt-2 text-lg font-normal">{b.name}</h2>
+          <ul className="mt-4 space-y-2.5 text-sm text-text-muted">
+            {(b.addressLine || b.city) && <li className="flex gap-2.5"><IconPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{[b.addressLine, b.city, b.state, b.pincode].filter(Boolean).join(", ")}</li>}
+            {b.phone && <li className="flex gap-2.5"><IconPhone className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a href={telHref(b.phone)} className="hover:text-text">{b.phone}</a></li>}
+            {b.whatsapp && <li className="flex gap-2.5"><IconWhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-success" />WhatsApp {b.whatsapp}</li>}
+          </ul>
+        </section>
+        {d.otherBranches.length > 0 && (
+          <section className="card p-6" aria-labelledby="other-h">
+            <h2 id="other-h" className="text-lg font-normal">Also at other branches</h2>
+            <ul className="mt-4 divide-y divide-border">
+              {d.otherBranches.map((o) => (
+                <li key={o.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <Link href={storeHref(base, `/products/${p.slug}`, o.slug)} className="font-medium hover:text-theme">{o.name}</Link>
+                  <AvailabilityBadge availability={o.availability} label={o.availabilityLabel} />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-text-subtle">Select a branch to see its stock, price and contact.</p>
+          </section>
+        )}
+      </ProductView>
 
-      <div className="mt-16 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div className="min-w-0 space-y-10">
+      {(p.description || p.specifications.length > 0 || p.variants.length > 1) && (
+        <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16 *:min-w-0">
           {p.description && (
             <section>
-              <h2 className="font-display text-3xl">Description</h2>
+              <h2 className="text-xl font-normal uppercase tracking-[0.03em]">Description</h2>
               <p className="mt-3 whitespace-pre-line leading-relaxed text-text-muted">{p.description}</p>
             </section>
           )}
           {p.specifications.length > 0 && (
             <section>
-              <h2 className="font-display text-3xl">Specifications</h2>
+              <h2 className="text-xl font-normal uppercase tracking-[0.03em]">Specifications</h2>
               <dl className="mt-4 divide-y divide-border rounded-lg border border-border bg-surface">
                 {p.specifications.map((s) => (
                   <div key={s.label} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 px-5 py-3 text-sm">
@@ -106,7 +130,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
           )}
           {p.variants.length > 1 && (
             <section>
-              <h2 className="font-display text-3xl">All options at {b.name}</h2>
+              <h2 className="text-xl font-normal uppercase tracking-[0.03em]">All options at {b.name}</h2>
               <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
                 <table className="w-full text-sm">
                   <thead className="bg-surface-muted/60 text-left text-xs uppercase tracking-wider text-text-muted">
@@ -136,37 +160,11 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
             </section>
           )}
         </div>
-
-        <aside className="min-w-0 space-y-6">
-          <section className="card p-6" aria-labelledby="branch-h">
-            <p className="eyebrow">Selected branch</p>
-            <h2 id="branch-h" className="mt-2 font-display text-2xl">{b.name}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-text-muted">
-              {(b.addressLine || b.city) && <li className="flex gap-2.5"><IconPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{[b.addressLine, b.city, b.state, b.pincode].filter(Boolean).join(", ")}</li>}
-              {b.phone && <li className="flex gap-2.5"><IconPhone className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a href={telHref(b.phone)} className="hover:text-text">{b.phone}</a></li>}
-              {b.whatsapp && <li className="flex gap-2.5"><IconWhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-success" />WhatsApp {b.whatsapp}</li>}
-            </ul>
-          </section>
-          {d.otherBranches.length > 0 && (
-            <section className="card p-6" aria-labelledby="other-h">
-              <h2 id="other-h" className="font-display text-2xl">Also at other branches</h2>
-              <ul className="mt-4 divide-y divide-border">
-                {d.otherBranches.map((o) => (
-                  <li key={o.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
-                    <Link href={storeHref(base, `/products/${p.slug}`, o.slug)} className="font-medium hover:text-accent-strong">{o.name}</Link>
-                    <AvailabilityBadge availability={o.availability} label={o.availabilityLabel} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-text-subtle">Select a branch to see its stock, price and contact.</p>
-            </section>
-          )}
-        </aside>
-      </div>
+        )}
 
       {d.related.length > 0 && (
         <section className="mt-20" aria-labelledby="rel-h">
-          <h2 id="rel-h" className="font-display text-4xl">You may also like</h2>
+          <h2 id="rel-h" className="section-title">You may also like</h2>
           <div className="mt-8">
             <ProductGrid items={d.related} base={base} branch={b.slug} stockDisplayMode={d.stockDisplayMode} showPrices={d.showPrices} priorityCount={0} />
           </div>

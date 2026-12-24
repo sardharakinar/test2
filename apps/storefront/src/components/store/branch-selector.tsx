@@ -69,16 +69,16 @@ export function BranchSelector({ variant = "header" }: { variant?: "header" | "b
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className={`group flex items-center gap-2 rounded-pill border border-accent/50 bg-accent-soft/70 text-left transition-colors hover:border-accent ${variant === "bar" ? "w-full justify-between px-4 py-2.5" : "px-3.5 py-2"}`}
+        className={`group flex items-center gap-2 rounded-md border border-border bg-surface text-left transition-colors hover:border-primary ${variant === "bar" ? "w-full justify-between px-4 py-2.5" : "px-3.5 py-2"}`}
       >
         <span className="flex min-w-0 items-center gap-2">
-          <IconPin className="h-4 w-4 shrink-0 text-accent" />
+          <IconPin className="h-4 w-4 shrink-0 text-text-muted" />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="text-[10px] uppercase tracking-[0.18em] text-text-muted">Your branch</span>
-            <span className="truncate text-sm font-semibold text-text">{shown.name}{activePending ? "…" : ""}</span>
+            <span className="truncate text-sm font-medium text-text">{shown.name}{activePending ? "…" : ""}</span>
           </span>
         </span>
-        <IconChevron className={`h-4 w-4 shrink-0 text-accent transition-transform ${open ? "rotate-180" : ""}`} />
+        <IconChevron className={`h-4 w-4 shrink-0 text-text-muted transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
@@ -92,7 +92,7 @@ export function BranchSelector({ variant = "header" }: { variant?: "header" | "b
             className="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-xl border border-border bg-surface p-5 shadow-lg md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-full md:mt-2 md:w-80 md:rounded-xl md:p-3"
           >
             <div className="mb-3 flex items-center justify-between md:hidden">
-              <p className="font-display text-2xl">Select your branch</p>
+              <p className="text-lg uppercase tracking-[0.04em]">Select your branch</p>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-full p-1.5"><IconClose /></button>
             </div>
             <fieldset>
@@ -103,7 +103,7 @@ export function BranchSelector({ variant = "header" }: { variant?: "header" | "b
                 return (
                   <label key={b.slug} className={`flex cursor-pointer items-start gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-surface-muted has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${checked ? "bg-accent-soft" : ""}`}>
                     <input type="radio" name={`${id}-branch`} value={b.slug} checked={checked} onChange={() => choose(b.slug)} onKeyDown={(e) => e.key === "Enter" && choose(b.slug)} className="sr-only" />
-                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${checked ? "border-accent bg-accent text-on-dark" : "border-border-strong"}`}>{checked && <IconCheck className="h-3 w-3" />}</span>
+                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${checked ? "border-primary bg-primary text-on-dark" : "border-border-strong"}`}>{checked && <IconCheck className="h-3 w-3" />}</span>
                     <span className="min-w-0">
                       <span className="block text-sm font-medium text-text">
                         {b.name}

@@ -17,7 +17,7 @@ function HeroVisual() {
       <div className="card overflow-hidden shadow-lg">
         <div className="flex items-center justify-between border-b border-border px-5 py-3">
           <span className="font-display text-lg">Your Brand Jewellers</span>
-          <span className="flex items-center gap-1.5 rounded-pill border border-accent/50 bg-accent-soft px-3 py-1 text-xs text-accent-strong">Branch: Surat ▾</span>
+          <span className="flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1 text-xs text-text">Branch: Surat ▾</span>
         </div>
         <div className="grid grid-cols-2 gap-3 p-5">
           {["Solitaire Ring", "Bridal Necklace", "Diamond Studs", "Gold Kada"].map((n, i) => (
@@ -30,12 +30,12 @@ function HeroVisual() {
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-2 border-t border-border bg-surface-muted/60 px-5 py-3 text-xs text-text-muted">
+        <div className="flex items-center gap-2 border-t border-border bg-surface-alt px-5 py-3 text-xs text-text-muted">
           <IconWhatsApp className="h-4 w-4 text-success" /> Enquiry goes to the Surat branch WhatsApp
         </div>
       </div>
-      <div className="absolute -bottom-6 -left-6 -z-10 h-40 w-40 rounded-full border border-accent/30" />
-      <div className="absolute -right-8 -top-8 -z-10 h-28 w-28 rounded-full border border-accent/40" />
+      
+      
     </div>
   );
 }
@@ -48,10 +48,10 @@ export default async function HomePage() {
         <div className="container-jh grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr] *:min-w-0">
           <div>
             <p className="eyebrow">For jewellery wholesalers</p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] text-text md:text-7xl">
+            <h1 className="mt-4 font-display text-4xl font-normal leading-[1.1] text-text md:text-[3.375rem]">
               Your Jewellery Business. <span className="text-accent">Your Brand.</span> Your Website.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-muted">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-text-muted">
               Create your own jewellery website, manage your products and branches, and make it easier for retailers to explore your collection.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -84,8 +84,8 @@ export default async function HomePage() {
         </div>
         <div className="card overflow-hidden">
           <table className="w-full text-sm">
-            <caption className="border-b border-border px-6 py-4 text-left font-display text-xl">Example: Diamond Ring</caption>
-            <thead className="bg-surface-muted/60 text-left text-xs uppercase tracking-wider text-text-muted">
+            <caption className="border-b border-border px-6 py-4 text-left text-base font-medium uppercase tracking-[0.04em]">Example: Diamond Ring</caption>
+            <thead className="bg-surface-alt text-left text-xs uppercase tracking-wider text-text-muted">
               <tr><th className="px-6 py-3">Branch</th><th className="px-6 py-3 text-right">Stock</th></tr>
             </thead>
             <tbody>
@@ -105,7 +105,7 @@ export default async function HomePage() {
           ["Inventory control", "Branch-wise stock, low-stock alerts and transfer approvals keep every counter accurate."],
         ].map(([t, b]) => (
           <div key={t} className="card p-8">
-            <h3 className="font-display text-2xl">{t}</h3>
+            <h3 className="text-base font-medium uppercase tracking-[0.04em] text-text">{t}</h3>
             <p className="mt-3 text-sm leading-relaxed text-text-muted">{b}</p>
           </div>
         ))}

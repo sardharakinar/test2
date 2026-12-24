@@ -22,7 +22,7 @@ export default function FeaturesPage() {
       <section className="container-jh mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {MORE.map(([t, b]) => (
           <div key={t} className="card p-7">
-            <h3 className="font-display text-2xl">{t}</h3>
+            <h3 className="text-base font-medium uppercase tracking-[0.04em] text-text">{t}</h3>
             <p className="mt-2 text-sm leading-relaxed text-text-muted">{b}</p>
           </div>
         ))}

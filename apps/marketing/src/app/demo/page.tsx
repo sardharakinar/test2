@@ -16,8 +16,8 @@ export default function DemoPage() {
       <section className="container-jh mt-14 grid gap-6 md:grid-cols-2">
         {DEMOS.map((d) => (
           <div key={d.slug} className="card flex flex-col p-8">
-            <span className="w-fit rounded-pill bg-accent-soft px-3 py-1 text-xs text-accent-strong">{d.tag}</span>
-            <h2 className="mt-4 font-display text-3xl">{d.name}</h2>
+            <span className="w-fit rounded-md bg-accent-soft px-3 py-1 text-[11px] uppercase tracking-[0.08em] text-accent-strong">{d.tag}</span>
+            <h2 className="mt-4 font-display text-4xl font-normal">{d.name}</h2>
             <p className="mt-1 text-xs uppercase tracking-widest text-text-subtle">Fictional demo business</p>
             <p className="mt-4 flex-1 text-sm leading-relaxed text-text-muted">{d.body}</p>
             <a href={`${STORE_URL}/store/${d.slug}`} className="btn btn-primary mt-8 w-fit">Open {d.name}</a>

@@ -41,7 +41,7 @@ export function LeadForm({ kind, defaultMessage = "" }: { kind: "DEMO" | "CONTAC
     return (
       <div className="card p-10 text-center" role="status">
         <p className="eyebrow">Thank you</p>
-        <h3 className="mt-3 font-display text-3xl">{kind === "DEMO" ? "Your demo request is in" : "Message received"}</h3>
+        <h3 className="mt-3 font-display text-3xl font-normal md:text-4xl">{kind === "DEMO" ? "Your demo request is in" : "Message received"}</h3>
         <p className="mt-3 text-sm text-text-muted">Our team will contact you on the phone number you shared, usually within one working day.</p>
       </div>
     );

@@ -35,13 +35,11 @@ export default async function StoreHome({ params, searchParams }: { params: Para
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-surface-muted/40">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full border border-accent/25" />
-        <div className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 rounded-full border border-accent/20" />
+      <section className="relative overflow-hidden border-b border-border bg-surface-muted">
         <div className="container-jh relative py-16 md:py-24">
           <p className="eyebrow">Wholesale collection · {branch.name}</p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.05] md:text-7xl">{t.name}</h1>
-          {t.tagline && <p className="mt-5 max-w-2xl text-lg text-text-muted">{t.tagline}</p>}
+          <h1 className="mt-4 max-w-3xl text-4xl font-normal leading-tight md:text-5xl">{t.name}</h1>
+          {t.tagline && <p className="mt-5 max-w-2xl text-base text-text-muted md:text-lg">{t.tagline}</p>}
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={storeHref(base, "/products", branch.slug)} className="btn btn-primary">Browse the collection</Link>
             {branch.whatsappUrl && (
@@ -53,11 +51,11 @@ export default async function StoreHome({ params, searchParams }: { params: Para
 
       {categories.length > 0 && (
         <section className="container-jh mt-16" aria-labelledby="cat-h">
-          <h2 id="cat-h" className="font-display text-3xl">Shop by category</h2>
+          <h2 id="cat-h" className="section-title">Shop by category</h2>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {categories.map((c) => (
-              <Link key={c.id} href={storeHref(base, "/products", branch.slug, { category: c.slug })} className="card group p-5 transition-colors hover:border-accent">
-                <p className="font-display text-xl group-hover:text-accent-strong">{c.name}</p>
+              <Link key={c.id} href={storeHref(base, "/products", branch.slug, { category: c.slug })} className="card group p-5 text-center transition-colors hover:border-primary">
+                <p className="text-base uppercase tracking-[0.04em] group-hover:text-theme">{c.name}</p>
                 <p className="mt-1 text-xs text-text-muted">{c.productCount} {c.productCount === 1 ? "design" : "designs"} at {branch.name.replace(/ Branch$/, "")}</p>
               </Link>
             ))}
@@ -67,12 +65,10 @@ export default async function StoreHome({ params, searchParams }: { params: Para
 
       {featured.items.length > 0 && (
         <section className="container-jh mt-16" aria-labelledby="feat-h">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Selected for you</p>
-              <h2 id="feat-h" className="mt-2 font-display text-4xl">Featured designs</h2>
-            </div>
-            <Link href={storeHref(base, "/products", branch.slug, { sort: "featured" })} className="tap text-sm text-accent-strong hover:underline">View all</Link>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p className="eyebrow">Selected for you</p>
+            <h2 id="feat-h" className="section-title">Featured designs</h2>
+            <Link href={storeHref(base, "/products", branch.slug, { sort: "featured" })} className="tap text-sm text-text-muted underline hover:text-theme">View all</Link>
           </div>
           <div className="mt-8">
             <ProductGrid items={featured.items} base={base} branch={branch.slug} stockDisplayMode={featured.stockDisplayMode} showPrices={featured.showPrices} />
@@ -81,12 +77,10 @@ export default async function StoreHome({ params, searchParams }: { params: Para
       )}
 
       <section className="container-jh mt-16" aria-labelledby="new-h">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow">Just added</p>
-            <h2 id="new-h" className="mt-2 font-display text-4xl">New arrivals</h2>
-          </div>
-          <Link href={storeHref(base, "/products", branch.slug)} className="tap text-sm text-accent-strong hover:underline">View all</Link>
+        <div className="flex flex-col items-center gap-2 text-center">
+          <p className="eyebrow">Just added</p>
+          <h2 id="new-h" className="section-title">New arrivals</h2>
+          <Link href={storeHref(base, "/products", branch.slug)} className="tap text-sm text-text-muted underline hover:text-theme">View all</Link>
         </div>
         <div className="mt-8">
           {latest.items.length ? (
@@ -99,7 +93,7 @@ export default async function StoreHome({ params, searchParams }: { params: Para
 
       {catalogues && catalogues.items.length > 0 && (
         <section className="container-jh mt-16" aria-labelledby="cat2-h">
-          <h2 id="cat2-h" className="font-display text-4xl">Catalogues</h2>
+          <h2 id="cat2-h" className="section-title">Catalogues</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {catalogues.items.slice(0, 3).map((c) => (
               <Link key={c.id} href={storeHref(base, `/catalogues/${c.slug}`, branch.slug)} className="card group overflow-hidden">
@@ -107,11 +101,11 @@ export default async function StoreHome({ params, searchParams }: { params: Para
                   {c.coverUrl ? (
                     <Image src={c.coverUrl} alt="" fill sizes="(min-width:768px) 33vw, 100vw" unoptimized={IMAGE_UNOPTIMIZED} loading="lazy" className="object-cover" />
                   ) : (
-                    <span className="grid h-full place-items-center px-6 text-center font-display text-3xl text-accent-light">{c.title}</span>
+                    <span className="grid h-full place-items-center px-6 text-center text-2xl uppercase tracking-[0.06em] text-on-dark">{c.title}</span>
                   )}
                 </div>
                 <div className="p-5">
-                  <p className="font-display text-2xl group-hover:text-accent-strong">{c.title}</p>
+                  <p className="text-lg group-hover:text-theme">{c.title}</p>
                   <p className="mt-1 text-xs text-text-muted">{c.productCount} designs</p>
                 </div>
               </Link>
@@ -123,9 +117,9 @@ export default async function StoreHome({ params, searchParams }: { params: Para
       <section className="container-jh mt-16 grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-center *:min-w-0">
         <div>
           <p className="eyebrow">Visit or message us</p>
-          <h2 className="mt-2 font-display text-4xl">Your selected branch</h2>
+          <h2 className="mt-2 text-2xl uppercase tracking-[0.02em]">Your selected branch</h2>
           <p className="mt-3 text-text-muted">Stock and prices on this website are shown for {branch.name}. Change the branch at the top of the page any time.</p>
-          <Link href={storeHref(base, "/branches", branch.slug)} className="tap mt-5 text-sm text-accent-strong hover:underline">See all {store.branches.length} branches</Link>
+          <Link href={storeHref(base, "/branches", branch.slug)} className="tap mt-5 text-sm text-text-muted underline hover:text-theme">See all {store.branches.length} branches</Link>
         </div>
         <BranchCard branch={branch} selected />
       </section>

@@ -18,13 +18,14 @@ interface Props {
   stockDisplayMode: StockDisplayMode;
   showPrices: boolean;
   availableAtBranch: boolean;
+  children?: React.ReactNode;
 }
 
 function matches(v: VariantData, sel: Record<string, string>) {
   return Object.entries(sel).every(([k, val]) => v.attributes[k] === val);
 }
 
-export function ProductView({ product, branch, stockDisplayMode, showPrices, availableAtBranch }: Props) {
+export function ProductView({ product, branch, stockDisplayMode, showPrices, availableAtBranch, children }: Props) {
   const { tenant, base } = useStore();
   const cart = useCart();
   const defs = product.variantAttributes;
@@ -87,8 +88,8 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 *:min-w-0">
-      <div>
-        <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-surface-muted">
+      <div className="lg:sticky lg:top-48 lg:self-start">
+        <div className="relative aspect-square overflow-hidden rounded-lg bg-row-hover">
           {mainUrl ? (
             <Image key={mainUrl} src={mainUrl} alt={mainAlt} fill priority sizes="(min-width:1024px) 50vw, 100vw" unoptimized={IMAGE_UNOPTIMIZED} className="object-cover" />
           ) : (
@@ -121,7 +122,7 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
 
       <div>
         <p className="text-xs uppercase tracking-[0.2em] text-text-subtle">Code {product.code}{variant && variant.sku !== product.code ? ` · SKU ${variant.sku}` : ""}</p>
-        <h1 className="mt-2 font-display text-4xl leading-tight md:text-5xl">{product.name}</h1>
+        <h1 className="mt-2 text-2xl font-normal leading-snug md:text-3xl">{product.name}</h1>
 
         {!availableAtBranch || !product.variants.length ? (
           <div className="mt-6 rounded-lg border border-warning/40 bg-warning-soft p-4 text-sm text-warning">
@@ -131,7 +132,7 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
           <>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {showPrices && variant?.price !== null && variant?.price !== undefined ? (
-                <span className="font-display text-4xl text-text">{formatInr(variant.price)}</span>
+                <span className="text-2xl font-medium text-text">{formatInr(variant.price)}</span>
               ) : (
                 <span className="text-lg text-text-muted">Price on request</span>
               )}
@@ -172,7 +173,7 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
             <div className="mt-8 flex flex-wrap items-end gap-3">
               <div>
                 <label htmlFor="qty" className="label">Quantity</label>
-                <div className="flex items-center rounded-pill border border-border-strong">
+                <div className="flex items-center rounded-md border border-border-strong">
                   <button type="button" aria-label="Decrease quantity" className="h-11 w-11 text-lg" onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
                   <input id="qty" type="number" min={1} max={10000} value={qty} onChange={(e) => setQty(Math.max(1, Math.min(10000, Number(e.target.value) || 1)))} className="w-14 border-0 bg-transparent text-center text-sm focus:outline-none" />
                   <button type="button" aria-label="Increase quantity" className="h-11 w-11 text-lg" onClick={() => setQty((q) => Math.min(10000, q + 1))}>+</button>
@@ -199,6 +200,7 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
             {error && <p className="mt-3 rounded-md bg-error-soft px-4 py-3 text-sm text-error" role="alert">{error}</p>}
           </>
         )}
+        {children && <div className="mt-8 space-y-6">{children}</div>}
       </div>
     </div>
   );

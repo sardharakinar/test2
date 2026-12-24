@@ -22,7 +22,7 @@ export default async function CataloguesPage({ params, searchParams }: { params:
   const list = await api.catalogues(tenant, first(sp.branch));
   return (
     <div className="container-jh py-10">
-      <h1 className="font-display text-5xl">Catalogues</h1>
+      <h1 className="text-3xl font-normal uppercase tracking-[0.04em]">Catalogues</h1>
       <p className="mt-2 text-sm text-text-muted">Curated collections available at {list.branch.name}.</p>
       {list.items.length ? (
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -32,11 +32,11 @@ export default async function CataloguesPage({ params, searchParams }: { params:
                 {c.coverUrl ? (
                   <Image src={c.coverUrl} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" loading="lazy" unoptimized={IMAGE_UNOPTIMIZED} className="object-cover" />
                 ) : (
-                  <span className="grid h-full place-items-center font-display text-3xl text-accent-light">{c.title}</span>
+                  <span className="grid h-full place-items-center text-2xl uppercase tracking-[0.06em] text-on-dark">{c.title}</span>
                 )}
               </div>
               <div className="p-6">
-                <h2 className="font-display text-2xl group-hover:text-accent-strong">{c.title}</h2>
+                <h2 className="text-lg font-normal group-hover:text-theme">{c.title}</h2>
                 {c.description && <p className="mt-2 line-clamp-2 text-sm text-text-muted">{c.description}</p>}
                 <p className="mt-3 text-xs uppercase tracking-widest text-text-subtle">{c.productCount} designs</p>
               </div>

@@ -20,11 +20,11 @@ export default async function SiteStatus({ params }: { params: Promise<{ code: s
   return (
     <main className="grid min-h-screen place-items-center bg-background px-6 text-center">
       <div className="max-w-lg">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-accent/60 font-display text-2xl text-accent">◇</span>
-        <h1 className="mt-6 font-display text-5xl">{page.title}</h1>
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-accent/60 text-xl text-accent">◇</span>
+        <h1 className="mt-6 text-3xl font-normal uppercase tracking-[0.04em]">{page.title}</h1>
         <p className="mt-4 text-text-muted">{page.body}</p>
         <p className="mt-10 text-xs text-text-subtle">
-          Powered by <a href={MARKETING_URL} className="tap hover:text-accent">JewelleryHub</a>
+          Powered by <a href={MARKETING_URL} className="tap hover:text-theme">JewelleryHub</a>
         </p>
       </div>
     </main>

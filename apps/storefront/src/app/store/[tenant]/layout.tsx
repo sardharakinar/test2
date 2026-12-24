@@ -43,7 +43,9 @@ export default async function StoreLayout({ children, params }: { children: Reac
             <StoreHeader logoUrl={store.tenant.logoUrl} categories={store.categories} hasCatalogues={store.hasCatalogues} />
           </Suspense>
           <main id="main" className="flex-1">{children}</main>
-          <StoreFooter store={store} />
+          <Suspense fallback={<footer className="mt-24 h-64 bg-surface-alt" />}>
+            <StoreFooter store={store} />
+          </Suspense>
         </CartProvider>
       </StoreProvider>
     </div>

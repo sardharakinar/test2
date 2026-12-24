@@ -22,7 +22,7 @@ export default async function BranchesPage({ params, searchParams }: { params: P
   const current = store.branches.find((b) => b.slug === requested)?.slug ?? store.defaultBranchSlug;
   return (
     <div className="container-jh py-10">
-      <h1 className="font-display text-5xl">Our branches</h1>
+      <h1 className="text-3xl font-normal uppercase tracking-[0.04em]">Our branches</h1>
       <p className="mt-2 text-sm text-text-muted">{store.tenant.name} has {store.branches.length} {store.branches.length === 1 ? "branch" : "branches"}. Each branch has its own stock and WhatsApp contact.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {store.branches.map((b) => (
