@@ -7,10 +7,11 @@ const VIEWPORTS = [[360, 740, 'm360'], [390, 844, 'm390'], [768, 1024, 't768'], 
 const env = fs.readFileSync('../../apps/backend/.env', 'utf8');
 const KEY = (env.match(/^SUPER_ADMIN_LOGIN_KEY=(.*)$/m) || [])[1]?.trim();
 
+const MARKETING = 'http://localhost:3001';
+const marketingUrls = ['/', '/features', '/pricing', '/how-it-works', '/about', '/contact', '/book-demo', '/demo', '/login', '/nope-404'];
 const STORE = 'http://localhost:3000';
-const storeUrls = ['/', '/features', '/pricing', '/how-it-works', '/about', '/contact', '/book-demo', '/demo', '/login',
-  '/store/surana', '/store/surana/products', '/store/surana/products/diamond-cluster-nose-pin-nose001', '/store/surana/catalogues',
-  '/store/surana/catalogues/daily-wear-lightweight', '/store/surana/branches', '/store/surana/enquiry', '/store/surana/nope-404'];
+const storeUrls = ['/', '/?branch=rajkot', '/products', '/products?branch=mumbai', '/products/diamond-cluster-nose-pin-nose001', '/catalogues',
+  '/catalogues/daily-wear-lightweight', '/branches', '/enquiry', '/nope-404', '/store/abc-jewellers', '/store/abc-jewellers/products'];
 const ADMIN = 'http://localhost:4300';
 const tenantUrls = ['/app/dashboard', '/app/products', '/app/products/new', '/app/categories', '/app/catalogues', '/app/inventory', '/app/branches', '/app/branches/new', '/app/enquiries', '/app/reports', '/app/staff', '/app/domains', '/app/settings', '/app/subscription', '/app/activity'];
 const platformUrls = ['/platform/dashboard', '/platform/tenants', '/platform/tenants/new', '/platform/plans', '/platform/payments', '/platform/domains', '/platform/demo-requests', '/platform/login-page', '/platform/audit'];
@@ -75,6 +76,7 @@ const loginAs = (email, key) => async (p) => {
   await p.click('button.login-button');
   await p.waitForURL(/dashboard/, { timeout: 20000 });
 };
+if (which === 'marketing' || !which) await audit('marketing', MARKETING, marketingUrls);
 if (which === 'store' || !which) await audit('store', STORE, storeUrls);
 if (which === 'admin' || !which) {
   await audit('auth', ADMIN, authUrls);
@@ -86,6 +88,6 @@ const bad = report.filter((r) => r.fatal || r.hScroll > 1 || r.offenders?.length
 for (const r of bad) console.log(JSON.stringify({ p: `${r.name}${r.u}`, v: r.tag, st: r.status, h: r.hScroll, off: r.offenders, clip: r.clipped, img: r.brokenImg, err: r.errs, fatal: r.fatal }));
 const smalls = report.filter((r) => r.small);
 console.log('--- small tap targets (<24px) on touch sizes:', smalls.length, 'page/size combos');
-for (const r of smalls.filter((r) => r.tag === 'm390')) console.log(`${r.name}${r.u} ${r.small}: ${r.smallEx.join(' | ')}`);
+for (const r of smalls) console.log(`${r.name}${r.u} [${r.tag}] ${r.small}: ${r.smallEx.join(' | ')}`);
 console.log('noAlt total', report.reduce((a, r) => a + (r.noAlt || 0), 0), 'checked', report.length);
 await b.close();

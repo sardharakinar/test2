@@ -25,9 +25,9 @@
               @if (showTenant()) {
                 <td>{{ a.tenant?.name ?? '—' }}</td>
               }
-              <td>{{ a.user?.name ?? 'System' }}</td>
-              <td class="jh-subtle" style="max-width: 420px; word-break: break-word">
-                {{ summary(a.metadata) }}
+              <td class="who">{{ a.user?.name ?? 'System' }}</td>
+              <td class="jh-subtle details" [title]="summary(a.metadata)">
+                <span class="clamp">{{ summary(a.metadata) }}</span>
               </td>
             </tr>
           }

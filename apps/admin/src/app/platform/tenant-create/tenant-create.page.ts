@@ -1,7 +1,9 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatStepperModule } from '@angular/material/stepper';
 import { KIT } from '../../shared/kit';
 import { Api } from '../../core/api.service';
@@ -20,6 +22,12 @@ export class TenantCreatePage implements OnInit {
   private notify = inject(Notify);
   private router = inject(Router);
   private fb = inject(FormBuilder);
+  narrow = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 719px)')
+      .pipe(map((s) => s.matches)),
+    { initialValue: false },
+  );
   plans = signal<any[]>([]);
   busy = signal(false);
   business = this.fb.nonNullable.group({

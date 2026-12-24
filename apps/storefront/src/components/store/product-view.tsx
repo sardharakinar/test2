@@ -10,6 +10,7 @@ import { AvailabilityBadge } from "./availability";
 import { BranchLink } from "./branch-link";
 import { useCart } from "./cart";
 import { useStore } from "./store-context";
+import { NoPhoto } from "./no-photo";
 
 interface Props {
   product: { id: string; slug: string; code: string; name: string; images: MediaItem[]; videos: MediaItem[]; variantAttributes: { name: string; values: string[] }[]; variants: VariantData[] };
@@ -91,7 +92,7 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
           {mainUrl ? (
             <Image key={mainUrl} src={mainUrl} alt={mainAlt} fill priority sizes="(min-width:1024px) 50vw, 100vw" unoptimized={IMAGE_UNOPTIMIZED} className="object-cover" />
           ) : (
-            <span className="grid h-full place-items-center font-display text-text-subtle">No image available</span>
+            <NoPhoto large />
           )}
         </div>
         {images.length > 1 && (

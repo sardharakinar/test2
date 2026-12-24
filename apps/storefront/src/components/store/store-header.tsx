@@ -35,12 +35,12 @@ export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: s
           </span>
           <span className="flex items-center gap-5">
             {branch.phone && (
-              <a href={telHref(branch.phone)} className="flex items-center gap-1.5 hover:text-accent-light">
+              <a href={telHref(branch.phone)} className="flex h-9 items-center gap-1.5 hover:text-accent-light">
                 <IconPhone className="h-3.5 w-3.5" /> {branch.phone}
               </a>
             )}
             {branch.whatsappUrl && (
-              <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-accent-light">
+              <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex h-9 items-center gap-1.5 hover:text-accent-light">
                 <IconWhatsApp className="h-3.5 w-3.5" /> WhatsApp {branch.name}
               </a>
             )}

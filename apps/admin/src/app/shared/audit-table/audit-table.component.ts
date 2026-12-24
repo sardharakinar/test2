@@ -6,6 +6,7 @@ import { KIT } from '../kit';
   selector: 'jh-audit-table',
   imports: [KIT],
   templateUrl: './audit-table.component.html',
+  styleUrl: './audit-table.component.scss',
 })
 export class AuditTable {
   data = input<any>(null);

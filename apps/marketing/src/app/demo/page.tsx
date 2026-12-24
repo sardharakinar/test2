@@ -24,9 +24,11 @@ export default function DemoPage() {
           </div>
         ))}
       </section>
+      {process.env.NODE_ENV !== "production" && (
       <p className="container-jh mt-8 text-sm text-text-muted">
         Running locally? Add <code className="rounded bg-surface-muted px-1.5 py-0.5">127.0.0.1 surana.demo.local abc.demo.local</code> to your hosts file and open <code className="rounded bg-surface-muted px-1.5 py-0.5">{`${STORE_URL.replace("localhost", "surana.demo.local")}`}</code> to see domain-based resolution.
       </p>
+      )}
     </>
   );
 }

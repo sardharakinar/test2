@@ -4,6 +4,7 @@ import { IMAGE_UNOPTIMIZED } from "@/lib/config";
 import { priceRange } from "@/lib/format";
 import type { ProductCardData, StockDisplayMode } from "@/lib/types";
 import { AvailabilityBadge } from "./availability";
+import { NoPhoto } from "./no-photo";
 
 export function ProductCard({ product, href, stockDisplayMode, showPrices, priority = false }: { product: ProductCardData; href: string; stockDisplayMode: StockDisplayMode; showPrices: boolean; priority?: boolean }) {
   const price = showPrices ? priceRange(product.minPrice, product.maxPrice) : null;
@@ -16,7 +17,7 @@ export function ProductCard({ product, href, stockDisplayMode, showPrices, prior
             {product.hoverThumbUrl && <Image src={product.hoverThumbUrl} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" unoptimized={IMAGE_UNOPTIMIZED} loading="lazy" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />}
           </>
         ) : (
-          <span className="grid h-full place-items-center font-display text-text-subtle">No image</span>
+          <NoPhoto />
         )}
         {product.isFeatured && <span className="absolute left-3 top-3 rounded-pill bg-surface/90 px-2.5 py-1 text-[10px] uppercase tracking-widest text-accent-strong">Featured</span>}
       </Link>

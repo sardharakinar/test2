@@ -5,7 +5,7 @@
     subtitle="Creates the business, its owner login, the first branch and the subscription in one step."
   />
   <div class="jh-card">
-    <mat-stepper linear #stepper [orientation]="'horizontal'">
+    <mat-stepper linear #stepper [orientation]="narrow() ? 'vertical' : 'horizontal'">
       <mat-step [stepControl]="business" label="Business">
         <form [formGroup]="business" class="jh-form jh-mt">
           <mat-form-field class="span-2"
