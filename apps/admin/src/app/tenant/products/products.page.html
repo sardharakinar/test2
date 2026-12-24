@@ -18,6 +18,11 @@
         accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         (change)="import($event)"
       />
+      @if (session.can(p.MEDIA_UPLOAD)) {
+        <button mat-stroked-button (click)="bulkAdd()" [disabled]="busy()">
+          <mat-icon>add_photo_alternate</mat-icon> Bulk add
+        </button>
+      }
       <a mat-flat-button routerLink="/app/products/new"><mat-icon>add</mat-icon> Add product</a>
     }
   </jh-page-header>

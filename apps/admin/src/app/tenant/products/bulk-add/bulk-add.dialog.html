@@ -1,0 +1,148 @@
+<h2 mat-dialog-title>Bulk add products</h2>
+<mat-dialog-content>
+  <p class="jh-muted intro">
+    Upload up to {{ max }} photos. Each photo becomes one product. Enter only the price and stock.
+    @if (canPublish) {
+      Products go live on your website straight away.
+    } @else {
+      Products are saved as draft for an admin to publish.
+    }
+  </p>
+
+  @if (branches().length > 1) {
+    <mat-form-field class="branch">
+      <mat-label>Branches</mat-label>
+      <mat-select
+        multiple
+        [value]="branchIds()"
+        (selectionChange)="setBranches($event.value)"
+        [disabled]="busy()"
+        placeholder="Select branches"
+      >
+        <mat-select-trigger>{{ branchSummary() }}</mat-select-trigger>
+        <mat-option value="__all">
+          {{ allBranchesSelected() ? 'Clear all' : 'Select all branches' }}
+        </mat-option>
+        @for (b of branches(); track b.id) {
+          <mat-option [value]="b.id">{{ b.name }}</mat-option>
+        }
+      </mat-select>
+      @if (!branchIds().length) {
+        <mat-hint class="bad">Select at least one branch.</mat-hint>
+      } @else if (allBranchesSelected()) {
+        <mat-hint>Stock is added to every branch.</mat-hint>
+      } @else {
+        <mat-hint
+          >Stock is added to each selected branch. Other branches will not show these
+          products.</mat-hint
+        >
+      }
+    </mat-form-field>
+  }
+
+  @if (items().length < max) {
+    <label
+      class="drop"
+      [class.dragging]="dragging()"
+      [class.disabled]="busy()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="dragging.set(false)"
+      (drop)="onDrop($event)"
+    >
+      <mat-icon>add_photo_alternate</mat-icon>
+      <span class="drop-title">Click to choose photos or drag them here</span>
+      <span class="jh-subtle">
+        JPG, PNG, WebP or AVIF · up to 10 MB each · {{ items().length }} / {{ max }} added
+      </span>
+      <input
+        type="file"
+        multiple
+        hidden
+        [accept]="accept"
+        [disabled]="busy()"
+        (change)="onPick($event)"
+      />
+    </label>
+  }
+
+  @if (items().length) {
+    @if (busy() || doneCount()) {
+      <mat-progress-bar mode="determinate" [value]="progress()" class="bar" />
+    }
+    <div class="grid">
+      @for (item of items(); track item.key; let i = $index) {
+        <div
+          class="card"
+          [class.done]="item.state === 'done'"
+          [class.error]="item.state === 'error'"
+        >
+          <div class="photo">
+            <img [src]="item.preview" [alt]="'Photo ' + (i + 1)" />
+            @if (item.state === 'ready' || item.state === 'error') {
+              <button
+                mat-icon-button
+                class="remove"
+                type="button"
+                [disabled]="busy()"
+                (click)="remove(item)"
+                [attr.aria-label]="'Remove photo ' + (i + 1)"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+            @if (item.state === 'saving') {
+              <div class="overlay"><mat-spinner diameter="32" /></div>
+            }
+            @if (item.state === 'done') {
+              <div class="overlay ok"><mat-icon>check_circle</mat-icon></div>
+            }
+          </div>
+          <div class="fields">
+            <mat-form-field>
+              <mat-label>Price (₹)</mat-label>
+              <input
+                matInput
+                type="number"
+                min="1"
+                inputmode="decimal"
+                [value]="item.price ?? ''"
+                (input)="setPrice(item, $any($event.target).value)"
+                [disabled]="item.state === 'done' || busy()"
+              />
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Stock</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                [value]="item.stock ?? ''"
+                (input)="setStock(item, $any($event.target).value)"
+                [disabled]="item.state === 'done' || busy()"
+              />
+            </mat-form-field>
+          </div>
+          @if (item.state === 'done') {
+            <div class="note ok jh-mono">{{ item.code }}</div>
+          } @else if (item.error) {
+            <div class="note bad">{{ item.error }}</div>
+          }
+        </div>
+      }
+    </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()" [disabled]="busy()">
+    {{ doneCount() ? 'Done' : 'Cancel' }}
+  </button>
+  <button mat-flat-button type="button" (click)="save()" [disabled]="!allValid() || busy()">
+    @if (busy()) {
+      Adding…
+    } @else {
+      Add {{ pending().length || '' }} product{{ pending().length === 1 ? '' : 's' }}
+    }
+  </button>
+</mat-dialog-actions>

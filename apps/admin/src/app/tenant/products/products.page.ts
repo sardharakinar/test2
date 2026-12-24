@@ -2,12 +2,14 @@ import { Component, OnInit, ViewChild, ElementRef, computed, inject, signal } fr
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from '@angular/material/dialog';
 import { KIT } from '../../shared/kit';
 import { Api, downloadBlob } from '../../core/api.service';
 import { Notify } from '../../core/notify.service';
 import { Session } from '../../core/session.service';
 import { Confirm } from '../../shared/confirm-dialog/confirm.service';
 import { P, Paged } from '../../core/models';
+import { BulkAddDialog, BulkAddResult } from './bulk-add/bulk-add.dialog';
 
 @Component({
   selector: 'jh-products',
@@ -20,6 +22,7 @@ export class ProductsPage implements OnInit {
   private notify = inject(Notify);
   private router = inject(Router);
   private confirm = inject(Confirm);
+  private dialog = inject(MatDialog);
   session = inject(Session);
   p = P;
   data = signal<Paged<any> | null>(null);
@@ -112,6 +115,20 @@ export class ProductsPage implements OnInit {
     } catch (e) {
       this.notify.error(e);
     }
+  }
+
+  async bulkAdd() {
+    const result = await firstValueFrom(
+      this.dialog
+        .open<BulkAddDialog, void, BulkAddResult>(BulkAddDialog, {
+          width: '960px',
+          maxWidth: '96vw',
+          disableClose: true,
+          autoFocus: false,
+        })
+        .afterClosed(),
+    );
+    if (result?.added) this.load(1);
   }
 
   async export() {
