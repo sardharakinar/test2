@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import { isIP } from 'node:net';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { env } from '../config/env';
 import { forbidden } from '../lib/errors';
 import { safeEqual } from '../lib/crypto';
@@ -20,8 +21,11 @@ export function clientKey(req: Request) {
   const secret = env.STOREFRONT_PROXY_SECRET;
   const presented = req.header('x-storefront-key');
   const client = req.header('x-client-ip');
-  if (secret && presented && client && presented.length === secret.length && safeEqual(presented, secret)) return `sf:${client.slice(0, 64)}`;
-  return req.ip ?? 'unknown';
+  if (secret && presented && client && presented.length === secret.length && safeEqual(presented, secret)) {
+    const ip = client.split(',')[0].trim();
+    if (isIP(ip)) return `sf:${ipKeyGenerator(ip)}`;
+  }
+  return req.ip ? ipKeyGenerator(req.ip) : 'unknown';
 }
 
 export const loginLimiter = rateLimit({
