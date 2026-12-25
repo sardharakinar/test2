@@ -61,7 +61,7 @@
           Enquiries — last 30 days
           <span class="jh-subtle">{{ d().enquiries.last30Days }} total</span>
         </div>
-        <jh-sparkline [values]="daily()" />
+        <jh-sparkline [values]="daily()" [labels]="dailyLabels()" />
         <div class="jh-row jh-subtle" style="justify-content: space-between">
           <span>{{ d().enquiries.daily[0]?.date | date: 'd MMM' }}</span><span>Today</span>
         </div>

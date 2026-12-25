@@ -4,10 +4,24 @@
   gap: 6px;
 }
 .hour {
+  display: grid;
+  grid-template-columns: 44px 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 40px;
+}
+.times {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 599px) {
+  .hour {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .times {
+    grid-column: 2;
+  }
 }
 .hour input[type='time'] {
   border: 1px solid var(--jh-color-border);

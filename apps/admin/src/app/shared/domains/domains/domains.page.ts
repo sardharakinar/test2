@@ -1,7 +1,8 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, Validators } from '@angular/forms';
-import { firstValueFrom } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subject, debounceTime, firstValueFrom } from 'rxjs';
 import { KIT } from '../../kit';
 import { Api } from '../../../core/api.service';
 import { Notify } from '../../../core/notify.service';
@@ -25,6 +26,11 @@ export class DomainsPage implements OnInit {
   adding = signal(!!this.route.snapshot.queryParamMap.get('add'));
   busy = signal(false);
   search = '';
+  search$ = new Subject<void>();
+
+  constructor() {
+    this.search$.pipe(debounceTime(400), takeUntilDestroyed()).subscribe(() => this.load());
+  }
   tenantFilter = this.route.snapshot.queryParamMap.get('tenantId') ?? '';
   statusFilter = '';
   statuses = [

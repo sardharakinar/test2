@@ -2,7 +2,8 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
-import { firstValueFrom } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subject, debounceTime, firstValueFrom } from 'rxjs';
 import { KIT } from '../../shared/kit';
 import { Api, downloadBlob } from '../../core/api.service';
 import { Notify, errorMessage } from '../../core/notify.service';
@@ -28,6 +29,11 @@ export class CataloguesPage implements OnInit {
   data = signal<any>(null);
   error = signal<string | null>(null);
   search = '';
+  search$ = new Subject<void>();
+
+  constructor() {
+    this.search$.pipe(debounceTime(400), takeUntilDestroyed()).subscribe(() => this.load());
+  }
 
   ngOnInit() {
     this.load();

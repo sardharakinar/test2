@@ -30,6 +30,24 @@ export class LabelPipe implements PipeTransform {
   }
 }
 
+const ACTIONS: Record<string, string> = {
+  'auth.login': 'Signed in',
+  'auth.logout': 'Signed out',
+  'auth.password_reset': 'Password reset',
+  'auth.password_changed': 'Password changed',
+};
+
+@Pipe({ name: 'action' })
+export class ActionPipe implements PipeTransform {
+  transform(code: string | null | undefined): string {
+    if (!code) return '';
+    const known = ACTIONS[code];
+    if (known) return known;
+    const text = code.replace(/[._]+/g, ' ').trim().toLowerCase();
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+}
+
 @Pipe({ name: 'ago' })
 export class AgoPipe implements PipeTransform {
   transform(v: string | Date | null | undefined): string {
@@ -48,4 +66,4 @@ export class AgoPipe implements PipeTransform {
   }
 }
 
-export const PIPES = [InrPipe, BytesPipe, LabelPipe, AgoPipe];
+export const PIPES = [InrPipe, BytesPipe, LabelPipe, ActionPipe, AgoPipe];

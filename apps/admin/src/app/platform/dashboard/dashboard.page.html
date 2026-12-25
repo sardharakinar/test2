@@ -83,6 +83,7 @@
             [limit]="maxPlan()"
             [usedText]="p.active + ' active'"
             [limitText]="p.total + ' total'"
+            [warn]="false"
           />
         }
       </div>
@@ -122,7 +123,7 @@
           </tr>
           @for (a of d().recentActivity; track a.id) {
             <tr>
-              <td class="jh-mono">{{ a.action }}</td>
+              <td class="jh-strong jh-nowrap" [title]="a.action">{{ a.action | action }}</td>
               <td>{{ a.tenant ?? '—' }}</td>
               <td>{{ a.user ?? 'System' }}</td>
               <td class="jh-muted">{{ a.createdAt | ago }}</td>

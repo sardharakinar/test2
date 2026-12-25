@@ -117,9 +117,16 @@
         </div>
         <div class="jh-filters">
           <mat-form-field
-            ><mat-label>Search name, phone, reference, code</mat-label
-            ><input matInput [(ngModel)]="search" (keyup.enter)="load()"
-          /></mat-form-field>
+            ><mat-label>Search</mat-label
+            ><input
+              matInput
+              [(ngModel)]="search"
+              (ngModelChange)="search$.next()"
+              (keyup.enter)="load()"
+              placeholder="Name, phone, reference or code"
+              autocomplete="off"
+            /><mat-icon matSuffix>search</mat-icon></mat-form-field
+          >
           <mat-form-field
             ><mat-label>Branch</mat-label>
             <mat-select [(ngModel)]="branchId" (selectionChange)="load()">

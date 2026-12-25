@@ -21,12 +21,12 @@
               <td class="jh-nowrap" [title]="a.createdAt | date: 'medium'">
                 {{ a.createdAt | ago }}
               </td>
-              <td class="jh-mono">{{ a.action }}</td>
+              <td class="action" [title]="a.action">{{ a.action | action }}</td>
               @if (showTenant()) {
                 <td>{{ a.tenant?.name ?? '—' }}</td>
               }
               <td class="who">{{ a.user?.name ?? 'System' }}</td>
-              <td class="jh-subtle details" [title]="summary(a.metadata)">
+              <td class="jh-subtle details jh-wrap" [title]="summary(a.metadata)">
                 <span class="clamp">{{ summary(a.metadata) }}</span>
               </td>
             </tr>

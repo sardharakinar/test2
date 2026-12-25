@@ -20,6 +20,11 @@ export class DashboardPage implements OnInit {
   d = signal<any>(null);
   firstName = computed(() => (this.session.user()?.name ?? '').split(' ')[0]);
   daily = computed(() => (this.d()?.enquiries.daily ?? []).map((x: any) => x.count));
+  dailyLabels = computed(() =>
+    (this.d()?.enquiries.daily ?? []).map((x: any) =>
+      new Date(x.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+    ),
+  );
   maxUnits = computed(() =>
     Math.max(1, ...(this.d()?.branches.stock ?? []).map((b: any) => b.units)),
   );

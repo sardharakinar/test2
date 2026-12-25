@@ -49,7 +49,7 @@
                   <div class="jh-subtle">{{ r.city ?? '' }}</div>
                 </td>
                 <td>{{ r.branchCount ?? '—' }}</td>
-                <td class="jh-muted" style="max-width: 320px">{{ r.message ?? '' }}</td>
+                <td class="jh-muted jh-wrap" style="max-width: 320px">{{ r.message ?? '' }}</td>
                 <td>
                   <mat-form-field style="width: 170px" subscriptSizing="dynamic"
                     ><mat-select [value]="r.status" (selectionChange)="update(r.id, $event.value)">

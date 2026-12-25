@@ -424,13 +424,54 @@ h4 {
 .jh-bar-fill.over {
   background: var(--jh-color-error);
 }
+.jh-spark-wrap {
+  position: relative;
+  padding: 6px 0 4px;
+}
 .jh-spark {
+  display: block;
   width: 100%;
-  height: 60px;
+  height: 120px;
+}
+.jh-spark-max {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 11px;
+  color: var(--jh-color-text-subtle);
+}
+.jh-spark-base {
+  stroke: var(--jh-color-border-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.jh-spark-bar {
+  fill: var(--jh-color-accent);
+  transition: fill 0.15s;
+}
+.jh-spark-bar:hover {
+  fill: var(--jh-color-accent-strong);
+}
+.jh-spark-bar.empty {
+  fill: var(--jh-color-border);
 }
 
 .jh-table-wrap {
   overflow-x: auto;
+}
+@media (max-width: 720px) {
+  .jh-table-wrap > table.jh-table {
+    min-width: 680px;
+  }
+  .jh-table-wrap > table.jh-table th,
+  .jh-table-wrap > table.jh-table td {
+    white-space: nowrap;
+  }
+  .jh-table-wrap > table.jh-table td.jh-wrap {
+    white-space: normal;
+    min-width: 200px;
+    max-width: 280px;
+  }
 }
 table.jh-table {
   --jh-table-border: #e1e7ef;
@@ -547,8 +588,12 @@ table.jh-table tr:last-child td {
     width: 100%;
     min-width: 0;
   }
+  .jh-filters .mat-button-toggle-group {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .jh-filters .mat-button-toggle {
-    flex: 1 1 0;
+    flex: 1 0 auto;
   }
 }
 .jh-kv {

@@ -70,11 +70,22 @@
         <div formArrayName="openingHours" class="hours">
           @for (h of hours.controls; track $index; let i = $index) {
             <div class="hour" [formGroupName]="i">
-              <span class="jh-strong" style="width: 42px">{{ h.value.day }}</span>
+              <span class="jh-strong">{{ h.value.day }}</span>
               <mat-checkbox formControlName="closed">Closed</mat-checkbox>
               @if (!h.value.closed) {
-                <input type="time" formControlName="open" /> –
-                <input type="time" formControlName="close" />
+                <span class="times">
+                  <input
+                    type="time"
+                    formControlName="open"
+                    [attr.aria-label]="h.value.day + ' opens'"
+                  />
+                  <span class="jh-muted">to</span>
+                  <input
+                    type="time"
+                    formControlName="close"
+                    [attr.aria-label]="h.value.day + ' closes'"
+                  />
+                </span>
               }
             </div>
           }

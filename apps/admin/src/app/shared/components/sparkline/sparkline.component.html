@@ -1,3 +1,18 @@
-<svg [attr.viewBox]="'0 0 ' + w + ' ' + h" class="jh-spark" preserveAspectRatio="none">
-  <polyline [attr.points]="points()" fill="none" stroke="var(--jh-color-accent)" stroke-width="2" />
-</svg>
+<div class="jh-spark-wrap">
+  <span class="jh-spark-max">{{ max() }}</span>
+  <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" class="jh-spark" preserveAspectRatio="none" role="img">
+    <line x1="0" [attr.y1]="h - 0.5" [attr.x2]="w" [attr.y2]="h - 0.5" class="jh-spark-base" />
+    @for (b of bars(); track $index) {
+      <rect
+        [attr.x]="b.x"
+        [attr.y]="b.y"
+        [attr.width]="b.w"
+        [attr.height]="b.h"
+        [class.empty]="!b.n"
+        class="jh-spark-bar"
+      >
+        <title>{{ b.title }}</title>
+      </rect>
+    }
+  </svg>
+</div>

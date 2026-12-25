@@ -15,3 +15,8 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.action {
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--jh-color-text);
+}

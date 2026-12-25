@@ -112,11 +112,12 @@
                     <td>{{ x.effectivePrice | inr: 'On request' }}</td>
                     <td>
                       @if (x.isVisible) {
-                        <mat-icon class="jh-muted" style="font-size: 18px">visibility</mat-icon>
+                        <mat-icon class="jh-muted vis-icon">visibility</mat-icon>
                       } @else {
                         <mat-icon
                           matTooltip="Hidden at this branch"
-                          style="font-size: 18px; color: var(--jh-color-warning)"
+                          class="vis-icon"
+                          style="color: var(--jh-color-warning)"
                           >visibility_off</mat-icon
                         >
                       }
@@ -248,7 +249,7 @@
                     {{ h.quantityChange > 0 ? '+' : '' }}{{ h.quantityChange }}
                   </td>
                   <td class="jh-right">{{ h.quantityAfter }}</td>
-                  <td class="jh-muted">
+                  <td class="jh-muted jh-wrap">
                     {{ h.reason ?? '' }}
                     @if (h.transfer) {
                       <span class="jh-mono">{{ h.transfer.reference }}</span>
@@ -378,7 +379,7 @@
               </tr>
               @for (t of transfers().items; track t.id) {
                 <tr>
-                  <td class="jh-mono jh-strong">
+                  <td class="jh-mono jh-strong jh-wrap">
                     {{ t.reference }}
                     <div class="jh-subtle" style="font-family: var(--jh-font-body)">
                       {{ t.note ?? '' }}

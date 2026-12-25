@@ -17,8 +17,16 @@
   }
   <div class="jh-filters">
     <mat-form-field
-      ><mat-label>Search</mat-label><input matInput [(ngModel)]="search" (keyup.enter)="load()"
-    /></mat-form-field>
+      ><mat-label>Search</mat-label
+      ><input
+        matInput
+        [(ngModel)]="search"
+        (ngModelChange)="search$.next()"
+        (keyup.enter)="load()"
+        placeholder="Catalogue name"
+        autocomplete="off"
+      /><mat-icon matSuffix>search</mat-icon></mat-form-field
+    >
   </div>
   @if (!data()) {
     <jh-loading />

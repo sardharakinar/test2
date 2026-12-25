@@ -309,7 +309,7 @@
                   <td>{{ p.method | label }}</td>
                   <td><jh-chip [status]="p.status" /></td>
                   <td class="jh-mono">{{ p.reference ?? '—' }}</td>
-                  <td class="jh-muted">{{ p.notes ?? '' }}</td>
+                  <td class="jh-muted jh-wrap">{{ p.notes ?? '' }}</td>
                 </tr>
               } @empty {
                 <tr>

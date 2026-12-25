@@ -59,9 +59,16 @@
   @if (platform) {
     <div class="jh-filters">
       <mat-form-field
-        ><mat-label>Search hostname</mat-label
-        ><input matInput [(ngModel)]="search" (keyup.enter)="load()"
-      /></mat-form-field>
+        ><mat-label>Search</mat-label
+        ><input
+          matInput
+          [(ngModel)]="search"
+          (ngModelChange)="search$.next()"
+          (keyup.enter)="load()"
+          placeholder="Domain name"
+          autocomplete="off"
+        /><mat-icon matSuffix>search</mat-icon></mat-form-field
+      >
       <mat-form-field
         ><mat-label>Wholesaler</mat-label>
         <mat-select [(ngModel)]="tenantFilter" (selectionChange)="load()">
