@@ -95,23 +95,45 @@
               /></mat-form-field>
             </form>
             <div class="jh-section-title">Specifications</div>
-            @for (s of specs.controls; track $index; let i = $index) {
-              <div class="jh-row" [formGroup]="s" style="flex-wrap: nowrap">
-                <mat-form-field style="max-width: 220px"
-                  ><mat-label>Label</mat-label><input matInput formControlName="label"
-                /></mat-form-field>
-                <mat-form-field
-                  ><mat-label>Value</mat-label><input matInput formControlName="value"
-                /></mat-form-field>
-                @if (canEdit()) {
-                  <button mat-icon-button (click)="removeSpec(i)">
-                    <mat-icon>close</mat-icon>
-                  </button>
+            @if (specs.length) {
+              <div class="specs">
+                <div class="specs-head"><span>Label</span><span>Value</span><span></span></div>
+                @for (s of specs.controls; track $index; let i = $index) {
+                  <div class="spec-row" [formGroup]="s">
+                    <mat-form-field
+                      ><input
+                        matInput
+                        formControlName="label"
+                        placeholder="e.g. Metal"
+                        aria-label="Specification label"
+                    /></mat-form-field>
+                    <mat-form-field
+                      ><input
+                        matInput
+                        formControlName="value"
+                        placeholder="e.g. 18K white gold"
+                        aria-label="Specification value"
+                    /></mat-form-field>
+                    @if (canEdit()) {
+                      <button
+                        mat-icon-button
+                        type="button"
+                        aria-label="Remove specification"
+                        (click)="removeSpec(i)"
+                      >
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    }
+                  </div>
                 }
               </div>
+            } @else {
+              <p class="jh-subtle specs-empty">
+                No specifications yet. Add details like metal, purity or stone.
+              </p>
             }
             @if (canEdit()) {
-              <button mat-stroked-button (click)="addSpec()">
+              <button mat-stroked-button type="button" class="specs-add" (click)="addSpec()">
                 <mat-icon>add</mat-icon> Add specification
               </button>
             }
@@ -127,9 +149,12 @@
                   ><mat-option value="ARCHIVED">Archived</mat-option>
                 </mat-select>
               </mat-form-field>
-              <mat-slide-toggle formControlName="isFeatured"
-                >Featured on storefront home</mat-slide-toggle
-              >
+              <div class="jh-switch-field">
+                <span class="jh-field-label">Home page</span>
+                <mat-slide-toggle formControlName="isFeatured" labelPosition="before"
+                  >Featured on storefront home</mat-slide-toggle
+                >
+              </div>
             </div>
             <div class="jh-card" [formGroup]="form">
               <div class="jh-card-title">SEO</div>

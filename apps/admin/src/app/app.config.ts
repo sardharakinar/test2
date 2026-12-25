@@ -1,4 +1,6 @@
 import { MAT_SELECT_CONFIG } from '@angular/material/select';
+import { MAT_BUTTON_TOGGLE_DEFAULT_OPTIONS } from '@angular/material/button-toggle';
+import { MAT_SLIDE_TOGGLE_DEFAULT_OPTIONS } from '@angular/material/slide-toggle';
 import {
   ApplicationConfig,
   inject,
@@ -26,6 +28,11 @@ export const appConfig: ApplicationConfig = {
       useValue: { appearance: 'outline', subscriptSizing: 'dynamic', floatLabel: 'always' },
     },
     { provide: MAT_SELECT_CONFIG, useValue: { hideSingleSelectionIndicator: true } },
+    {
+      provide: MAT_BUTTON_TOGGLE_DEFAULT_OPTIONS,
+      useValue: { hideSingleSelectionIndicator: true },
+    },
+    { provide: MAT_SLIDE_TOGGLE_DEFAULT_OPTIONS, useValue: { hideIcon: true } },
     provideAppInitializer(() => {
       inject(MatIconRegistry).setDefaultFontSetClass('material-icons-outlined');
     }),

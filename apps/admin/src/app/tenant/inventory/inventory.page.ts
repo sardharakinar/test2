@@ -1,7 +1,8 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
-import { firstValueFrom } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subject, debounceTime, firstValueFrom } from 'rxjs';
 import { KIT } from '../../shared/kit';
 import { Api } from '../../core/api.service';
 import { Notify, errorMessage } from '../../core/notify.service';
@@ -44,6 +45,17 @@ export class InventoryPage implements OnInit {
   transferStatus = '';
   transferError = signal<string | null>(null);
   branches = computed(() => this.session.branches());
+  searchStock$ = new Subject<void>();
+  searchMatrix$ = new Subject<void>();
+
+  constructor() {
+    this.searchStock$
+      .pipe(debounceTime(400), takeUntilDestroyed())
+      .subscribe(() => this.loadStock(1));
+    this.searchMatrix$
+      .pipe(debounceTime(400), takeUntilDestroyed())
+      .subscribe(() => this.loadMatrix());
+  }
 
   ngOnInit() {
     this.branchId = this.branches().find((b) => b.isPrimary)?.id ?? this.branches()[0]?.id ?? '';

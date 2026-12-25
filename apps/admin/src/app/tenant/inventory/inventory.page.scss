@@ -14,3 +14,8 @@
   color: var(--jh-color-error);
   font-weight: 600;
 }
+@media (min-width: 721px) {
+  .jh-filters .mat-mdc-form-field.search {
+    min-width: 280px;
+  }
+}

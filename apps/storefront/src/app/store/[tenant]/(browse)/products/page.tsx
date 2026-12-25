@@ -102,7 +102,7 @@ export default async function ProductsPage({ params, searchParams }: { params: P
                 </div>
               </fieldset>
             )}
-            <label className="flex items-center gap-2 text-sm">
+            <label className="flex min-h-11 items-center gap-2 text-sm">
               <input type="checkbox" name="availability" value="in_stock" defaultChecked={availability === "in_stock"} className="h-4 w-4 accent-[var(--jh-color-accent)]" />
               In stock at {branch.name.replace(/ Branch$/, "")}
             </label>

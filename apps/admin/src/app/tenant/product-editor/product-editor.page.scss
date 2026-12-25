@@ -71,3 +71,34 @@
   border-color: var(--jh-color-accent);
   background: var(--jh-color-accent-soft);
 }
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.specs-head,
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 40px;
+  gap: 12px;
+  align-items: center;
+}
+.specs-head {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jh-color-text);
+}
+.spec-row .mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 40px;
+  padding: 8px;
+  color: var(--jh-color-text-subtle);
+}
+.spec-row .mat-mdc-icon-button:hover {
+  color: var(--jh-color-error);
+}
+.specs-empty {
+  margin: 0;
+}
+.specs-add {
+  margin-top: 12px;
+}

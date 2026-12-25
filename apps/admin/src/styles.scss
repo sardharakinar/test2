@@ -502,7 +502,7 @@ table.jh-table tr:last-child td {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   margin: -8px 0 12px;
   padding: 8px 0 10px;
   background: var(--jh-color-background);
@@ -546,6 +546,9 @@ table.jh-table tr:last-child td {
     flex: 1 1 100%;
     width: 100%;
     min-width: 0;
+  }
+  .jh-filters .mat-button-toggle {
+    flex: 1 1 0;
   }
 }
 .jh-kv {
@@ -673,10 +676,133 @@ table.jh-table tr:last-child td {
     padding: 0;
   }
 
+  .mat-mdc-select-trigger {
+    height: 20px;
+  }
+
   .mat-mdc-form-field-hint-wrapper,
   .mat-mdc-form-field-error-wrapper {
     padding: 0;
   }
+}
+
+.mat-button-toggle-group-appearance-standard {
+  --mat-button-toggle-height: 38px;
+  --mat-button-toggle-shape: 5px;
+  --mat-button-toggle-background-color: var(--jh-color-white);
+  --mat-button-toggle-text-color: var(--jh-color-text-muted);
+  --mat-button-toggle-divider-color: var(--jh-color-border-strong);
+  --mat-button-toggle-selected-state-background-color: var(--jh-color-accent-soft);
+  --mat-button-toggle-selected-state-text-color: var(--jh-color-accent-strong);
+  --mat-button-toggle-state-layer-color: var(--jh-color-accent);
+  --mat-button-toggle-label-text-size: 13px;
+  --mat-button-toggle-label-text-weight: 500;
+  --mat-button-toggle-label-text-tracking: normal;
+  border-color: var(--jh-color-border-strong);
+  flex-shrink: 0;
+
+  .mat-button-toggle-label-content {
+    padding: 0 14px;
+  }
+}
+
+.mat-mdc-dialog-content .mat-button-toggle-group-appearance-standard .mat-button-toggle {
+  flex: 1 1 0;
+}
+
+.mat-mdc-slide-toggle {
+  --mat-slide-toggle-track-width: 36px;
+  --mat-slide-toggle-track-height: 20px;
+  --mat-slide-toggle-track-shape: 999px;
+  --mat-slide-toggle-track-outline-width: 0;
+  --mat-slide-toggle-selected-track-outline-width: 0;
+  --mat-slide-toggle-disabled-unselected-track-outline-width: 0;
+  --mat-slide-toggle-handle-shape: 999px;
+  --mat-slide-toggle-handle-width: 14px;
+  --mat-slide-toggle-handle-height: 14px;
+  --mat-slide-toggle-unselected-handle-size: 14px;
+  --mat-slide-toggle-selected-handle-size: 14px;
+  --mat-slide-toggle-pressed-handle-size: 14px;
+  --mat-slide-toggle-with-icon-handle-size: 14px;
+  --mat-slide-toggle-unselected-handle-horizontal-margin: 0 3px;
+  --mat-slide-toggle-unselected-with-icon-handle-horizontal-margin: 0 3px;
+  --mat-slide-toggle-unselected-pressed-handle-horizontal-margin: 0 3px;
+  --mat-slide-toggle-selected-handle-horizontal-margin: 0 -3px;
+  --mat-slide-toggle-selected-with-icon-handle-horizontal-margin: 0 -3px;
+  --mat-slide-toggle-selected-pressed-handle-horizontal-margin: 0 -3px;
+  --mat-slide-toggle-state-layer-size: 32px;
+  --mat-slide-toggle-handle-elevation-shadow: 0 1px 2px rgb(24 28 46 / 0.25);
+  --mat-slide-toggle-unselected-track-color: var(--jh-color-border-strong);
+  --mat-slide-toggle-unselected-hover-track-color: var(--jh-color-text-subtle);
+  --mat-slide-toggle-unselected-focus-track-color: var(--jh-color-text-subtle);
+  --mat-slide-toggle-unselected-pressed-track-color: var(--jh-color-text-subtle);
+  --mat-slide-toggle-unselected-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-unselected-hover-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-unselected-focus-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-unselected-pressed-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-selected-track-color: var(--jh-color-accent);
+  --mat-slide-toggle-selected-hover-track-color: var(--jh-color-accent-strong);
+  --mat-slide-toggle-selected-focus-track-color: var(--jh-color-accent-strong);
+  --mat-slide-toggle-selected-pressed-track-color: var(--jh-color-accent-strong);
+  --mat-slide-toggle-selected-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-selected-hover-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-selected-focus-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-selected-pressed-handle-color: var(--jh-color-white);
+  --mat-slide-toggle-label-text-size: 13px;
+  --mat-slide-toggle-label-text-tracking: normal;
+  --mat-slide-toggle-label-text-color: var(--jh-color-text);
+}
+
+.mat-mdc-slide-toggle .mdc-form-field > label {
+  padding-left: 10px;
+  cursor: pointer;
+}
+
+.jh-card > .mat-mdc-form-field + .mat-mdc-slide-toggle {
+  display: block;
+  margin-top: 14px;
+}
+
+.jh-switch-field {
+  display: flex;
+  flex-direction: column;
+  align-self: end;
+  min-width: 0;
+
+  .jh-field-label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--jh-color-text);
+    margin-bottom: 3px;
+  }
+
+  .mat-mdc-slide-toggle {
+    display: block;
+  }
+
+  .mat-mdc-slide-toggle .mdc-form-field {
+    display: flex;
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid var(--jh-color-border-strong);
+    border-radius: 5px;
+    background: var(--jh-color-white);
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mat-mdc-slide-toggle .mdc-form-field > label {
+    flex: 1;
+    padding: 0;
+    cursor: pointer;
+  }
+}
+
+.jh-card > .mat-mdc-form-field + .jh-switch-field {
+  margin-top: 14px;
 }
 
 .mat-mdc-select-panel,
