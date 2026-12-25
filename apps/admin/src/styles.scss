@@ -236,6 +236,11 @@ h4 {
   .jh-grid-4 {
     grid-template-columns: 1fr;
   }
+  .jh-grid-2 > *,
+  .jh-grid-3 > *,
+  .jh-grid-4 > * {
+    grid-column: 1 / -1 !important;
+  }
 }
 .jh-stack {
   display: flex;

@@ -30,7 +30,7 @@
             ><mat-label>Branch (prices & stock shown)</mat-label>
             <mat-select formControlName="branchId">
               @if (!session.branchScoped()) {
-                <mat-option [value]="null">All branches — visitor chooses</mat-option>
+                <mat-option [value]="''">All branches — visitor chooses</mat-option>
               }
               @for (b of session.activeBranches(); track b.id) {
                 <mat-option [value]="b.id">{{ b.name }}</mat-option>
@@ -55,16 +55,13 @@
       <div class="jh-card">
         <div class="jh-card-title">Cover image</div>
         @if (c().cover) {
-          <img
-            [src]="c().cover.thumbUrl"
-            alt=""
-            style="
-              width: 100%;
-              border-radius: var(--jh-radius-md);
-              aspect-ratio: 16/9;
-              object-fit: cover;
-            "
-          />
+          <img [src]="c().cover.thumbUrl" alt="" class="cover-img" />
+        } @else {
+          <div class="cover-empty">
+            <mat-icon>image</mat-icon>
+            <span>No cover yet</span>
+            <span class="jh-subtle">Shown at the top of the shared catalogue</span>
+          </div>
         }
         @if (canEdit() && session.can(p.MEDIA_UPLOAD)) {
           <input #cf type="file" hidden [accept]="accept" (change)="cover($event)" /><button
@@ -93,14 +90,16 @@
         <div class="jh-card-title" style="margin: 0">Products</div>
         <span class="jh-spacer"></span>
         @if (canEdit()) {
-          <mat-form-field style="width: 360px" subscriptSizing="dynamic"
-            ><mat-label>Add products — search name or code</mat-label>
+          <mat-form-field class="add-search" subscriptSizing="dynamic"
+            ><mat-label>Add products</mat-label>
             <input
               matInput
               [matAutocomplete]="auto"
               (input)="search$.next($any($event.target).value)"
+              placeholder="Search name or code"
+              autocomplete="off"
               #q
-            />
+            /><mat-icon matSuffix>search</mat-icon>
             <mat-autocomplete
               #auto="matAutocomplete"
               (optionSelected)="add($event.option.value); q.value = ''"

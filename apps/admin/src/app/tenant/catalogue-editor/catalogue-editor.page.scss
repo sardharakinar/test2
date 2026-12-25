@@ -1,0 +1,30 @@
+.cover-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--jh-radius-md);
+}
+.cover-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--jh-color-border-strong);
+  border-radius: var(--jh-radius-md);
+  background: var(--jh-color-surface-muted);
+  color: var(--jh-color-text-muted);
+  text-align: center;
+  padding: 12px;
+}
+.cover-empty .mat-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+  color: var(--jh-color-text-subtle);
+}
+.add-search {
+  width: min(360px, 100%);
+}

@@ -22,6 +22,7 @@ import { P } from '../../core/models';
   selector: 'jh-catalogue-editor',
   imports: [KIT],
   templateUrl: './catalogue-editor.page.html',
+  styleUrl: './catalogue-editor.page.scss',
 })
 export class CatalogueEditorPage implements OnInit {
   id = input.required<string>();
@@ -78,7 +79,7 @@ export class CatalogueEditorPage implements OnInit {
     this.form.reset({
       title: c.title,
       description: c.description ?? '',
-      branchId: c.branchId,
+      branchId: c.branchId ?? '',
       slug: c.slug,
       isPublished: c.isPublished,
       showPrices: c.showPrices,
@@ -96,6 +97,7 @@ export class CatalogueEditorPage implements OnInit {
         await firstValueFrom(
           this.api.patch(`/api/admin/catalogues/${this.id()}`, {
             ...v,
+            branchId: v.branchId || null,
             description: v.description || null,
             slug: v.slug || undefined,
           }),

@@ -36,9 +36,20 @@
 }
 .attr {
   display: grid;
-  grid-template-columns: 200px 1fr auto;
-  gap: 8px;
-  align-items: center;
+  grid-template-columns: 200px minmax(0, 1fr) 40px;
+  gap: 8px 12px;
+  align-items: end;
+}
+@media (max-width: 599px) {
+  .attr {
+    grid-template-columns: minmax(0, 1fr) 40px;
+  }
+  .attr > :first-child {
+    grid-column: 1 / -1;
+  }
+  .vgrid input {
+    min-width: 120px;
+  }
 }
 .vgrid input {
   width: 100%;
@@ -60,12 +71,32 @@
   width: 110px !important;
 }
 .drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   border: 2px dashed var(--jh-color-border-strong);
   border-radius: var(--jh-radius-lg);
-  padding: 24px;
+  padding: 28px 20px;
   text-align: center;
   color: var(--jh-color-text-muted);
+  background: var(--jh-color-surface-muted);
   cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.drop .mat-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 32px;
+  color: var(--jh-color-accent);
+}
+.drop .jh-strong {
+  color: var(--jh-color-text);
+}
+.drop + * {
+  margin-top: 16px;
 }
 .drop:hover {
   border-color: var(--jh-color-accent);
@@ -101,4 +132,10 @@
 }
 .specs-add {
   margin-top: 12px;
+}
+@media (max-width: 599px) {
+  .specs-head,
+  .spec-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+  }
 }
