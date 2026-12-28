@@ -58,6 +58,7 @@ r.post('/products/:id/publish', can(P.PRODUCTS_PUBLISH), pid, validate(publishSc
 r.put('/products/:id/branch-visibility', can(P.PRODUCTS_MANAGE), pid, validate(branchVisibilitySchema), c.productVisibility);
 r.put('/products/:id/media-order', can(P.PRODUCTS_MANAGE), pid, validate(mediaReorderSchema), c.reorderProductMedia);
 r.delete('/products/:id', can(P.PRODUCTS_MANAGE), pid, c.deleteProduct);
+r.post('/products/:id/restore', can(P.PRODUCTS_MANAGE), pid, c.restoreProduct);
 
 r.get('/inventory', can(P.INVENTORY_VIEW), validate(inventoryListQuery, 'query'), c.inventory);
 r.get('/inventory/matrix', can(P.INVENTORY_VIEW), validate(matrixQuery, 'query'), c.inventoryMatrix);

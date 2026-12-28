@@ -79,12 +79,25 @@
         <span class="count">{{ deactivatedCount() }}</span>
       }
     </mat-button-toggle>
+    <mat-button-toggle value="deleted"
+      >Deleted
+      @if (deletedCount()) {
+        <span class="count">{{ deletedCount() }}</span>
+      }
+    </mat-button-toggle>
   </mat-button-toggle-group>
 
   @if (view === 'deactivated') {
     <div class="jh-banner info jh-mb">
       <mat-icon>visibility_off</mat-icon>
       Deactivated products are hidden from your website. Activate a product to show it again.
+    </div>
+  }
+  @if (view === 'deleted') {
+    <div class="jh-banner warning jh-mb">
+      <mat-icon>delete_outline</mat-icon>
+      Deleted products. Restore a product to move it back to the Deactivated list, then activate it
+      to show it on your website. Catalogue links are not restored.
     </div>
   }
 
@@ -128,7 +141,11 @@
     <div class="jh-banner gold jh-mb">
       <b>{{ selected().size }} selected</b>
       <span class="jh-spacer"></span>
-      @if (view === 'deactivated') {
+      @if (view === 'deleted') {
+        <button mat-flat-button (click)="restore([...selected()])">
+          <mat-icon>restore_from_trash</mat-icon> Restore
+        </button>
+      } @else if (view === 'deactivated') {
         @if (session.can(p.PRODUCTS_PUBLISH)) {
           <button mat-stroked-button (click)="bulk('activate')">
             <mat-icon>restore</mat-icon> Activate
@@ -150,7 +167,9 @@
         </mat-menu>
         <button mat-stroked-button (click)="bulk('feature')">Feature</button>
       }
-      <button mat-flat-button class="jh-danger" (click)="bulk('delete')">Delete</button>
+      @if (view !== 'deleted') {
+        <button mat-flat-button class="jh-danger" (click)="bulk('delete')">Delete</button>
+      }
     </div>
   }
 
@@ -162,13 +181,21 @@
       @if (d.items.length === 0) {
         <jh-empty
           icon="diamond"
-          [title]="view === 'deactivated' ? 'No deactivated products' : 'No products found'"
+          [title]="
+            view === 'deactivated'
+              ? 'No deactivated products'
+              : view === 'deleted'
+                ? 'No deleted products'
+                : 'No products found'
+          "
           [text]="
             view === 'deactivated'
               ? 'Products you deactivate appear here, hidden from your website.'
-              : search || categoryId || status
-                ? 'Try different filters.'
-                : 'Add your first product or import from Excel.'
+              : view === 'deleted'
+                ? 'Products you delete appear here and can be restored.'
+                : search || categoryId || status
+                  ? 'Try different filters.'
+                  : 'Add your first product or import from Excel.'
           "
         />
       } @else {
@@ -189,10 +216,13 @@
               <th>Variants</th>
               <th>Stock</th>
               <th>Status</th>
-              <th>Updated</th>
+              <th>{{ view === 'deleted' ? 'Deleted' : 'Updated' }}</th>
+              @if (view === 'deleted' && session.can(p.PRODUCTS_MANAGE)) {
+                <th></th>
+              }
             </tr>
             @for (x of d.items; track x.id) {
-              <tr class="clickable" (click)="open(x.id)">
+              <tr [class.clickable]="view !== 'deleted'" (click)="open(x.id)">
                 <td (click)="$event.stopPropagation()">
                   <mat-checkbox [checked]="selected().has(x.id)" (change)="toggle(x.id)" />
                 </td>
@@ -231,8 +261,23 @@
                 </td>
                 <td>{{ x.variantCount }}</td>
                 <td [class.jh-muted]="x.totalStock === 0">{{ x.totalStock | number }}</td>
-                <td><jh-chip [status]="x.status" /></td>
-                <td class="jh-muted jh-nowrap">{{ x.updatedAt | ago }}</td>
+                <td>
+                  @if (view === 'deleted') {
+                    <jh-chip label="Deleted" tone="error" />
+                  } @else {
+                    <jh-chip [status]="x.status" />
+                  }
+                </td>
+                <td class="jh-muted jh-nowrap">
+                  {{ (view === 'deleted' ? x.deletedAt : x.updatedAt) | ago }}
+                </td>
+                @if (view === 'deleted' && session.can(p.PRODUCTS_MANAGE)) {
+                  <td (click)="$event.stopPropagation()">
+                    <button mat-stroked-button (click)="restore([x.id])">
+                      <mat-icon>restore_from_trash</mat-icon> Restore
+                    </button>
+                  </td>
+                }
               </tr>
             }
           </table>

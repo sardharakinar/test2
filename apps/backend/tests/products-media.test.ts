@@ -189,3 +189,34 @@ describe('deactivate and activate products', () => {
     }
   });
 });
+
+describe('restore deleted products', () => {
+  it('lists deleted products and restores them to the deactivated list, refusing a code clash', async () => {
+    const owner = await login('owner@abc.demo');
+    const code = uniq('RS');
+    const made = await owner.post('/api/admin/products').send({ code, name: 'Restore Test', basePrice: 5000, status: 'PUBLISHED' });
+    expect(made.status).toBe(201);
+    const id = made.body.id as string;
+    expect((await owner.delete(`/api/admin/products/${id}`)).status).toBe(204);
+
+    const gone = await owner.get('/api/admin/products').query({ view: 'deleted', pageSize: 100 });
+    const row = gone.body.items.find((x: { id: string }) => x.id === id);
+    expect(row.code).toBe(code);
+
+    const clash = await owner.post('/api/admin/products').send({ code, name: 'Clash', basePrice: 1 });
+    expect(clash.status).toBe(201);
+    const refused = await owner.post(`/api/admin/products/${id}/restore`);
+    expect(refused.status).toBe(409);
+    expect((await owner.delete(`/api/admin/products/${clash.body.id}`)).status).toBe(204);
+
+    const ok = await owner.post(`/api/admin/products/${id}/restore`);
+    expect(ok.status).toBe(200);
+    const p = await prisma.product.findUniqueOrThrow({ where: { id }, include: { variants: true } });
+    expect(p.deletedAt).toBeNull();
+    expect(p.code).toBe(code);
+    expect(p.status).toBe('ARCHIVED');
+    expect(p.variants.every((v) => !v.sku.includes('~DEL-') && v.isActive)).toBe(true);
+    expect((await owner.post(`/api/admin/products/${id}/restore`)).status).toBe(404);
+    await owner.delete(`/api/admin/products/${id}`);
+  });
+});

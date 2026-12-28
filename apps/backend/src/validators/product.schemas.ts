@@ -63,7 +63,7 @@ export const productListQuery = z.object({
   search: z.string().trim().max(100).optional(),
   categoryId: z.string().uuid().optional(),
   status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']).optional(),
-  view: z.enum(['active', 'deactivated']).optional(),
+  view: z.enum(['active', 'deactivated', 'deleted']).optional(),
   featured: z.enum(['true', 'false']).optional(),
   sort: z.enum(['newest', 'oldest', 'name', 'code', 'updated']).default('newest'),
   page: z.coerce.number().int().min(1).default(1),

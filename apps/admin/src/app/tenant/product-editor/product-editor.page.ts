@@ -377,7 +377,7 @@ export class ProductEditorPage implements OnInit {
       !(await this.confirm.ask({
         title: 'Delete product?',
         message:
-          'It is removed from your product list, website and catalogues, and cannot be brought back. To hide it for now, use Deactivate instead.',
+          'It is removed from your product list, website and catalogues. You can restore it later from Products → Deleted.',
         danger: true,
         confirmText: 'Delete',
       }))

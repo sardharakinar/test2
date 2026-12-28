@@ -38,8 +38,9 @@ export class ProductsPage implements OnInit {
   search = '';
   categoryId = '';
   status = '';
-  view: 'active' | 'deactivated' = 'active';
+  view: 'active' | 'deactivated' | 'deleted' = 'active';
   deactivatedCount = signal(0);
+  deletedCount = signal(0);
   sort = 'newest';
   pageSize = 20;
 
@@ -76,13 +77,39 @@ export class ProductsPage implements OnInit {
   }
 
   async countDeactivated() {
-    const r = await firstValueFrom(
-      this.api.get('/api/admin/products', { view: 'deactivated', pageSize: 1 }),
-    ).catch(() => null);
-    this.deactivatedCount.set(r?.total ?? 0);
+    const count = (view: string) =>
+      firstValueFrom(this.api.get('/api/admin/products', { view, pageSize: 1 }))
+        .then((r: any) => r?.total ?? 0)
+        .catch(() => 0);
+    const [off, gone] = await Promise.all([count('deactivated'), count('deleted')]);
+    this.deactivatedCount.set(off);
+    this.deletedCount.set(gone);
   }
 
-  setView(v: 'active' | 'deactivated') {
+  async restore(ids: string[]) {
+    let ok = 0;
+    for (const id of ids) {
+      try {
+        await firstValueFrom(this.api.post(`/api/admin/products/${id}/restore`, {}));
+        ok++;
+      } catch (e) {
+        this.notify.error(e);
+      }
+    }
+    if (ok) {
+      this.notify.success(
+        `${ok} product${ok === 1 ? '' : 's'} restored to the Deactivated list. Activate to show on the website.`,
+      );
+    }
+    this.load(this.data()?.page ?? 1);
+  }
+
+  open(id: string) {
+    if (this.view === 'deleted') return;
+    this.router.navigate(['/app/products', id]);
+  }
+
+  setView(v: 'active' | 'deactivated' | 'deleted') {
     this.view = v;
     this.status = '';
     this.load(1);
@@ -91,10 +118,6 @@ export class ProductsPage implements OnInit {
   page(e: PageEvent) {
     this.pageSize = e.pageSize;
     this.load(e.pageIndex + 1);
-  }
-
-  open(id: string) {
-    this.router.navigate(['/app/products', id]);
   }
 
   toggle(id: string) {
@@ -115,7 +138,7 @@ export class ProductsPage implements OnInit {
       !(await this.confirm.ask({
         title: `Delete ${ids.length} products?`,
         message:
-          'They are removed from your product list, website and catalogues, and cannot be brought back. To hide them for now, use Deactivate instead.',
+          'They are removed from your product list, website and catalogues. You can restore them later from the Deleted list.',
         danger: true,
         confirmText: 'Delete',
       }))

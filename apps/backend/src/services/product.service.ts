@@ -63,12 +63,17 @@ async function assertCategory(tenantId: string, categoryId: string | null | unde
   if (!c) throw badRequest('Category not found.');
 }
 
+const DELETED_SUFFIX = /~DEL-[A-Z0-9]+$/i;
+
 export const productService = {
   async list(ctx: TenantContext, q: z.infer<typeof productListQuery>) {
+    const deleted = q.view === 'deleted';
     const where = {
       tenantId: ctx.tenantId,
-      deletedAt: null,
-      ...(q.status
+      deletedAt: deleted ? { not: null } : null,
+      ...(deleted
+        ? {}
+        : q.status
         ? { status: q.status }
         : q.view === 'active'
           ? { status: { not: 'ARCHIVED' as const } }
@@ -87,8 +92,9 @@ export const productService = {
           }
         : {}),
     };
-    const orderBy =
-      q.sort === 'name' ? { name: 'asc' as const } : q.sort === 'code' ? { code: 'asc' as const } : q.sort === 'oldest' ? { createdAt: 'asc' as const } : q.sort === 'updated' ? { updatedAt: 'desc' as const } : { createdAt: 'desc' as const };
+    const orderBy = deleted
+      ? { deletedAt: 'desc' as const }
+      : q.sort === 'name' ? { name: 'asc' as const } : q.sort === 'code' ? { code: 'asc' as const } : q.sort === 'oldest' ? { createdAt: 'asc' as const } : q.sort === 'updated' ? { updatedAt: 'desc' as const } : { createdAt: 'desc' as const };
     const [total, rows] = await Promise.all([
       prisma.product.count({ where }),
       prisma.product.findMany({
@@ -113,10 +119,11 @@ export const productService = {
       const prices = p.variants.map((v) => effectivePrice(null, v.price, p.basePrice)).filter((x): x is number => x !== null);
       return {
         id: p.id,
-        code: p.code,
+        code: p.code.replace(DELETED_SUFFIX, ''),
         name: p.name,
         slug: p.slug,
         status: p.status,
+        deletedAt: p.deletedAt,
         isFeatured: p.isFeatured,
         category: p.category,
         basePrice: toNumber(p.basePrice),
@@ -385,6 +392,29 @@ export const productService = {
       await tx.catalogueProduct.deleteMany({ where: { productId: id } });
     });
     await audit({ tenantId: ctx.tenantId, userId: actorId, action: 'product.deleted', entityType: 'product', entityId: id, metadata: { code: p.code } });
+  },
+
+  async restore(ctx: TenantContext, id: string, actorId: string) {
+    const p = await prisma.product.findFirst({ where: { id, tenantId: ctx.tenantId, deletedAt: { not: null } }, include: { variants: true } });
+    if (!p) throw notFound('Deleted product');
+    const code = p.code.replace(DELETED_SUFFIX, '');
+    if (await prisma.product.findFirst({ where: { tenantId: ctx.tenantId, code, id: { not: id } } })) {
+      throw new AppError(409, 'DUPLICATE', `Another product already uses the code ${code}. Change that product's code first, then restore this one.`);
+    }
+    const skus = p.variants.map((v) => ({ id: v.id, sku: v.sku.replace(DELETED_SUFFIX, '') }));
+    const taken = await prisma.productVariant.findMany({ where: { tenantId: ctx.tenantId, sku: { in: skus.map((s) => s.sku) }, productId: { not: id } }, select: { sku: true } });
+    if (taken.length) {
+      throw new AppError(409, 'DUPLICATE', `Another product already uses the SKU ${taken.map((t) => t.sku).join(', ')}. Change it there first, then restore this one.`);
+    }
+    const slug = await uniqueSlug(p.slug.replace(DELETED_SUFFIX, ''), async (s) => !!(await prisma.product.findFirst({ where: { tenantId: ctx.tenantId, slug: s, id: { not: id } } })));
+    await prisma.$transaction(async (tx) => {
+      await lockTenantQuota(tx, ctx.tenantId);
+      await assertCanAdd(ctx.tenantId, 'products', 1, tx);
+      await tx.product.update({ where: { id }, data: { deletedAt: null, status: 'ARCHIVED', code, slug } });
+      for (const v of skus) await tx.productVariant.update({ where: { id: v.id }, data: { sku: v.sku, isActive: true } });
+    });
+    await audit({ tenantId: ctx.tenantId, userId: actorId, action: 'product.restored', entityType: 'product', entityId: id, metadata: { code } });
+    return { id, code, status: 'ARCHIVED' };
   },
 
   async bulk(ctx: TenantContext, input: z.infer<typeof bulkSchema>, actorId: string) {

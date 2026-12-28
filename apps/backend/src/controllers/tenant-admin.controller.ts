@@ -51,6 +51,7 @@ export const tenantAdminController = {
   updateProduct: async (req: Request, res: Response) => res.json(await productService.update(ctx(req), id(req), req.body, uid(req))),
   replaceVariants: async (req: Request, res: Response) => res.json(await productService.replaceVariants(ctx(req), id(req), req.body.variantAttributes, req.body.variants, uid(req))),
   publishProduct: async (req: Request, res: Response) => res.json(await productService.setPublished(ctx(req), id(req), req.body.publish, uid(req))),
+  restoreProduct: async (req: Request, res: Response) => res.json(await productService.restore(ctx(req), id(req), uid(req))),
   deleteProduct: async (req: Request, res: Response) => {
     await productService.remove(ctx(req), id(req), uid(req));
     res.status(204).end();
