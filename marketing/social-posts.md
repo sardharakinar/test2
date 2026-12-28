@@ -191,7 +191,7 @@ Just forward this: [WEBSITE]
 - **Link:** [WEBSITE] or [DEMO LINK]
 - **Highlights:** Demo · Features · Pricing · How it works · FAQ
 
-**Look:** ivory background (#FAF7F2), dark text (#1F1D1A) and gold accents (#A67C2E), the same colours as the product. Use real screenshots on a phone or laptop frame. No stock photos of models.
+**Look:** white or soft off-white background (#FFFFFF / #FAF9F8), near-black text (#161618) and gold accents (#C48C1F), with Cormorant Garamond for headings and Poppins for text, the same look as the product. Use real screenshots on a phone or laptop frame. No stock photos of models.
 
 **Hashtags** (pick 8–12 per post):
 ```

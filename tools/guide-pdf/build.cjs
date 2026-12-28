@@ -7,29 +7,30 @@ const PDFDocument = require('pdfkit');
 const config = require('./guides.json');
 const out = path.join(root, config.output);
 
+const BRAND_FONTS = path.join(__dirname, 'fonts');
 const FONT_DIR = process.env.FONT_DIR || 'C:/Windows/Fonts';
 const fonts = {
-  body: path.join(FONT_DIR, 'segoeui.ttf'),
-  bold: path.join(FONT_DIR, 'segoeuib.ttf'),
-  display: path.join(FONT_DIR, 'georgia.ttf'),
-  displayBold: path.join(FONT_DIR, 'georgiab.ttf'),
+  body: path.join(BRAND_FONTS, 'Poppins-Regular.ttf'),
+  bold: path.join(BRAND_FONTS, 'Poppins-SemiBold.ttf'),
+  display: path.join(BRAND_FONTS, 'CormorantGaramond-SemiBold.ttf'),
+  displayBold: path.join(BRAND_FONTS, 'CormorantGaramond-SemiBold.ttf'),
   mono: path.join(FONT_DIR, 'consola.ttf'),
 };
 
 const C = {
-  ink: '#1F1D1A',
-  muted: '#6B645A',
-  subtle: '#968D80',
-  gold: '#A67C2E',
+  ink: '#161618',
+  muted: '#6F6F79',
+  subtle: '#76767F',
+  gold: '#C48C1F',
   goldLight: '#D9B25A',
-  ivory: '#FAF7F2',
-  soft: '#F4EFE6',
-  border: '#E7DFD1',
+  ivory: '#FAF9F8',
+  soft: '#F5F5F6',
+  border: '#E4E4E4',
 };
 
 const doc = new PDFDocument({ size: 'A4', layout: 'landscape', margin: 40, bufferPages: true, autoFirstPage: false, info: { Title: config.title, Author: 'JewelleryHub' } });
 for (const [name, file] of Object.entries(fonts)) {
-  if (!fs.existsSync(file)) throw new Error(`Font not found: ${file}. Set FONT_DIR to a folder containing Segoe UI, Georgia and Consolas.`);
+  if (!fs.existsSync(file)) throw new Error(`Font not found: ${file}. Brand fonts live in tools/guide-pdf/fonts; set FONT_DIR to a folder containing consola.ttf.`);
   doc.registerFont(name, file);
 }
 doc.pipe(fs.createWriteStream(out));
@@ -46,8 +47,8 @@ function cover() {
   doc.strokeOpacity(1);
   doc.font('body').fontSize(12).fillColor(C.goldLight).text('JEWELLERYHUB', 70, 150, { characterSpacing: 4 });
   doc.font('display').fontSize(44).fillColor(C.ivory).text(config.title, 70, 180, { width: W - 420 });
-  doc.font('body').fontSize(15).fillColor('#D8D0C1').text(config.subtitle, 70, doc.y + 14, { width: W - 420 });
-  doc.font('body').fontSize(11).fillColor('#A99F8E').text(`Generated ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`, 70, H - 90);
+  doc.font('body').fontSize(15).fillColor('#D6D6DA').text(config.subtitle, 70, doc.y + 14, { width: W - 420 });
+  doc.font('body').fontSize(11).fillColor('#A4A4AC').text(`Generated ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`, 70, H - 90);
 }
 
 function contents() {
@@ -69,8 +70,8 @@ function fillContents(pageIndex) {
       doc.font('bold').fontSize(11).fillColor(C.gold).text(section.toUpperCase(), 60, y, { characterSpacing: 2, lineBreak: false });
       y += 24;
     }
-    doc.font('body').fontSize(13).fillColor(C.ink).text(e.title, 76, y, { width: 270, lineBreak: false, ellipsis: true });
-    doc.font('body').fontSize(11).fillColor(C.subtle).text(e.audience ?? '', 352, y + 1, { width: 120, lineBreak: false, ellipsis: true });
+    doc.font('body').fontSize(12).fillColor(C.ink).text(e.title, 76, y + 1, { width: 258, lineBreak: false, ellipsis: true });
+    doc.font('body').fontSize(10).fillColor(C.subtle).text(e.audience ?? '', 340, y + 2, { width: 140, lineBreak: false, ellipsis: true });
     doc.font('bold').fontSize(12).fillColor(C.ink).text(String(e.page), 480, y, { width: 55, align: 'right', lineBreak: false });
     doc.moveTo(76, y + 20).lineTo(535, y + 20).lineWidth(0.5).strokeColor(C.border).stroke();
     y += 30;
@@ -209,3 +210,7 @@ fillContents(tocIndex);
 footers();
 doc.end();
 console.log(`Wrote ${path.relative(root, out)}`);
+require('./guides-pptx.cjs')().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

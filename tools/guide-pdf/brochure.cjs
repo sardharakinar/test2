@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const PDFDocument = require('pdfkit');
+const { recorder } = require('./pptx-kit.cjs');
 
 const root = path.resolve(__dirname, '..', '..');
 const shots = path.join(root, 'marketing', 'screenshots');
@@ -14,32 +15,32 @@ const CONTACT = {
   demo: process.env.BROCHURE_DEMO || '[DEMO LINK]',
 };
 
-const FONT_DIR = process.env.FONT_DIR || 'C:/Windows/Fonts';
+const FONT_DIR = path.join(__dirname, 'fonts');
 const fonts = {
-  body: 'segoeui.ttf',
-  bold: 'segoeuib.ttf',
-  semi: 'seguisb.ttf',
-  display: 'georgia.ttf',
-  displayBold: 'georgiab.ttf',
-  displayItalic: 'georgiai.ttf',
+  body: 'Poppins-Regular.ttf',
+  bold: 'Poppins-SemiBold.ttf',
+  semi: 'Poppins-Medium.ttf',
+  display: 'CormorantGaramond-SemiBold.ttf',
+  displayBold: 'CormorantGaramond-SemiBold.ttf',
+  displayItalic: 'CormorantGaramond-MediumItalic.ttf',
 };
 
 const C = {
-  ink: '#1F1D1A',
-  muted: '#6B645A',
-  subtle: '#968D80',
-  gold: '#A67C2E',
-  goldStrong: '#8A6422',
+  ink: '#161618',
+  muted: '#6F6F79',
+  subtle: '#76767F',
+  gold: '#C48C1F',
+  goldStrong: '#8C6210',
   goldLight: '#D9B25A',
   goldSoft: '#F5EDDC',
-  ivory: '#FAF7F2',
-  soft: '#F4EFE6',
-  border: '#E7DFD1',
+  ivory: '#FAF9F8',
+  soft: '#F5F5F6',
+  border: '#E4E4E4',
   white: '#FFFFFF',
   green: '#1F7A4D',
   red: '#B42318',
-  onDark: '#D8D0C1',
-  onDarkMuted: '#A99F8E',
+  onDark: '#D6D6DA',
+  onDarkMuted: '#A4A4AC',
 };
 
 async function jpeg(name, width) {
@@ -57,7 +58,9 @@ async function jpeg(name, width) {
     mHome: await jpeg('mobile-home', 560),
   };
 
-  const doc = new PDFDocument({ size: 'A4', margin: 0, autoFirstPage: false, info: { Title: 'JewelleryHub brochure', Author: 'JewelleryHub' } });
+  const pdf = new PDFDocument({ size: 'A4', margin: 0, autoFirstPage: false, info: { Title: 'JewelleryHub brochure', Author: 'JewelleryHub' } });
+  const rec = recorder(pdf, sharp);
+  const doc = rec.proxy;
   for (const [name, file] of Object.entries(fonts)) {
     const p = path.join(FONT_DIR, file);
     if (!fs.existsSync(p)) throw new Error(`Font not found: ${p}`);
@@ -99,7 +102,7 @@ async function jpeg(name, width) {
     const bar = 18;
     doc.save().roundedRect(x + 2, y + 5, w, h + bar, 10).fillOpacity(0.1).fill(C.ink).restore();
     doc.roundedRect(x, y, w, h + bar, 10).fill(C.white);
-    doc.save().roundedRect(x, y, w, bar + 10, 10).clip().rect(x, y, w, bar).fill('#EFE9DE').restore();
+    doc.save().roundedRect(x, y, w, bar + 10, 10).clip().rect(x, y, w, bar).fill('#F5F5F6').restore();
     [0, 1, 2].forEach((i) => doc.circle(x + 12 + i * 9, y + bar / 2, 2.6).fill(['#E5A49B', '#E8C77D', '#A8C99A'][i]));
     doc.save().roundedRect(x, y + bar, w, h, 0).clip();
     doc.image(buf, x, y + bar, { width: w });
@@ -164,15 +167,15 @@ async function jpeg(name, width) {
   doc.font('semi').fontSize(10).fillColor(C.goldLight).text('WITH JEWELLERYHUB', M + colW + 32, y + 10, { characterSpacing: 1.5, lineBreak: false });
   y += 40;
   for (const [a, b] of rows) {
-    doc.font('body').fontSize(10.5);
-    const h = Math.max(doc.heightOfString(a, { width: colW - 46 }), doc.heightOfString(b, { width: colW - 46 })) + 26;
+    doc.font('body').fontSize(10);
+    const h = Math.max(doc.heightOfString(a, { width: colW - 46, lineGap: 2 }), doc.heightOfString(b, { width: colW - 60, lineGap: 2 })) + 24;
     doc.roundedRect(M, y, colW, h, 8).fill(C.white);
     doc.roundedRect(M + colW + 16, y, colW, h, 8).fill(C.white);
     doc.circle(M + 20, y + 19, 6).fill('#FBE9E7');
     doc.moveTo(M + 17.5, y + 16.5).lineTo(M + 22.5, y + 21.5).moveTo(M + 22.5, y + 16.5).lineTo(M + 17.5, y + 21.5).lineWidth(1.2).strokeColor(C.red).stroke();
-    doc.font('body').fontSize(10.5).fillColor(C.muted).text(a, M + 34, y + 13, { width: colW - 46, lineGap: 2 });
+    doc.font('body').fontSize(10).fillColor(C.muted).text(a, M + 34, y + 13, { width: colW - 46, lineGap: 2 });
     check(M + colW + 30, y + 13);
-    doc.font('body').fontSize(10.5).fillColor(C.ink).text(b, M + colW + 50, y + 13, { width: colW - 60, lineGap: 2 });
+    doc.font('body').fontSize(10).fillColor(C.ink).text(b, M + colW + 50, y + 13, { width: colW - 60, lineGap: 2 });
     y += h + 10;
   }
   y += 14;
@@ -197,13 +200,13 @@ async function jpeg(name, width) {
     doc.circle(sx + 14, y + 14, 14).fill(C.ink);
     doc.font('display').fontSize(13).fillColor(C.goldLight).text(String(i + 1), sx, y + 6, { width: 28, align: 'center' });
     doc.font('bold').fontSize(12.5).fillColor(C.ink).text(t, sx + 40, y + 4, { width: sw - 40 });
-    doc.font('body').fontSize(10).fillColor(C.muted).text(b, sx + 40, doc.y + 2, { width: sw - 40, lineGap: 2 });
-    y = doc.y + 20;
+    doc.font('body').fontSize(9.5).fillColor(C.muted).text(b, sx + 40, doc.y + 2, { width: sw - 40, lineGap: 1.5 });
+    y = doc.y + 12;
   });
   const msgY = y + 4;
-  doc.roundedRect(sx, msgY, sw, 150, 10).fill('#E7F3EC');
+  doc.roundedRect(sx, msgY, sw, Math.min(140, 638 - msgY), 10).fill('#E5F2EC');
   doc.font('semi').fontSize(8.5).fillColor(C.green).text('AUTO-WRITTEN WHATSAPP MESSAGE', sx + 14, msgY + 14, { characterSpacing: 1, width: sw - 28, lineBreak: false });
-  doc.font('body').fontSize(9.5).fillColor(C.ink).text('Hello Surana Jewellery,\nI am interested in the following products.\nBranch: Mumbai Branch\nProduct: Diamond Ring\nCode: RING001 · Variant: Size 8\nQuantity: 2\nPlease share availability and further details.', sx + 14, msgY + 34, { width: sw - 28, lineGap: 2 });
+  doc.font('body').fontSize(9).fillColor(C.ink).text('Hello Surana Jewellery,\nI am interested in the following products.\nBranch: Mumbai Branch\nProduct: Diamond Ring\nCode: RING001 · Variant: Size 8\nQuantity: 2\nPlease share availability and further details.', sx + 14, msgY + 32, { width: sw - 28, lineGap: 1.5 });
   const pw = 118;
   phone(img.mProduct, M + 254, 170, pw);
   phone(img.mEnquiry, M + 254 + pw + 10, 230, pw);
@@ -264,9 +267,9 @@ async function jpeg(name, width) {
     const gy = gTop + Math.floor(i / 3) * (gh + 12);
     doc.roundedRect(gx, gy, gw, gh, 10).fill(C.white);
     doc.roundedRect(gx, gy, gw, gh, 10).lineWidth(0.6).strokeColor(C.border).stroke();
-    doc.font('display').fontSize(10).fillColor(C.gold).text(String(i + 1).padStart(2, '0'), gx + 14, gy + 14, { lineBreak: false });
-    doc.font('bold').fontSize(11.5).fillColor(C.ink).text(t, gx + 14, gy + 32, { width: gw - 28 });
-    doc.font('body').fontSize(9.3).fillColor(C.muted).text(b, gx + 14, doc.y + 3, { width: gw - 28, lineGap: 1.5 });
+    doc.font('display').fontSize(12).fillColor(C.gold).text(String(i + 1).padStart(2, '0'), gx + 14, gy + 12, { lineBreak: false });
+    doc.font('bold').fontSize(10.8).fillColor(C.ink).text(t, gx + 14, gy + 32, { width: gw - 28 });
+    doc.font('body').fontSize(8.8).fillColor(C.muted).text(b, gx + 14, doc.y + 3, { width: gw - 28, lineGap: 1.5 });
   });
   y = gTop + 3 * (gh + 12) + 6;
   doc.roundedRect(M, y, CW, 168, 12).fill(C.ink);
@@ -279,7 +282,7 @@ async function jpeg(name, width) {
   page();
   eyebrow('Plans', M, 60);
   heading('Simple monthly plans', M, 78, CW, 26);
-  para('Prices in Indian Rupees, plus GST. Yearly billing = 2 months free. Upgrade any time; your products and branches are always kept.', M, doc.y + 6, CW, 10.5);
+  para('Prices in Indian Rupees, plus GST. Yearly billing = 2 months free. Upgrade any time; your products and branches are always kept.', M, doc.y + 6, CW, 9.5);
   const plans = [
     { name: 'Starter', price: '1,999', who: 'One showroom starting online', rows: [['Products', '500'], ['Branches', '1'], ['Staff accounts', '1'], ['Storage', '10 GB']], feats: ['Website & WhatsApp enquiries', 'Custom domain'] },
     { name: 'Professional', price: '2,999', who: 'Growing wholesalers with a few branches', hot: true, rows: [['Products', '2,000'], ['Branches', '3'], ['Staff accounts', '3'], ['Storage', '25 GB']], feats: ['Everything in Starter', 'Variants', 'Catalogues & PDF sharing', 'Excel import / export', 'Branch prices', 'Enquiry management', 'Product videos'] },
@@ -329,7 +332,7 @@ async function jpeg(name, width) {
   const start = ['See the demo store on your phone', 'Free 14-day trial with your logo. We set it up.', 'Choose a plan and go live on your own domain'];
   start.forEach((s, i) => {
     doc.font('display').fontSize(13).fillColor(C.goldLight).text(`${i + 1}`, M + 24, y + 48 + i * 30, { lineBreak: false });
-    doc.font('body').fontSize(10.5).fillColor(C.ivory).text(s, M + 44, y + 50 + i * 30, { width: CW - 290, lineBreak: false, ellipsis: true });
+    doc.font('body').fontSize(10).fillColor(C.ivory).text(s, M + 44, y + 50 + i * 30, { width: CW - 250, lineBreak: false, ellipsis: true });
   });
   const cx = M + CW - 190;
   doc.font('semi').fontSize(8.5).fillColor(C.goldLight).text('CONTACT', cx, y + 22, { characterSpacing: 2 });
@@ -342,6 +345,9 @@ async function jpeg(name, width) {
 
   doc.end();
   console.log(`Wrote ${path.relative(root, out)}`);
+  const pptx = out.replace(/\.pdf$/, '.pptx');
+  await rec.save(pptx, { width: W, height: H, title: 'JewelleryHub brochure' });
+  console.log(`Wrote ${path.relative(root, pptx)}`);
 })().catch((e) => {
   console.error(e);
   process.exit(1);

@@ -34,4 +34,4 @@ All pages are listed in `guides.json`. Edit that file, then rebuild.
 
 Supported markdown in appendix files: `#`–`####` headings, `-` bullets, `1.` lists, `**bold**`, ``` code blocks, `|` tables and `---` lines.
 
-Fonts: Segoe UI, Georgia and Consolas from `C:/Windows/Fonts`. On another computer, set `FONT_DIR` to a folder containing `segoeui.ttf`, `segoeuib.ttf`, `georgia.ttf`, `georgiab.ttf` and `consola.ttf`.
+Fonts: the brand fonts (Poppins for text, Cormorant Garamond for headings) are in `tools/guide-pdf/fonts` under the SIL Open Font License (`fonts/OFL.txt`). Code blocks use Consolas from `C:/Windows/Fonts`; on another computer, set `FONT_DIR` to a folder containing `consola.ttf`.

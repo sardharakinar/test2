@@ -26,6 +26,7 @@ const browser = await chromium.launch(executablePath ? { executablePath } : {});
 
 async function shot(page, name, opts = {}) {
   await page.waitForTimeout(opts.wait ?? 1200);
+  await page.addStyleTag({ content: 'nextjs-portal{display:none!important}' });
   const file = path.join(OUT, `${name}.png`);
   await page.screenshot({ path: file, fullPage: false });
   console.log('saved', path.relative(process.cwd(), file));
@@ -45,7 +46,7 @@ await shot(page, 'store-branches');
 await page.goto(`${ADMIN}/login`, { waitUntil: 'networkidle' });
 await page.fill('input[type=email], input[formcontrolname=email]', 'owner@surana.demo');
 await page.fill('input[type=password]', 'Demo@12345');
-await page.click('button.submit');
+await page.click('button.login-button, button.submit');
 await page.waitForURL(/\/app\//);
 for (const [name, p] of [
   ['admin-dashboard', '/app/dashboard'],
