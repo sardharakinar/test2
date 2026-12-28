@@ -164,11 +164,7 @@ export const catalogueService = {
     for (const m of media) {
       await storageFor(m.storageDriver).remove([m.fileKey, ...(m.thumbKey ? [m.thumbKey] : [])]);
     }
-    const freed = media.filter((m) => m.status !== 'PENDING').reduce((a, m) => a + m.sizeBytes + m.thumbSizeBytes, 0n);
-    await prisma.$transaction([
-      prisma.catalogue.delete({ where: { id } }),
-      prisma.tenant.update({ where: { id: ctx.tenantId }, data: { storageUsedBytes: { decrement: freed } } }),
-    ]);
+    await prisma.catalogue.delete({ where: { id } });
     await audit({ tenantId: ctx.tenantId, userId: actorId, action: 'catalogue.deleted', entityType: 'catalogue', entityId: id });
   },
 

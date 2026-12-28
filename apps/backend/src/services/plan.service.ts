@@ -45,15 +45,52 @@ export interface Entitlements {
   subscriptionId: string | null;
   plan: { id: string; code: string; name: string } | null;
   endDate: Date | null;
-  limits: { products: number; branches: number; staff: number; domains: number; storageBytes: number };
+  limits: Limits;
   features: Set<string>;
 }
 
-export async function getEntitlements(tenantId: string, db: Db = prisma): Promise<Entitlements> {
-  const sub = await db.tenantSubscription.findFirst({
-    where: { tenantId, isCurrent: true },
-    include: { plan: { include: { features: true } } },
+export const MEDIA_DEFAULTS = { imageMb: 10, videoMb: 100, imagesPerProduct: 10, videosPerProduct: 5 };
+
+export interface Limits {
+  products: number;
+  branches: number;
+  staff: number;
+  domains: number;
+  storageBytes: number;
+  planStorageBytes: number;
+  storageOverride: boolean;
+  maxImageBytes: number;
+  maxVideoBytes: number;
+  imagesPerProduct: number;
+  videosPerProduct: number;
+}
+
+const MB = 1024 * 1024;
+
+async function tenantOverrides(tenantId: string, db: Db) {
+  const t = await db.tenant.findUnique({
+    where: { id: tenantId },
+    select: { storageLimitMb: true, maxImageMb: true, maxVideoMb: true, maxImagesPerProduct: true, maxVideosPerProduct: true },
   });
+  return {
+    storageLimitMb: t?.storageLimitMb ?? null,
+    media: {
+      maxImageBytes: (t?.maxImageMb ?? MEDIA_DEFAULTS.imageMb) * MB,
+      maxVideoBytes: (t?.maxVideoMb ?? MEDIA_DEFAULTS.videoMb) * MB,
+      imagesPerProduct: t?.maxImagesPerProduct ?? MEDIA_DEFAULTS.imagesPerProduct,
+      videosPerProduct: t?.maxVideosPerProduct ?? MEDIA_DEFAULTS.videosPerProduct,
+    },
+  };
+}
+
+export async function getEntitlements(tenantId: string, db: Db = prisma): Promise<Entitlements> {
+  const [sub, o] = await Promise.all([
+    db.tenantSubscription.findFirst({
+      where: { tenantId, isCurrent: true },
+      include: { plan: { include: { features: true } } },
+    }),
+    tenantOverrides(tenantId, db),
+  ]);
   if (!sub) {
     return {
       active: false,
@@ -61,7 +98,16 @@ export async function getEntitlements(tenantId: string, db: Db = prisma): Promis
       subscriptionId: null,
       plan: null,
       endDate: null,
-      limits: { products: 0, branches: 0, staff: 0, domains: 0, storageBytes: 0 },
+      limits: {
+        products: 0,
+        branches: 0,
+        staff: 0,
+        domains: 0,
+        storageBytes: (o.storageLimitMb ?? 0) * MB,
+        planStorageBytes: 0,
+        storageOverride: o.storageLimitMb !== null,
+        ...o.media,
+      },
       features: new Set(),
     };
   }
@@ -81,7 +127,10 @@ export async function getEntitlements(tenantId: string, db: Db = prisma): Promis
       branches: sub.plan.branchLimit,
       staff: sub.plan.staffLimit,
       domains: sub.plan.domainLimit,
-      storageBytes: sub.plan.storageLimitMb * 1024 * 1024,
+      storageBytes: (o.storageLimitMb ?? sub.plan.storageLimitMb) * MB,
+      planStorageBytes: sub.plan.storageLimitMb * MB,
+      storageOverride: o.storageLimitMb !== null,
+      ...o.media,
     },
     features: new Set(sub.plan.features.filter((f) => f.enabled).map((f) => f.featureKey)),
   };
@@ -137,9 +186,11 @@ export async function assertStorageAvailable(tenantId: string, bytes: number, db
   const reserved = Number(pending._sum.sizeBytes ?? 0);
   if (usage.storageBytes + reserved + bytes > ent.limits.storageBytes) {
     const mb = (n: number) => Math.round(n / 1024 / 1024);
-    throw limitReached(
-      `Media storage limit reached: ${mb(usage.storageBytes)} MB of ${mb(ent.limits.storageBytes)} MB used. Delete unused media or upgrade your plan.`,
-      { metric: 'storage', limitBytes: ent.limits.storageBytes, usedBytes: usage.storageBytes, requestedBytes: bytes, upgradeAvailable: true },
+    throw new AppError(
+      402,
+      'STORAGE_LIMIT_REACHED',
+      `Your storage limit is over (${mb(usage.storageBytes)} MB of ${mb(ent.limits.storageBytes)} MB used). Please contact the admin.`,
+      { metric: 'storage', limitBytes: ent.limits.storageBytes, usedBytes: usage.storageBytes, requestedBytes: bytes, upgradeAvailable: false },
     );
   }
 }

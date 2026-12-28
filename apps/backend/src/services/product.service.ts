@@ -7,7 +7,7 @@ import { toNumber, effectivePrice } from '../lib/money';
 import { audit } from '../lib/audit';
 import { paged } from '../lib/pagination';
 import { serializeMedia } from '../lib/media-view';
-import { assertCanAdd, assertFeature, FEATURES, lockTenantQuota } from './plan.service';
+import { assertCanAdd, assertFeature, FEATURES, getEntitlements, lockTenantQuota } from './plan.service';
 import { assertBranchAccess } from '../middleware/tenant-context';
 import { PERMISSIONS } from '../auth/permissions';
 import type {
@@ -68,7 +68,13 @@ export const productService = {
     const where = {
       tenantId: ctx.tenantId,
       deletedAt: null,
-      ...(q.status ? { status: q.status } : {}),
+      ...(q.status
+        ? { status: q.status }
+        : q.view === 'active'
+          ? { status: { not: 'ARCHIVED' as const } }
+          : q.view === 'deactivated'
+            ? { status: 'ARCHIVED' as const }
+            : {}),
       ...(q.categoryId ? { categoryId: q.categoryId } : {}),
       ...(q.featured ? { isFeatured: q.featured === 'true' } : {}),
       ...(q.search
@@ -144,11 +150,14 @@ export const productService = {
       select: { id: true, name: true, slug: true, isActive: true, isPrimary: true },
     });
     const branchIds = branches.map((b) => b.id);
-    const [inventory, overrides] = await Promise.all([
+    const [inventory, overrides, ent] = await Promise.all([
       prisma.branchInventory.findMany({ where: { productId: p.id, branchId: { in: branchIds } } }),
       prisma.branchPriceOverride.findMany({ where: { variant: { productId: p.id }, branchId: { in: branchIds } } }),
+      getEntitlements(ctx.tenantId),
     ]);
+    const { maxImageBytes, maxVideoBytes, imagesPerProduct, videosPerProduct } = ent.limits;
     return {
+      mediaLimits: { maxImageBytes, maxVideoBytes, imagesPerProduct, videosPerProduct },
       id: p.id,
       code: p.code,
       name: p.name,
@@ -382,7 +391,7 @@ export const productService = {
     const products = await prisma.product.findMany({ where: { id: { in: input.ids }, tenantId: ctx.tenantId, deletedAt: null }, select: { id: true } });
     const ids = products.map((p) => p.id);
     if (!ids.length) throw notFound('Products');
-    const needsPublish = ['publish', 'unpublish', 'archive'].includes(input.action);
+    const needsPublish = ['publish', 'unpublish', 'archive', 'activate'].includes(input.action);
     if (needsPublish && !ctx.permissions.has(PERMISSIONS.PRODUCTS_PUBLISH)) throw forbidden('Publishing requires permission.');
     switch (input.action) {
       case 'publish':
@@ -394,6 +403,10 @@ export const productService = {
         break;
       case 'archive':
         await prisma.product.updateMany({ where: { id: { in: ids } }, data: { status: 'ARCHIVED' } });
+        break;
+      case 'activate':
+        await prisma.product.updateMany({ where: { id: { in: ids }, status: 'ARCHIVED' }, data: { status: 'PUBLISHED' } });
+        await prisma.product.updateMany({ where: { id: { in: ids }, publishedAt: null }, data: { publishedAt: new Date() } });
         break;
       case 'feature':
       case 'unfeature':

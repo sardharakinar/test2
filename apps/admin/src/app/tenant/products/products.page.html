@@ -66,6 +66,28 @@
     </div>
   }
 
+  <mat-button-toggle-group
+    class="view-switch"
+    [value]="view"
+    (change)="setView($event.value)"
+    aria-label="Product list"
+  >
+    <mat-button-toggle value="active">Active products</mat-button-toggle>
+    <mat-button-toggle value="deactivated"
+      >Deactivated
+      @if (deactivatedCount()) {
+        <span class="count">{{ deactivatedCount() }}</span>
+      }
+    </mat-button-toggle>
+  </mat-button-toggle-group>
+
+  @if (view === 'deactivated') {
+    <div class="jh-banner info jh-mb">
+      <mat-icon>visibility_off</mat-icon>
+      Deactivated products are hidden from your website. Activate a product to show it again.
+    </div>
+  }
+
   <div class="jh-filters">
     <mat-form-field
       ><mat-label>Search name, code or SKU</mat-label
@@ -82,14 +104,16 @@
         }
       </mat-select>
     </mat-form-field>
-    <mat-form-field
-      ><mat-label>Status</mat-label>
-      <mat-select [(ngModel)]="status" (selectionChange)="load(1)">
-        <mat-option [value]="''">All</mat-option><mat-option value="PUBLISHED">Published</mat-option
-        ><mat-option value="DRAFT">Draft</mat-option
-        ><mat-option value="ARCHIVED">Archived</mat-option>
-      </mat-select>
-    </mat-form-field>
+    @if (view === 'active') {
+      <mat-form-field
+        ><mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="status" (selectionChange)="load(1)">
+          <mat-option [value]="''">All</mat-option
+          ><mat-option value="PUBLISHED">Published</mat-option
+          ><mat-option value="DRAFT">Draft</mat-option>
+        </mat-select>
+      </mat-form-field>
+    }
     <mat-form-field
       ><mat-label>Sort</mat-label>
       <mat-select [(ngModel)]="sort" (selectionChange)="load(1)">
@@ -104,18 +128,28 @@
     <div class="jh-banner gold jh-mb">
       <b>{{ selected().size }} selected</b>
       <span class="jh-spacer"></span>
-      @if (session.can(p.PRODUCTS_PUBLISH)) {
-        <button mat-stroked-button (click)="bulk('publish')">Publish</button>
-        <button mat-stroked-button (click)="bulk('unpublish')">Unpublish</button>
-        <button mat-stroked-button (click)="bulk('archive')">Archive</button>
-      }
-      <button mat-stroked-button [matMenuTriggerFor]="catMenu">Set category</button>
-      <mat-menu #catMenu="matMenu">
-        @for (c of categories(); track c.id) {
-          <button mat-menu-item (click)="bulk('set_category', c.id)">{{ c.name }}</button>
+      @if (view === 'deactivated') {
+        @if (session.can(p.PRODUCTS_PUBLISH)) {
+          <button mat-stroked-button (click)="bulk('activate')">
+            <mat-icon>restore</mat-icon> Activate
+          </button>
         }
-      </mat-menu>
-      <button mat-stroked-button (click)="bulk('feature')">Feature</button>
+      } @else {
+        @if (session.can(p.PRODUCTS_PUBLISH)) {
+          <button mat-stroked-button (click)="bulk('publish')">Publish</button>
+          <button mat-stroked-button (click)="bulk('unpublish')">Unpublish</button>
+          <button mat-stroked-button (click)="bulk('archive')">
+            <mat-icon>block</mat-icon> Deactivate
+          </button>
+        }
+        <button mat-stroked-button [matMenuTriggerFor]="catMenu">Set category</button>
+        <mat-menu #catMenu="matMenu">
+          @for (c of categories(); track c.id) {
+            <button mat-menu-item (click)="bulk('set_category', c.id)">{{ c.name }}</button>
+          }
+        </mat-menu>
+        <button mat-stroked-button (click)="bulk('feature')">Feature</button>
+      }
       <button mat-flat-button class="jh-danger" (click)="bulk('delete')">Delete</button>
     </div>
   }
@@ -128,11 +162,13 @@
       @if (d.items.length === 0) {
         <jh-empty
           icon="diamond"
-          title="No products found"
+          [title]="view === 'deactivated' ? 'No deactivated products' : 'No products found'"
           [text]="
-            search || categoryId || status
-              ? 'Try different filters.'
-              : 'Add your first product or import from Excel.'
+            view === 'deactivated'
+              ? 'Products you deactivate appear here, hidden from your website.'
+              : search || categoryId || status
+                ? 'Try different filters.'
+                : 'Add your first product or import from Excel.'
           "
         />
       } @else {

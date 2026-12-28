@@ -63,6 +63,7 @@ export const productListQuery = z.object({
   search: z.string().trim().max(100).optional(),
   categoryId: z.string().uuid().optional(),
   status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']).optional(),
+  view: z.enum(['active', 'deactivated']).optional(),
   featured: z.enum(['true', 'false']).optional(),
   sort: z.enum(['newest', 'oldest', 'name', 'code', 'updated']).default('newest'),
   page: z.coerce.number().int().min(1).default(1),
@@ -73,7 +74,7 @@ export const publishSchema = z.object({ publish: z.boolean() });
 
 export const bulkSchema = z.object({
   ids: z.array(z.string().uuid()).min(1).max(500),
-  action: z.enum(['publish', 'unpublish', 'archive', 'delete', 'set_category', 'feature', 'unfeature']),
+  action: z.enum(['publish', 'unpublish', 'archive', 'activate', 'delete', 'set_category', 'feature', 'unfeature']),
   categoryId: z.string().uuid().optional().nullable(),
 });
 

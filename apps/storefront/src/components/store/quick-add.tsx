@@ -1,12 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { ProductCardData } from "@/lib/types";
 import { useCart } from "./cart";
 
-export function QuickAdd({ product, catalogueSlug }: { product: ProductCardData; catalogueSlug?: string }) {
+export function QuickAdd({ product, href, catalogueSlug }: { product: ProductCardData; href: string; catalogueSlug?: string }) {
   const cart = useCart();
   const [done, setDone] = useState(false);
+  if (product.variantCount > 1)
+    return (
+      <Link href={href} className="btn btn-outline mt-3 w-full px-3 py-2 text-xs">
+        Choose options
+      </Link>
+    );
   if (!product.defaultVariantId) return null;
   return (
     <button
@@ -18,7 +25,7 @@ export function QuickAdd({ product, catalogueSlug }: { product: ProductCardData;
       className="btn btn-outline mt-3 w-full px-3 py-2 text-xs"
       aria-live="polite"
     >
-      {done ? "Added to enquiry" : product.variantCount > 1 ? "Enquire (default option)" : "Add to enquiry"}
+      {done ? "Added to enquiry" : "Add to enquiry"}
     </button>
   );
 }

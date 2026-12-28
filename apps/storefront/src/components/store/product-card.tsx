@@ -26,11 +26,13 @@ export function ProductCard({ product, href, stockDisplayMode, showPrices, prior
         <h3 className="mt-1 text-base font-normal leading-snug text-text">
           <Link href={href} className="after:absolute after:inset-0 hover:text-theme focus-visible:outline-none">{product.name}</Link>
         </h3>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[15px] font-medium text-text">{price ?? <span className="font-normal text-text-muted">Price on request</span>}</span>
-          {stockDisplayMode !== "HIDDEN" && <AvailabilityBadge availability={product.availability} label={product.availabilityLabel} quantity={stockDisplayMode === "EXACT" ? product.quantity : null} />}
-        </div>
-        {product.variantCount > 1 && <p className="mt-1 text-xs text-text-muted">{product.variantCount} options</p>}
+        <p className="mt-2 text-[15px] font-medium text-text">{price ?? <span className="font-normal text-text-muted">Price on request</span>}</p>
+        {(stockDisplayMode !== "HIDDEN" || product.variantCount > 1) && (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+            {stockDisplayMode !== "HIDDEN" && <AvailabilityBadge availability={product.availability} label={product.availabilityLabel} quantity={stockDisplayMode === "EXACT" ? product.quantity : null} />}
+            {product.variantCount > 1 && <span className="text-xs text-text-muted">{product.variantCount} options</span>}
+          </div>
+        )}
       </div>
     </article>
   );

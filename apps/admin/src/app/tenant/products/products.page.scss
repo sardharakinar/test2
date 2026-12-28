@@ -1,0 +1,16 @@
+.view-switch {
+  margin-bottom: 16px;
+}
+
+.view-switch .count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--jh-color-surface-muted);
+  border: 1px solid var(--jh-color-border);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}

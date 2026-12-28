@@ -105,9 +105,9 @@ export default async function CataloguePage({ params, searchParams }: { params: 
         {d.items.length ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
             {d.items.map((p, i) => (
-              <div key={p.id}>
+              <div key={p.id} className="flex flex-col [&>article]:flex-1">
                 <ProductCard product={p} href={storeHref(base, `/products/${p.slug}`, b.slug)} stockDisplayMode={store.tenant.stockDisplayMode} showPrices={c.showPrices} priority={i < 4} />
-                <QuickAdd product={p} catalogueSlug={c.slug} />
+                <QuickAdd product={p} href={storeHref(base, `/products/${p.slug}`, b.slug)} catalogueSlug={c.slug} />
               </div>
             ))}
           </div>

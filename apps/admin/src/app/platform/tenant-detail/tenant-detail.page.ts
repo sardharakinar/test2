@@ -12,6 +12,7 @@ import { ROLE_LABELS } from '../../core/models';
   selector: 'jh-tenant-detail',
   imports: [KIT],
   templateUrl: './tenant-detail.page.html',
+  styleUrl: './tenant-detail.page.scss',
 })
 export class TenantDetailPage implements OnInit {
   id = input.required<string>();
@@ -34,6 +35,13 @@ export class TenantDetailPage implements OnInit {
     gstNumber: [''],
     city: [''],
     state: [''],
+  });
+  limitsForm = this.fb.group({
+    storageGb: [null as number | null, [Validators.min(0)]],
+    maxImageMb: [null as number | null, [Validators.min(1), Validators.max(100)]],
+    maxVideoMb: [null as number | null, [Validators.min(1), Validators.max(1024)]],
+    maxImagesPerProduct: [null as number | null, [Validators.min(1), Validators.max(100)]],
+    maxVideosPerProduct: [null as number | null, [Validators.min(0), Validators.max(50)]],
   });
   sub = this.fb.group({
     planId: ['', Validators.required],
@@ -72,6 +80,13 @@ export class TenantDetailPage implements OnInit {
         city: t.city ?? '',
         state: t.state ?? '',
       });
+      this.limitsForm.reset({
+        storageGb: t.storageLimitMb == null ? null : +(t.storageLimitMb / 1024).toFixed(2),
+        maxImageMb: t.maxImageMb,
+        maxVideoMb: t.maxVideoMb,
+        maxImagesPerProduct: t.maxImagesPerProduct,
+        maxVideosPerProduct: t.maxVideosPerProduct,
+      });
       this.sub.patchValue({ planId: t.entitlements.plan?.id ?? '' });
     } catch (e) {
       this.notify.error(e);
@@ -94,6 +109,31 @@ export class TenantDetailPage implements OnInit {
         }),
       );
       this.notify.success('Profile saved');
+      await this.load();
+    } catch (e) {
+      this.notify.error(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async saveLimits() {
+    if (this.limitsForm.invalid) return;
+    this.busy.set(true);
+    try {
+      const v = this.limitsForm.getRawValue();
+      const n = (x: number | null) => (x === null || (x as unknown) === '' ? null : Number(x));
+      const gb = n(v.storageGb);
+      await firstValueFrom(
+        this.api.patch(`/api/admin/platform/tenants/${this.id()}`, {
+          storageLimitMb: gb === null ? null : Math.round(gb * 1024),
+          maxImageMb: n(v.maxImageMb),
+          maxVideoMb: n(v.maxVideoMb),
+          maxImagesPerProduct: n(v.maxImagesPerProduct),
+          maxVideosPerProduct: n(v.maxVideosPerProduct),
+        }),
+      );
+      this.notify.success('Storage and upload limits saved');
       await this.load();
     } catch (e) {
       this.notify.error(e);

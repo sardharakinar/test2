@@ -128,6 +128,12 @@
               [usedText]="t().usage.storageBytes | bytes"
               [limitText]="t().entitlements.limits.storageBytes | bytes"
             />
+            @if (t().entitlements.limits.storageOverride) {
+              <div class="jh-subtle limits-note">
+                Manual storage limit · plan includes
+                {{ t().entitlements.limits.planStorageBytes | bytes }}
+              </div>
+            }
             <div class="jh-section-title">Enabled features</div>
             <div class="jh-row">
               @for (f of t().entitlements.features; track f) {
@@ -137,6 +143,83 @@
               }
             </div>
           </div>
+        </div>
+        <div class="jh-card">
+          <div class="jh-card-title">Storage &amp; upload limits</div>
+          <p class="jh-subtle limits-help">
+            Set limits for this wholesaler only. Leave a field empty to use the default.
+          </p>
+          <form [formGroup]="limitsForm" class="jh-form" (ngSubmit)="saveLimits()">
+            <mat-form-field class="span-2">
+              <mat-label>Total storage</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                step="0.5"
+                formControlName="storageGb"
+                [placeholder]="
+                  'Plan default: ' + (t().entitlements.limits.planStorageBytes | bytes)
+                "
+              />
+              <span matTextSuffix>GB</span>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Max image size</mat-label>
+              <input
+                matInput
+                type="number"
+                min="1"
+                max="100"
+                formControlName="maxImageMb"
+                placeholder="Default: 10"
+              />
+              <span matTextSuffix>MB</span>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Max video size</mat-label>
+              <input
+                matInput
+                type="number"
+                min="1"
+                max="1024"
+                formControlName="maxVideoMb"
+                placeholder="Default: 100"
+              />
+              <span matTextSuffix>MB</span>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Max images per product</mat-label>
+              <input
+                matInput
+                type="number"
+                min="1"
+                max="100"
+                formControlName="maxImagesPerProduct"
+                placeholder="Default: 10"
+              />
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Max videos per product</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                max="50"
+                formControlName="maxVideosPerProduct"
+                placeholder="Default: 5"
+              />
+            </mat-form-field>
+            <div class="span-2 jh-row">
+              <span class="jh-spacer"></span
+              ><button
+                mat-flat-button
+                [disabled]="limitsForm.pristine || limitsForm.invalid || busy()"
+              >
+                Save limits
+              </button>
+            </div>
+          </form>
         </div>
       </mat-tab>
 

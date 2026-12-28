@@ -37,6 +37,8 @@ const TONES: Record<string, string> = {
   REFUNDED: 'neutral',
 };
 
+const LABELS: Record<string, string> = { ARCHIVED: 'Deactivated' };
+
 @Component({
   selector: 'jh-chip',
   templateUrl: './status-chip.component.html',
@@ -49,6 +51,7 @@ export class StatusChip {
   text = computed(
     () =>
       this.labelText() ??
+      LABELS[this.status() ?? ''] ??
       (this.status() ?? '')
         .toLowerCase()
         .replace(/_/g, ' ')

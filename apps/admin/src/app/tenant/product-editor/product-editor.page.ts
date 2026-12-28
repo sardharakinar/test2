@@ -48,6 +48,25 @@ export class ProductEditorPage implements OnInit {
   saving = signal(false);
   uploading = signal<{ name: string; pct: number }[]>([]);
   isNew = computed(() => !this.id());
+  limits = computed(
+    () =>
+      this.product()?.mediaLimits ?? {
+        maxImageBytes: 10 * 1024 * 1024,
+        maxVideoBytes: 100 * 1024 * 1024,
+        imagesPerProduct: 10,
+        videosPerProduct: 5,
+      },
+  );
+  maxImages = computed(() => this.limits().imagesPerProduct);
+  maxVideos = computed(() => this.limits().videosPerProduct);
+  maxImageMb = computed(() => Math.round(this.limits().maxImageBytes / 1048576));
+  maxVideoMb = computed(() => Math.round(this.limits().maxVideoBytes / 1048576));
+  imageCount = computed(
+    () => (this.product()?.media ?? []).filter((m: any) => m.kind === 'IMAGE').length,
+  );
+  videoCount = computed(
+    () => (this.product()?.media ?? []).filter((m: any) => m.kind === 'VIDEO').length,
+  );
   canEdit = computed(() => this.session.can(P.PRODUCTS_MANAGE));
 
   form = this.fb.nonNullable.group({
@@ -326,12 +345,39 @@ export class ProductEditorPage implements OnInit {
     }
   }
 
+  async setActive(active: boolean) {
+    if (
+      !active &&
+      !(await this.confirm.ask({
+        title: 'Deactivate product?',
+        message:
+          'It is hidden from your website and moved to the Deactivated list. You can activate it again any time.',
+        confirmText: 'Deactivate',
+      }))
+    )
+      return;
+    try {
+      await firstValueFrom(
+        this.api.post('/api/admin/products/bulk', {
+          ids: [this.id()],
+          action: active ? 'activate' : 'archive',
+        }),
+      );
+      this.notify.success(
+        active ? 'Product activated and published on the website' : 'Product deactivated',
+      );
+      await this.load();
+    } catch (e) {
+      this.notify.error(e);
+    }
+  }
+
   async remove() {
     if (
       !(await this.confirm.ask({
         title: 'Delete product?',
         message:
-          'It is removed from the storefront and catalogues. Stock history is kept for reports.',
+          'It is removed from your product list, website and catalogues, and cannot be brought back. To hide it for now, use Deactivate instead.',
         danger: true,
         confirmText: 'Delete',
       }))
@@ -348,8 +394,37 @@ export class ProductEditorPage implements OnInit {
 
   async onFiles(ev: Event) {
     const input = ev.target as HTMLInputElement;
-    const files = [...(input.files ?? [])];
+    const picked = [...(input.files ?? [])];
     input.value = '';
+    let images = this.maxImages() - this.imageCount();
+    let videos = this.maxVideos() - this.videoCount();
+    const problems = new Set<string>();
+    const files = picked.filter((f) => {
+      const video = f.type.startsWith('video/');
+      if (video && f.size > this.limits().maxVideoBytes) {
+        problems.add(`Max video size is ${this.maxVideoMb()} MB`);
+        return false;
+      }
+      if (!video && f.size > this.limits().maxImageBytes) {
+        problems.add(`Max image size is ${this.maxImageMb()} MB`);
+        return false;
+      }
+      if (video ? videos-- <= 0 : images-- <= 0) {
+        problems.add(
+          video
+            ? `Max ${this.maxVideos()} videos upload per product`
+            : `Max ${this.maxImages()} images upload per product`,
+        );
+        return false;
+      }
+      return true;
+    });
+    const skipped = picked.length - files.length;
+    if (skipped) {
+      this.notify.info(
+        `${[...problems].join(' · ')}. ${skipped} file${skipped === 1 ? ' was' : 's were'} not uploaded.`,
+      );
+    }
     for (const f of files) {
       this.uploading.update((u) => [...u, { name: f.name, pct: 0 }]);
       try {

@@ -9,7 +9,7 @@ import { audit } from '../lib/audit';
 import { logger } from '../lib/logger';
 import { serializeMedia } from '../lib/media-view';
 import { storage, storageFor, mediaUrl } from '../integrations/storage';
-import { assertFeature, assertStorageAvailable, FEATURES } from './plan.service';
+import { assertFeature, assertStorageAvailable, getEntitlements, FEATURES } from './plan.service';
 
 export const MIME_RULES: Record<string, { kind: MediaKind; ext: string; maxBytes: number }> = {
   'image/jpeg': { kind: 'IMAGE', ext: 'jpg', maxBytes: 10 * 1024 * 1024 },
@@ -83,15 +83,31 @@ export const mediaService = {
     const rule = MIME_RULES[input.mimeType];
     if (!rule) throw badRequest('Unsupported file type. Allowed: JPEG, PNG, WebP, AVIF images, MP4 videos and PDF documents.', undefined, 'UNSUPPORTED_FILE_TYPE');
     if (!PURPOSE_KINDS[input.purpose].includes(rule.kind)) throw badRequest(`A ${rule.kind.toLowerCase()} cannot be used for ${input.purpose.toLowerCase().replace('_', ' ')}.`, undefined, 'UNSUPPORTED_FILE_TYPE');
-    const maxBytes = input.purpose === 'TENANT_LOGO' ? 2 * 1024 * 1024 : rule.maxBytes;
+    const limits = (await getEntitlements(ctx.tenantId)).limits;
+    const kindMax = rule.kind === 'IMAGE' ? limits.maxImageBytes : rule.kind === 'VIDEO' ? limits.maxVideoBytes : rule.maxBytes;
+    const maxBytes = input.purpose === 'TENANT_LOGO' ? Math.min(2 * 1024 * 1024, kindMax) : kindMax;
     if (input.sizeBytes <= 0 || input.sizeBytes > maxBytes) {
-      throw badRequest(`File is too large. Maximum size is ${Math.round(maxBytes / 1024 / 1024)} MB.`, { maxBytes }, 'FILE_TOO_LARGE');
+      const label = rule.kind === 'IMAGE' ? 'image' : rule.kind === 'VIDEO' ? 'video' : 'file';
+      throw badRequest(`Max ${label} size is ${Math.round(maxBytes / 1024 / 1024)} MB. This file is too large.`, { maxBytes }, 'FILE_TOO_LARGE');
     }
     if (rule.kind === 'VIDEO') await assertFeature(ctx.tenantId, FEATURES.VIDEO_UPLOADS);
     if (input.purpose === 'PRODUCT') {
       if (!input.productId) throw badRequest('productId is required for product media.');
       const p = await prisma.product.findFirst({ where: { id: input.productId, tenantId: ctx.tenantId, deletedAt: null } });
       if (!p) throw notFound('Product');
+      const kind = rule.kind as 'IMAGE' | 'VIDEO';
+      const limit = kind === 'IMAGE' ? limits.imagesPerProduct : limits.videosPerProduct;
+      const used = await prisma.mediaAsset.count({
+        where: {
+          productId: input.productId,
+          kind,
+          OR: [{ status: { in: ['READY', 'HIDDEN'] } }, { status: 'PENDING', createdAt: { gt: new Date(Date.now() - UPLOAD_TTL_SECONDS * 1000) } }],
+        },
+      });
+      if (used >= limit) {
+        const label = kind === 'IMAGE' ? 'images' : 'videos';
+        throw badRequest(`Max ${limit} ${label} per product. Delete one to upload another.`, { limit, used }, 'PRODUCT_MEDIA_LIMIT');
+      }
     }
     if (input.purpose === 'CATALOGUE_COVER' || input.purpose === 'CATALOGUE_PDF') {
       if (!input.catalogueId) throw badRequest('catalogueId is required for catalogue media.');
@@ -212,9 +228,6 @@ export const mediaService = {
     await driver.remove([asset.fileKey, ...(asset.thumbKey ? [asset.thumbKey] : [])]);
     await prisma.$transaction(async (tx) => {
       await tx.mediaAsset.delete({ where: { id } });
-      if (asset.status !== 'PENDING') {
-        await tx.tenant.update({ where: { id: ctx.tenantId }, data: { storageUsedBytes: { decrement: asset.sizeBytes + asset.thumbSizeBytes } } });
-      }
       if (asset.purpose === 'TENANT_LOGO') {
         const t = await tx.tenant.findUniqueOrThrow({ where: { id: ctx.tenantId } });
         if (t.logoUrl === mediaUrl(asset)) await tx.tenant.update({ where: { id: ctx.tenantId }, data: { logoUrl: null } });

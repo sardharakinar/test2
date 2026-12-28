@@ -15,6 +15,7 @@ import { BulkAddDialog, BulkAddResult } from './bulk-add/bulk-add.dialog';
   selector: 'jh-products',
   imports: [KIT],
   templateUrl: './products.page.html',
+  styleUrl: './products.page.scss',
 })
 export class ProductsPage implements OnInit {
   @ViewChild('file') fileInput?: ElementRef<HTMLInputElement>;
@@ -37,6 +38,8 @@ export class ProductsPage implements OnInit {
   search = '';
   categoryId = '';
   status = '';
+  view: 'active' | 'deactivated' = 'active';
+  deactivatedCount = signal(0);
   sort = 'newest';
   pageSize = 20;
 
@@ -55,7 +58,8 @@ export class ProductsPage implements OnInit {
           this.api.get('/api/admin/products', {
             search: this.search,
             categoryId: this.categoryId,
-            status: this.status,
+            status: this.view === 'active' ? this.status : '',
+            view: this.view,
             sort: this.sort,
             page,
             pageSize: this.pageSize,
@@ -63,11 +67,25 @@ export class ProductsPage implements OnInit {
         ),
       );
       this.selected.set(new Set());
+      this.countDeactivated();
     } catch (e) {
       this.notify.error(e);
     } finally {
       this.loading.set(false);
     }
+  }
+
+  async countDeactivated() {
+    const r = await firstValueFrom(
+      this.api.get('/api/admin/products', { view: 'deactivated', pageSize: 1 }),
+    ).catch(() => null);
+    this.deactivatedCount.set(r?.total ?? 0);
+  }
+
+  setView(v: 'active' | 'deactivated') {
+    this.view = v;
+    this.status = '';
+    this.load(1);
   }
 
   page(e: PageEvent) {
@@ -96,7 +114,8 @@ export class ProductsPage implements OnInit {
       action === 'delete' &&
       !(await this.confirm.ask({
         title: `Delete ${ids.length} products?`,
-        message: 'They are removed from the storefront and catalogues. Stock history is kept.',
+        message:
+          'They are removed from your product list, website and catalogues, and cannot be brought back. To hide them for now, use Deactivate instead.',
         danger: true,
         confirmText: 'Delete',
       }))
@@ -110,7 +129,14 @@ export class ProductsPage implements OnInit {
           ...(categoryId ? { categoryId } : {}),
         }),
       );
-      this.notify.success(`${r.updated} products updated`);
+      const done: Record<string, string> = {
+        archive: 'deactivated. They are hidden from the website',
+        activate: 'activated and published on the website',
+        delete: 'deleted',
+      };
+      this.notify.success(
+        `${r.updated} product${r.updated === 1 ? '' : 's'} ${done[action] ?? 'updated'}`,
+      );
       this.load(this.data()?.page ?? 1);
     } catch (e) {
       this.notify.error(e);

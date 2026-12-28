@@ -27,6 +27,11 @@ export const tenantUpdateSchema = z.object({
   state: optionalText(80),
   legalName: optionalText(160),
   gstNumber: optionalText(20),
+  storageLimitMb: z.number().int().min(0).max(10_000_000).optional().nullable(),
+  maxImageMb: z.number().int().min(1).max(100).optional().nullable(),
+  maxVideoMb: z.number().int().min(1).max(1024).optional().nullable(),
+  maxImagesPerProduct: z.number().int().min(1).max(100).optional().nullable(),
+  maxVideosPerProduct: z.number().int().min(0).max(50).optional().nullable(),
 });
 
 export const tenantStatusSchema = z.object({ status: z.enum(['ACTIVE', 'SUSPENDED', 'INACTIVE']), reason: optionalText(300) });

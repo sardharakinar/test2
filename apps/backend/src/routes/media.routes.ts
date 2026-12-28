@@ -5,7 +5,7 @@ import { badRequest, forbidden } from '../lib/errors';
 export const mediaUploadRoutes = Router();
 const local = new LocalStorage();
 
-mediaUploadRoutes.put('/local-upload', express.raw({ type: () => true, limit: '110mb' }), async (req, res) => {
+mediaUploadRoutes.put('/local-upload', express.raw({ type: () => true, limit: '1050mb' }), async (req, res) => {
   const token = String(req.query.token ?? '');
   const claims = verifyLocalUpload(token);
   if (!claims) throw forbidden('Upload link is invalid or has expired.', 'UPLOAD_LINK_INVALID');

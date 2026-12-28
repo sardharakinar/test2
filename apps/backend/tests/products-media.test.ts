@@ -125,14 +125,67 @@ describe('media uploads', () => {
     expect((await abc.post(`/api/admin/media/${id}/confirm`)).status).toBe(404);
     expect((await abc.post('/api/admin/media/upload-url').send({ purpose: 'PRODUCT', productId: p.id, mimeType: 'image/jpeg', sizeBytes: 100 })).status).toBe(404);
     const before = (await tenant('surana')).storageUsedBytes;
-    const asset = await prisma.mediaAsset.findUniqueOrThrow({ where: { id } });
     expect((await owner.delete(`/api/admin/media/${id}`)).status).toBe(204);
-    expect((await tenant('surana')).storageUsedBytes).toBe(before - asset.sizeBytes - asset.thumbSizeBytes);
+    expect((await tenant('surana')).storageUsedBytes).toBe(before);
   });
 
   it('branch staff without upload permission cannot request uploads', async () => {
     const staff = await login('staff.ahmedabad@surana.demo');
     const p = await productByCode('surana', 'RING003');
     expect((await staff.post('/api/admin/media/upload-url').send({ purpose: 'PRODUCT', productId: p.id, mimeType: 'image/jpeg', sizeBytes: 100 })).status).toBe(403);
+  });
+});
+
+describe('per-wholesaler media limits', () => {
+  it('enforces size, per-product count and manual storage limits set by super admin', async () => {
+    const abc = await tenant('abc-jewellers');
+    const owner = await login('owner@abc.demo');
+    const p = await productByCode('abc-jewellers', 'ABC-R1');
+    const ask = (mimeType: string, sizeBytes: number) => owner.post('/api/admin/media/upload-url').send({ purpose: 'PRODUCT', productId: p.id, mimeType, sizeBytes });
+    try {
+      await prisma.tenant.update({ where: { id: abc.id }, data: { maxImageMb: 1 } });
+      const big = await ask('image/jpeg', 2 * 1024 * 1024);
+      expect(big.status).toBe(400);
+      expect(big.body.error.message).toContain('Max image size is 1 MB');
+
+      const images = await prisma.mediaAsset.count({ where: { productId: p.id, kind: 'IMAGE', status: { in: ['READY', 'HIDDEN'] } } });
+      await prisma.tenant.update({ where: { id: abc.id }, data: { maxImageMb: null, maxImagesPerProduct: images } });
+      const full = await ask('image/jpeg', 1000);
+      expect(full.status).toBe(400);
+      expect(full.body.error.code).toBe('PRODUCT_MEDIA_LIMIT');
+      expect(full.body.error.message).toContain(`Max ${images} images per product`);
+
+      await prisma.tenant.update({ where: { id: abc.id }, data: { maxImagesPerProduct: null, storageLimitMb: 0 } });
+      const over = await ask('image/jpeg', 1000);
+      expect(over.status).toBe(402);
+      expect(over.body.error.code).toBe('STORAGE_LIMIT_REACHED');
+      expect(over.body.error.message).toContain('Please contact the admin');
+
+      const detail = await owner.get(`/api/admin/products/${p.id}`);
+      expect(detail.body.mediaLimits).toMatchObject({ imagesPerProduct: 10, videosPerProduct: 5, maxImageBytes: 10 * 1024 * 1024 });
+    } finally {
+      await prisma.tenant.update({ where: { id: abc.id }, data: { storageLimitMb: null, maxImageMb: null, maxVideoMb: null, maxImagesPerProduct: null, maxVideosPerProduct: null } });
+    }
+  });
+});
+
+describe('deactivate and activate products', () => {
+  it('hides a deactivated product from the website and lists it under deactivated until activated', async () => {
+    const owner = await login('owner@abc.demo');
+    const p = await productByCode('abc-jewellers', 'ABC-E2');
+    const onSite = async () => (await request(app).get(`/api/public/store/abc-jewellers/products/${p.slug}`)).status;
+    expect(await onSite()).toBe(200);
+    try {
+      expect((await owner.post('/api/admin/products/bulk').send({ ids: [p.id], action: 'archive' })).status).toBe(200);
+      expect(await onSite()).toBe(404);
+      const active = await owner.get('/api/admin/products').query({ view: 'active', pageSize: 100 });
+      expect(active.body.items.some((x: { id: string }) => x.id === p.id)).toBe(false);
+      const off = await owner.get('/api/admin/products').query({ view: 'deactivated', pageSize: 100 });
+      expect(off.body.items.map((x: { id: string }) => x.id)).toContain(p.id);
+      expect((await owner.post('/api/admin/products/bulk').send({ ids: [p.id], action: 'activate' })).status).toBe(200);
+      expect(await onSite()).toBe(200);
+    } finally {
+      await prisma.product.update({ where: { id: p.id }, data: { status: p.status } });
+    }
   });
 });

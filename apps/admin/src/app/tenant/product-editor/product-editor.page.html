@@ -16,12 +16,21 @@
       @if (!isNew()) {
         <jh-chip [status]="product()?.status" />
         @if (session.can(p.PRODUCTS_PUBLISH)) {
-          <button mat-stroked-button (click)="togglePublish()">
-            <mat-icon>{{
-              product()?.status === 'PUBLISHED' ? 'visibility_off' : 'publish'
-            }}</mat-icon>
-            {{ product()?.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
-          </button>
+          @if (product()?.status === 'ARCHIVED') {
+            <button mat-stroked-button (click)="setActive(true)">
+              <mat-icon>restore</mat-icon> Activate
+            </button>
+          } @else {
+            <button mat-stroked-button (click)="togglePublish()">
+              <mat-icon>{{
+                product()?.status === 'PUBLISHED' ? 'visibility_off' : 'publish'
+              }}</mat-icon>
+              {{ product()?.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
+            </button>
+            <button mat-stroked-button (click)="setActive(false)">
+              <mat-icon>block</mat-icon> Deactivate
+            </button>
+          }
         }
         @if (canEdit()) {
           <button mat-stroked-button (click)="remove()"><mat-icon>delete</mat-icon> Delete</button>
@@ -146,7 +155,7 @@
                 <mat-select formControlName="status" [disabled]="!session.can(p.PRODUCTS_PUBLISH)">
                   <mat-option value="DRAFT">Draft</mat-option
                   ><mat-option value="PUBLISHED">Published</mat-option
-                  ><mat-option value="ARCHIVED">Archived</mat-option>
+                  ><mat-option value="ARCHIVED">Deactivated</mat-option>
                 </mat-select>
               </mat-form-field>
               <div class="jh-switch-field">
@@ -310,8 +319,17 @@
               <mat-icon>cloud_upload</mat-icon>
               <div class="jh-strong">Upload images or video</div>
               <div class="jh-subtle">
-                JPEG, PNG, WebP, AVIF up to 10 MB · MP4 up to 100 MB. Thumbnails are generated
-                automatically.
+                Up to {{ maxImages() }} images (JPEG, PNG, WebP, AVIF, max {{ maxImageMb() }} MB
+                each) and {{ maxVideos() }} videos (MP4, max {{ maxVideoMb() }} MB each). Thumbnails
+                are generated automatically.
+              </div>
+              <div class="media-count">
+                <span [class.full]="imageCount() >= maxImages()"
+                  >Images {{ imageCount() }}/{{ maxImages() }}</span
+                >
+                <span [class.full]="videoCount() >= maxVideos()"
+                  >Videos {{ videoCount() }}/{{ maxVideos() }}</span
+                >
               </div>
             </label>
           }
