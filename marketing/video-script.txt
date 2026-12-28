@@ -1,0 +1,311 @@
+JEWELLERYHUB - FULL DEMO VIDEO SCRIPT
+=====================================
+
+Video length : about 8 to 10 minutes (full demo, horizontal 1920 x 1080)
+Who watches  : jewellery wholesalers who may buy JewelleryHub
+Language     : English below. Translate the SAY lines to Gujarati or Hindi if you want.
+
+How to read each scene:
+  SHOW  = what to open and click on the screen
+  SAY   = what you speak (voice-over)
+  TEXT  = words to put on screen while editing (optional)
+  TIME  = rough length of the scene
+
+
+=====================================================================
+PART 0 - BEFORE YOU RECORD (checklist)
+=====================================================================
+
+[ ] Start the project: database, backend, storefront (port 3000), admin (port 4300).
+[ ] Use ONLY demo accounts and the Surana demo store. No real customer data.
+[ ] NEVER record the Super Admin link. It has your secret key in it.
+[ ] Demo login: owner@surana.demo / Demo@12345
+[ ] Make one branch manager login ready (from Staff) to show the branch view.
+[ ] Demo products should have photos, sizes, stock in more than one branch.
+[ ] Make 1 catalogue ready, for example "Bridal Collection".
+[ ] Send 1 or 2 test enquiries from the website before recording, so the
+    Enquiries screen is not empty.
+[ ] Chrome: new window, hide bookmarks bar (Ctrl+Shift+B), close other tabs.
+[ ] Zoom 110% to 125% so text is readable on phones.
+[ ] Windows Focus assist ON (no pop-ups). Phone on silent.
+[ ] Screen recorder: OBS Studio or Clipchamp, 1920 x 1080, 30 fps.
+[ ] Phone part: use your Android phone's own screen recorder.
+[ ] Record each scene as a separate clip. Mistake = redo only that clip.
+[ ] Move the mouse slowly. Wait 1 second after every click.
+
+
+=====================================================================
+PART 1 - INTRO (the problem)
+=====================================================================
+
+SCENE 1 - Opening
+TIME : 0:00 - 0:20
+SHOW : Logo on gold/white screen (make it in Clipchamp/Canva).
+       Or a phone with many WhatsApp photo forwards.
+SAY  : "Most jewellery wholesalers still send photos and prices to retailers
+        one by one on WhatsApp. Stock of each branch is in a different
+        register. Retailers call again and again to ask: is this design
+        available, what is the price, which branch has it?"
+TEXT : "Photos on WhatsApp. Stock in registers. Calls all day."
+
+SCENE 2 - What JewelleryHub is
+TIME : 0:20 - 0:45
+SHOW : Marketing landing page (localhost:3001). Scroll slowly from top to
+       the features section.
+SAY  : "JewelleryHub gives your business its own website with your brand,
+        stock and price for every branch, and enquiries that come straight
+        to the right branch's WhatsApp. One admin panel to run all branches."
+TEXT : "Your website. All branches. Enquiries on WhatsApp."
+
+
+=====================================================================
+PART 2 - WHAT YOUR RETAILER SEES (the website)
+=====================================================================
+
+SCENE 3 - Home page and branch choice
+TIME : 0:45 - 1:15
+SHOW : Open the demo store (localhost:3000). Show the logo and home page.
+       Click "Your branch" at the top. Choose "Mumbai Branch".
+       Show the branch address, phone, WhatsApp and opening hours.
+SAY  : "This is the wholesaler's own website. No sign-up needed for
+        retailers. First, the retailer chooses the nearest branch.
+        Prices and stock on every page now belong to that branch."
+TEXT : "Step 1: Choose your branch"
+
+SCENE 4 - Our branches page
+TIME : 1:15 - 1:25
+SHOW : Open "Our branches". Scroll the list of showrooms.
+SAY  : "All showrooms are listed on one page with address and WhatsApp."
+
+SCENE 5 - Find designs
+TIME : 1:25 - 2:00
+SHOW : Click a category, for example Rings.
+       Type a code in search, for example RING001.
+       Use the price filter and the "in stock" filter.
+       Change sort: Newest, Price low to high.
+SAY  : "Retailers can browse by category, search by design name or code,
+        filter by price, show only in-stock pieces, and sort the list."
+TEXT : "Search by code. Filter. Sort."
+
+SCENE 6 - Product page
+TIME : 2:00 - 2:40
+SHOW : Open one product. Click through the photos (and video if there is one).
+       Select a size / purity option. Show the price change if any.
+       Show the stock label (In stock / Limited / Out of stock).
+       Scroll to "Other branches".
+SAY  : "On the product page they see all photos, choose size or purity, and
+        see the price and the real stock at their branch. If it is not
+        here, they can see which other branch has it."
+TEXT : "Real stock. Branch price. Other branches."
+
+SCENE 7 - Switch branch
+TIME : 2:40 - 2:55
+SHOW : On the same product, change branch to another one.
+       Show that price/stock changes and the page stays open.
+SAY  : "Switch branch any time. The same page stays open with that
+        branch's price and stock."
+
+SCENE 8 - Enquiry list and WhatsApp (the main moment)
+TIME : 2:55 - 3:40
+SHOW : Choose quantity, click "Add to enquiry". Add one more product.
+       Open "Enquiry" at the top. Change a quantity.
+       Fill name, phone, city, business name.
+       Click "Send on WhatsApp". Show WhatsApp opening with the message
+       already written (branch, product, code, size, quantity).
+       (Record this on the PHONE for best effect.)
+SAY  : "The retailer adds pieces to the enquiry list, and presses Send on
+        WhatsApp. The message goes to the WhatsApp of the selected branch,
+        with product code, size and quantity already written. No typing,
+        no confusion."
+TEXT : "Enquiry goes to the RIGHT branch's WhatsApp"
+
+SCENE 9 - Catalogue link
+TIME : 3:40 - 4:00
+SHOW : Open a catalogue link (for example Bridal Collection) on the phone.
+       Scroll the designs, add one to the enquiry.
+SAY  : "When you share a catalogue link on WhatsApp, retailers open it,
+        pick designs and send the enquiry the same way."
+
+SCENE 10 - Mobile view
+TIME : 4:00 - 4:15
+SHOW : Phone recording: home, branch bar below the logo, a product page.
+SAY  : "Everything works on mobile, where most retailers shop."
+
+
+=====================================================================
+PART 3 - OWNER ADMIN PANEL
+=====================================================================
+
+SCENE 11 - Login and dashboard
+TIME : 4:15 - 4:40
+SHOW : Admin login page (localhost:4300). Log in as owner.
+       Dashboard: new enquiries, low stock, stock per branch.
+SAY  : "Now the owner's side. After login, the dashboard shows new
+        enquiries, low stock and stock of every branch at one glance."
+TEXT : "Owner dashboard"
+
+SCENE 12 - Settings (branding)
+TIME : 4:40 - 5:00
+SHOW : Menu: Settings. Show logo, colours, phone, WhatsApp,
+       show/hide price, show exact stock count.
+SAY  : "In Settings you upload your logo, choose colours, add contact
+        numbers, and decide if customers see prices and exact stock."
+
+SCENE 13 - Branches
+TIME : 5:00 - 5:20
+SHOW : Menu: Branches. Open one branch: address, phone, WhatsApp number,
+       opening hours, primary branch.
+SAY  : "Add every showroom with its own address and WhatsApp number.
+        Enquiries for that branch go to this number."
+
+SCENE 14 - Categories
+TIME : 5:20 - 5:30
+SHOW : Menu: Categories. Show Rings, Necklaces, Earrings, Bangles.
+SAY  : "Group products into categories."
+
+SCENE 15 - Add a product
+TIME : 5:30 - 6:30
+SHOW : Products -> Add product.
+       Fill code, name, description, metal, purity, price.
+       Upload photos, drag to reorder (first photo = cover).
+       Upload a short video (optional).
+       Add options: Size 6, 7, 8 with prices.
+       Stock per branch: enter quantity for each branch.
+       Set a different branch price for one branch.
+       Click Publish.
+SAY  : "Adding a product is simple. Code, name, metal, purity and price.
+        Upload up to 10 photos and short videos. Add sizes or purity, each
+        with its own price. Enter stock for each branch, and a special
+        price for a branch if you want. Until you publish, it stays a
+        draft and customers can't see it."
+TEXT : "Photos + sizes + stock per branch"
+
+SCENE 16 - Bulk upload with Excel
+TIME : 6:30 - 6:50
+SHOW : Products list -> Export Excel. Open the sheet briefly.
+       Import Excel. Show the result.
+SAY  : "Have hundreds of designs? Fill one Excel sheet and import them
+        all at once."
+
+SCENE 17 - Product list tools
+TIME : 6:50 - 7:05
+SHOW : Products list: filters, select many, bulk publish/archive.
+       Show deactivate and the deleted products with Restore.
+SAY  : "Publish, archive or move many products together. Deleted
+        products can be restored any time."
+
+SCENE 18 - Inventory and stock history
+TIME : 7:05 - 7:30
+SHOW : Menu: Inventory. Search a product. Add stock, reduce stock,
+       correct a count. Open stock history (who, when, why).
+SAY  : "Update stock when new pieces arrive or pieces are sold. Every
+        change is saved with who did it and when."
+
+SCENE 19 - Stock transfer between branches
+TIME : 7:30 - 7:55
+SHOW : Inventory -> Transfers. Create a transfer from Surat to Mumbai,
+       10 pieces. Approve it. Show both branch counts updated.
+SAY  : "Need stock in another branch? Send it with a transfer. When it
+        is approved, both branches update together."
+TEXT : "Branch to branch stock transfer"
+
+SCENE 20 - Enquiries
+TIME : 7:55 - 8:20
+SHOW : Menu: Enquiries. Open the test enquiry from Scene 8.
+       Show products, codes, sizes. Click the WhatsApp reply button.
+       Change status: Contacted -> In progress -> Converted.
+SAY  : "Every website enquiry is also saved here. Reply on WhatsApp in
+        one tap, and track it until it is converted."
+
+SCENE 21 - Catalogues
+TIME : 8:20 - 8:45
+SHOW : Menu: Catalogues. Create "Bridal 2026", pick products, add cover.
+       Copy link / Share on WhatsApp. Download PDF and open it.
+       Show Duplicate on an old catalogue.
+SAY  : "Make a catalogue in a minute. Share the link on WhatsApp or
+        download a ready PDF with photos, codes and prices."
+
+SCENE 22 - Reports
+TIME : 8:45 - 9:00
+SHOW : Menu: Reports. Branch-wise and total.
+SAY  : "Reports show stock and enquiries for each branch and the whole
+        business."
+
+SCENE 23 - Staff and permissions
+TIME : 9:00 - 9:25
+SHOW : Menu: Staff. Open a branch manager. Show linked branch and the
+       permission ticks.
+SAY  : "Give managers and staff their own login. Link them to their
+        branch and choose exactly what they can do. Remove access any
+        time, it works immediately."
+
+SCENE 24 - Branch manager view
+TIME : 9:25 - 9:45
+SHOW : Log out. Log in as the branch manager.
+       Show the branch name at the top and that only this branch is visible.
+SAY  : "A branch manager sees only their own branch: its stock, its
+        enquiries, its requests. Nothing from other branches."
+TEXT : "Staff see only their branch"
+
+SCENE 25 - Activity log and subscription
+TIME : 9:45 - 10:00
+SHOW : Log in as owner again. Menu: Activity log. Then Subscription
+       (plan, limits used).
+SAY  : "The activity log shows who changed what and when. Subscription
+        shows your plan and how much you have used."
+
+
+=====================================================================
+PART 4 - CLOSING
+=====================================================================
+
+SCENE 26 - Plans and call to action
+TIME : 10:00 - 10:30
+SHOW : Landing page pricing section (Starter / Professional / Premium).
+       Then end card: logo, phone/WhatsApp, website.
+SAY  : "Plans start at 1,999 rupees a month plus GST. No commission, no
+        online payment, you deal with your retailers directly. Message us
+        on WhatsApp to see the demo with your own brand."
+TEXT : "Starter ₹1,999 | Professional ₹2,999 | Premium ₹4,999 (per month + GST)"
+       "WhatsApp: [PHONE]   Website: [WEBSITE]"
+
+Music : soft background music, low volume (YouTube Audio Library).
+
+
+=====================================================================
+PART 5 - SHORT VIDEOS TO CUT FROM THE SAME RECORDING
+=====================================================================
+
+A) 60-second promo (vertical 1080 x 1920, for Reels / WhatsApp Status)
+   0-5s    Scene 1 problem line (text only)
+   5-20s   Scene 3 choose branch (phone)
+   20-35s  Scene 6 product page (phone)
+   35-50s  Scene 8 Send on WhatsApp (phone)  <- most important
+   50-60s  Logo + "Plans from ₹1,999/month + GST" + WhatsApp number
+
+B) How-to clips for customers (1-2 min each, horizontal)
+   1. How to add a product            -> Scene 15
+   2. How to upload products by Excel -> Scene 16
+   3. How to update stock             -> Scene 18
+   4. How to transfer stock           -> Scene 19
+   5. How to handle enquiries         -> Scene 20
+   6. How to make and share catalogue -> Scene 21
+   7. How to add staff                -> Scene 23
+   8. How retailers order (website)   -> Scenes 3 to 8
+
+
+=====================================================================
+PART 6 - EDITING CHECKLIST
+=====================================================================
+
+[ ] Cut pauses, loading time and mistakes.
+[ ] Zoom in where you click (Clipchamp / CapCut zoom effect).
+[ ] Add auto-captions (most people watch without sound).
+[ ] Brand: gold #C48C1F, dark text #161618, white background.
+    Titles in Cormorant Garamond, text in Poppins.
+[ ] Logo at start and end.
+[ ] Music low under the voice.
+[ ] Only show what the app really does. No fake numbers or reviews.
+[ ] Check no secret link, password or real customer number is visible.
+[ ] Export MP4 1080p. Upload to YouTube as Unlisted.
+[ ] Put the link on the landing page and in WhatsApp messages.
