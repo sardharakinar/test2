@@ -28,7 +28,7 @@ lanes=[
  ("Business owner","Runs the whole business","#FFFFFF","#161618","#C48C1F",[
    ("Sign in","From any computer or phone"),
    ("Add your branches","Surat, Mumbai, Ahmedabad…"),
-   ("Add products","Photos, sizes, purity, price"),
+   ("Add products","Photos, sizes, your fields, price"),
    ("Stock per branch","Each branch: own qty & price"),
    ("Add your team","Managers and staff logins"),
    ("Share catalogues","Send a link or PDF on WhatsApp")]),

@@ -31,6 +31,7 @@ groups=[
    ("Logo, colours, show prices or stock","Owner · Central Admin",[("web","Header, colours and every product page")],"30"),
    ("Branch address, phone or WhatsApp","Owner · Central Admin",[("web","Branch details at the top of the website"),("wa","New enquiries go to the new number")],"30"),
    ("Categories and catalogues","Owner · Central Admin",[("web","Menu, catalogue pages and shared catalogue links")],"30"),
+   ("Product fields and options","Owner · Central Admin",[("admin","Product form and Excel columns"),("web","Specifications on the product page")],"30"),
  ]),
  ("Team and access",[
    ("Give or remove staff access","Owner",[("admin","Checked on their very next click, no re-login needed")],"now"),

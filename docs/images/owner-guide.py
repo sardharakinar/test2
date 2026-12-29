@@ -22,11 +22,11 @@ lanes=[
  ("First day setup","Do this once",[
    ("Business settings","Logo, colours, WhatsApp number, show prices and stock"),
    ("Add branches","Address, phone, WhatsApp and opening hours for each"),
-   ("Add categories","Rings, Necklaces, Earrings, Bangles…"),
+   ("Categories & fields","Rings, Bangles… and your fields: metal, purity, weight"),
    ("Add your team","Managers and staff, each linked to a branch"),
    ("Your website","Add your own address, e.g. surana.com")]),
  ("Add your products","Your central catalogue",[
-   ("New product","Code, name, description, metal, purity, price"),
+   ("New product","Code, name, price and your product fields"),
    ("Photos and video","Upload pictures; the first one is the cover"),
    ("Sizes and options","Size, purity, length — each with its own price"),
    ("Stock per branch","Quantity for each branch; branch price if different"),
@@ -86,11 +86,20 @@ for i,(t,d) in enumerate(tips):
 dy=ty+150
 a(f'<rect x="60" y="{dy}" width="{W-120}" height="70" rx="16" fill="#F5EDDC" stroke="#D9B25A"/>')
 a(f'<text x="90" y="{dy+43}" font-size="17" font-weight="600" fill="#8C6210">Menu:</text>')
-items=["Dashboard","Products","Categories","Catalogues","Inventory","Branches","Enquiries","Reports","Staff","Domains","Settings","Subscription","Activity log"]
+items=["Dashboard","Products","Categories","Product fields","Catalogues","Inventory","Branches","Enquiries","Reports","Staff","Domains","Settings","Subscription","Activity log"]
+try:
+    import os
+    from PIL import ImageFont
+    _f=ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tools','guide-pdf','fonts','Poppins-Regular.ttf'),15)
+    tw=lambda t:_f.getlength(t)
+except Exception:
+    tw=lambda t:len(t)*8.4
+widths=[tw(it) for it in items]
+gap=(W-60-30-170-sum(14+w for w in widths))/(len(items)-1)
 cx=170
-for it in items:
-    a(f'<circle cx="{cx}" cy="{dy+37}" r="5" fill="#C48C1F"/><text x="{cx+14}" y="{dy+43}" font-size="16" fill="#161618">{e(it)}</text>')
-    cx+=14+len(it)*9.2+20
+for it,w in zip(items,widths):
+    a(f'<circle cx="{cx}" cy="{dy+37}" r="5" fill="#C48C1F"/><text x="{cx+14}" y="{dy+43}" font-size="15" fill="#161618">{e(it)}</text>')
+    cx+=14+w+gap
 a('</svg>')
 open('owner-guide.svg','w',encoding='utf-8').write('\n'.join(o))
 print('bottom', dy+70)

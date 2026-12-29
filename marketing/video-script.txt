@@ -92,7 +92,8 @@ TIME : 2:00 - 2:40
 SHOW : Open one product. Click through the photos (and video if there is one).
        Select a size / purity option. Show the price change if any.
        Show the stock label (In stock / Limited / Out of stock).
-       Scroll to "Other branches".
+       Scroll to "Other branches", then to Specifications (material,
+       purity, weight).
 SAY  : "On the product page they see all photos, choose size or purity, and
         see the price and the real stock at their branch. If it is not
         here, they can see which other branch has it."
@@ -158,22 +159,32 @@ SHOW : Menu: Branches. Open one branch: address, phone, WhatsApp number,
 SAY  : "Add every showroom with its own address and WhatsApp number.
         Enquiries for that branch go to this number."
 
-SCENE 14 - Categories
-TIME : 5:20 - 5:30
+SCENE 14 - Categories and product fields
+TIME : 5:20 - 5:45
 SHOW : Menu: Categories. Show Rings, Necklaces, Earrings, Bangles.
-SAY  : "Group products into categories."
+       Menu: Product fields. Show Material, Purity, Gross weight.
+       Click Add field: name "Stone", type Dropdown, add options
+       "Diamond, Ruby, Emerald" in one go. Save.
+       Open Material and point at the product count next to each option.
+SAY  : "Group products into categories. Then choose the details your team
+        fills for every product. Material, purity and weight are ready,
+        and you can add your own, like stone or hallmark, with your own
+        dropdown options. Options already in use stay safe."
+TEXT : "Your fields, your options"
 
 SCENE 15 - Add a product
-TIME : 5:30 - 6:30
+TIME : 5:45 - 6:30
 SHOW : Products -> Add product.
-       Fill code, name, description, metal, purity, price.
+       Fill code, name, description, price.
+       Pick Material, Purity and Stone from the dropdowns, type the weight.
        Upload photos, drag to reorder (first photo = cover).
        Upload a short video (optional).
        Add options: Size 6, 7, 8 with prices.
        Stock per branch: enter quantity for each branch.
        Set a different branch price for one branch.
        Click Publish.
-SAY  : "Adding a product is simple. Code, name, metal, purity and price.
+SAY  : "Adding a product is simple. Code, name, price, and pick your
+        fields like material and purity from the dropdowns.
         Upload up to 10 photos and short videos. Add sizes or purity, each
         with its own price. Enter stock for each branch, and a special
         price for a branch if you want. Until you publish, it stays a
@@ -185,7 +196,7 @@ TIME : 6:30 - 6:50
 SHOW : Products list -> Export Excel. Open the sheet briefly.
        Import Excel. Show the result.
 SAY  : "Have hundreds of designs? Fill one Excel sheet and import them
-        all at once."
+        all at once. Every product field has its own column."
 
 SCENE 17 - Product list tools
 TIME : 6:50 - 7:05

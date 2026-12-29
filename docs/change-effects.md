@@ -27,6 +27,7 @@ When you change something in the admin panel, it is saved once in the JewelleryH
 | Logo, colours, show prices or stock | Owner, Central Admin | Website: header, colours and every product page | Within 30 seconds |
 | Branch address, phone or WhatsApp | Owner, Central Admin | Website: branch details. WhatsApp: new enquiries go to the new number | Within 30 seconds |
 | Categories and catalogues | Owner, Central Admin | Website: menu, catalogue pages and shared catalogue links | Within 30 seconds |
+| Product fields and their options | Owner, Central Admin | Admin: product form and Excel columns. Website: Specifications on the product page | Admin now; website within 30 seconds |
 
 ## Team and access
 

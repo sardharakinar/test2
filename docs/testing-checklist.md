@@ -130,6 +130,17 @@ Add this line to `C:\Windows\System32\drivers\etc\hosts` (open Notepad as Admini
 | Products | Import the same Excel after editing a price | Report shows "updated", price changed |
 | Products | Delete product | Removed from list and storefront |
 | Categories | Add / edit / delete empty category | Works; deleting category with products is blocked |
+| Product fields | List shows Material, Purity, Gross weight with product counts | Counts match the products |
+| Product fields | Add a Dropdown field "Stone" with options `Diamond, Ruby, Emerald, Diamond` | Duplicate skipped with a message; field saved with 3 options |
+| Product fields | Edit Material: remove an option that products use | Delete button disabled ("switch it off instead") |
+| Product fields | Edit Material: try to change its type | Type locked, with the number of products using it |
+| Product fields | Switch an option off | Hidden for new products; products that have it keep it |
+| Product fields | Mark a field Required, then save a product without it | Blocked with "is required" |
+| Product fields | Set Stone = Ruby on a product and save | Website product page shows Stone in Specifications |
+| Product fields | Turn off "Show on website" for a field | Disappears from the website product page; still in admin |
+| Product fields | Excel export | One column per active field, e.g. "Gross weight (g)" |
+| Product fields | Excel import with an unknown option ("Opal") | That row reported with "Add it in Product fields first"; others imported |
+| Product fields | Delete a field no product uses | Deleted; a field in use cannot be deleted |
 | Branches | Create a 5th branch | Works (Premium plan allows 10) |
 | Branches | Deactivate it | Disappears from storefront dropdown |
 | Branches | Set Mumbai as primary | Storefront default branch becomes Mumbai (set back to Surat after) |

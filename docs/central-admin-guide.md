@@ -14,7 +14,7 @@ A Central Admin runs the business alongside the owner and sees **every branch** 
 
 ## 2. Products and prices
 
-1. **Add and edit products:** photos, sizes and options, description, metal and purity.
+1. **Add and edit products:** photos, sizes and options, description, and product fields such as material, purity and weight. Manage the fields and their dropdown options in **Product fields**.
 2. **Publish or unpublish:** decide what customers can see online.
 3. **Bulk and Excel:** publish, archive or re-categorise many products at once; export to and import from Excel.
 4. **Main price:** the price every branch uses by default.

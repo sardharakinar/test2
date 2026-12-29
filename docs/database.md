@@ -8,13 +8,21 @@ PostgreSQL 17 with Prisma 7. The schema is in `apps/backend/prisma/schema.prisma
 |---|---|
 | Tenancy & auth | `tenants`, `tenant_domains`, `users`, `sessions`, `tenant_memberships`, `user_branch_assignments`, `audit_logs` |
 | Branches | `branches`, `branch_settings` |
-| Catalogue | `categories`, `products`, `product_variants`, `media_assets`, `branch_product_settings`, `branch_inventory`, `branch_price_overrides`, `stock_transactions`, `stock_transfers`, `stock_transfer_items` |
+| Catalogue | `categories`, `product_fields`, `product_field_options`, `products`, `product_variants`, `media_assets`, `branch_product_settings`, `branch_inventory`, `branch_price_overrides`, `stock_transactions`, `stock_transfers`, `stock_transfer_items` |
 | Sharing | `catalogues`, `catalogue_products` |
 | Enquiries | `enquiries`, `enquiry_items` |
 | Billing | `plans`, `plan_features`, `tenant_subscriptions`, `subscription_payments`, `usage_records` |
 | Marketing | `demo_requests` |
 
 The spec's `roles`/`permissions` tables are covered by the `MembershipRole` enum, the code-defined permission catalogue and the `tenant_memberships.permissions` grants (see architecture.md). The spec's `product_media` table is `media_assets`, because it also stores catalogue covers, PDFs and logos.
+
+## Product fields
+
+Each tenant defines its own product fields in `product_fields` (`label`, `type` = `TEXT` | `NUMBER` | `DROPDOWN`, `unit`, `is_required`, `show_on_storefront`, `is_active`, `sort_order`). Dropdown values live in `product_field_options`. Labels are unique per tenant, and option labels are unique per field.
+
+A product stores its values in `products.field_values` (JSONB): `{ "<fieldId>": "<optionId>" | <number> | "<text>" }`. The backend validates values against the field definitions (`product-field.service.ts`). Fields or options that products use can't be deleted, only switched off. A field's type can't change while products use it.
+
+Migration `20261229100000_product_fields` creates Material, Purity (dropdowns) and Gross weight (number, g) for every tenant. It moves the old `material`, `purity` and `gross_weight` values into `field_values`. The old columns stay but are no longer written. New tenants get the same three fields when they are created.
 
 ## Integrity rules enforced by the database
 

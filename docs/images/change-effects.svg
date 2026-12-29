@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2510" viewBox="0 0 1800 2510" font-family="Poppins, Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2652" viewBox="0 0 1800 2652" font-family="Poppins, Segoe UI, Arial, sans-serif">
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C48C1F"/></marker>
 <filter id="sh" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#161618" flood-opacity="0.08"/></filter>
 </defs>
-<rect width="1800" height="2510" fill="#FAF9F8"/>
+<rect width="1800" height="2652" fill="#FAF9F8"/>
 <rect x="0" y="0" width="1800" height="150" fill="#161618"/>
 <text x="60" y="70" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="47" fill="#FAF9F8">What changes where, and how fast</text>
 <text x="60" y="108" font-size="19" fill="#D6D6DA">When you change something in the admin panel, this is where it shows up and how soon.</text>
@@ -148,94 +148,109 @@
 <rect x="1480" y="1486.0" width="260" height="48" rx="24" fill="#E6EEF6" stroke="#2F5D8A" stroke-opacity="0.35"/>
 <circle cx="1506" cy="1510.0" r="7" fill="#2F5D8A"/>
 <text x="1524" y="1516.0" font-size="17" font-weight="700" fill="#2F5D8A">Within 30 sec</text>
-<text x="60" y="1598" font-size="15" font-weight="700" fill="#C48C1F" letter-spacing="2.5">TEAM AND ACCESS</text>
-<line x1="262.5" y1="1593" x2="1740" y2="1593" stroke="#E4E4E4" stroke-width="1.5"/>
-<g filter="url(#sh)"><rect x="60" y="1624" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="60" y="1624" width="6" height="96" rx="3" fill="#161618"/>
-<text x="88" y="1666.0" font-size="19" font-weight="600" fill="#161618">Give or remove staff access</text>
-<text x="88" y="1692.0" font-size="14.5" fill="#76767F">Who: Owner</text>
-<line x1="630" y1="1672.0" x2="678" y2="1672.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
-<g filter="url(#sh)"><rect x="690" y="1624" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="712" y="1660.0" width="73.0" height="26" rx="13" fill="#161618"/>
-<text x="748.5" y="1678.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
-<text x="801.0" y="1679.0" font-size="16.5" fill="#161618">Checked on their very next click, no re-login needed</text>
-<rect x="1480" y="1648.0" width="260" height="48" rx="24" fill="#E5F2EC" stroke="#2E7D5B" stroke-opacity="0.35"/>
-<circle cx="1506" cy="1672.0" r="7" fill="#2E7D5B"/>
-<text x="1524" y="1678.0" font-size="17" font-weight="700" fill="#2E7D5B">Instantly</text>
-<text x="60" y="1760" font-size="15" font-weight="700" fill="#C48C1F" letter-spacing="2.5">WEBSITE ADDRESS AND PLAN</text>
-<line x1="366.0" y1="1755" x2="1740" y2="1755" stroke="#E4E4E4" stroke-width="1.5"/>
-<g filter="url(#sh)"><rect x="60" y="1786" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="60" y="1786" width="6" height="96" rx="3" fill="#161618"/>
-<text x="88" y="1828.0" font-size="19" font-weight="600" fill="#161618">Connect your own domain</text>
-<text x="88" y="1854.0" font-size="14.5" fill="#76767F">Who: Owner</text>
-<line x1="630" y1="1834.0" x2="678" y2="1834.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
-<g filter="url(#sh)"><rect x="690" y="1786" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="712" y="1822.0" width="93.39999999999999" height="26" rx="13" fill="#C48C1F"/>
-<text x="758.7" y="1840.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WEBSITE</text>
-<text x="821.4" y="1841.0" font-size="16.5" fill="#161618">Site opens on yourbrand.com after DNS is verified</text>
-<rect x="1480" y="1810.0" width="260" height="48" rx="24" fill="#FBE9E7" stroke="#B42318" stroke-opacity="0.35"/>
-<circle cx="1506" cy="1834.0" r="7" fill="#B42318"/>
-<text x="1524" y="1840.0" font-size="17" font-weight="700" fill="#B42318">Minutes to 48 h</text>
-<g filter="url(#sh)"><rect x="60" y="1896" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="60" y="1896" width="6" height="96" rx="3" fill="#161618"/>
-<text x="88" y="1938.0" font-size="19" font-weight="600" fill="#161618">Change plan or its limits</text>
-<text x="88" y="1964.0" font-size="14.5" fill="#76767F">Who: Super Admin</text>
-<line x1="630" y1="1944.0" x2="678" y2="1944.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
-<g filter="url(#sh)"><rect x="690" y="1896" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="712" y="1932.0" width="73.0" height="26" rx="13" fill="#161618"/>
-<text x="748.5" y="1950.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
-<text x="801.0" y="1951.0" font-size="16.5" fill="#161618">New limits apply to the next action</text>
-<rect x="1480" y="1920.0" width="260" height="48" rx="24" fill="#E5F2EC" stroke="#2E7D5B" stroke-opacity="0.35"/>
-<circle cx="1506" cy="1944.0" r="7" fill="#2E7D5B"/>
-<text x="1524" y="1950.0" font-size="17" font-weight="700" fill="#2E7D5B">Instantly</text>
-<g filter="url(#sh)"><rect x="60" y="2006" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="60" y="2006" width="6" height="96" rx="3" fill="#161618"/>
-<text x="88" y="2048.0" font-size="19" font-weight="600" fill="#161618">Change plan prices</text>
-<text x="88" y="2074.0" font-size="14.5" fill="#76767F">Who: Super Admin</text>
-<line x1="630" y1="2054.0" x2="678" y2="2054.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
-<g filter="url(#sh)"><rect x="690" y="2006" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="712" y="2042.0" width="93.39999999999999" height="26" rx="13" fill="#C48C1F"/>
-<text x="758.7" y="2060.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WEBSITE</text>
-<text x="821.4" y="2061.0" font-size="16.5" fill="#161618">Pricing page on the JewelleryHub site</text>
-<rect x="1480" y="2030.0" width="260" height="48" rx="24" fill="#FBF0DC" stroke="#B7791F" stroke-opacity="0.35"/>
-<circle cx="1506" cy="2054.0" r="7" fill="#B7791F"/>
-<text x="1524" y="2060.0" font-size="17" font-weight="700" fill="#B7791F">Up to 5 min</text>
-<text x="60" y="2142" font-size="15" font-weight="700" fill="#C48C1F" letter-spacing="2.5">RETAILER SENDS AN ENQUIRY</text>
-<line x1="377.5" y1="2137" x2="1740" y2="2137" stroke="#E4E4E4" stroke-width="1.5"/>
-<g filter="url(#sh)"><rect x="60" y="2168" width="560" height="128" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="60" y="2168" width="6" height="128" rx="3" fill="#161618"/>
-<text x="88" y="2226.0" font-size="19" font-weight="600" fill="#161618">Retailer presses “Send on WhatsApp”</text>
-<text x="88" y="2252.0" font-size="14.5" fill="#76767F">Who: Retailer on the website</text>
-<line x1="630" y1="2232.0" x2="678" y2="2232.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
-<g filter="url(#sh)"><rect x="690" y="2168" width="760" height="128" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="712" y="2203.0" width="103.6" height="26" rx="13" fill="#1F7A4D"/>
-<text x="763.8" y="2221.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WHATSAPP</text>
-<text x="831.6" y="2222.0" font-size="16.5" fill="#161618">Chat opens with the selected branch, message filled in</text>
-<rect x="712" y="2237.0" width="73.0" height="26" rx="13" fill="#161618"/>
-<text x="748.5" y="2255.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
-<text x="801.0" y="2256.0" font-size="16.5" fill="#161618">Saved in Enquiries as “New” for that branch</text>
-<rect x="1480" y="2208.0" width="260" height="48" rx="24" fill="#E5F2EC" stroke="#2E7D5B" stroke-opacity="0.35"/>
-<circle cx="1506" cy="2232.0" r="7" fill="#2E7D5B"/>
-<text x="1524" y="2238.0" font-size="17" font-weight="700" fill="#2E7D5B">Instantly</text>
-<text x="60" y="2332" font-size="14" fill="#C48C1F" letter-spacing="3">GOOD TO KNOW</text>
-<g filter="url(#sh)"><rect x="60" y="2348" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="60" y="2348" width="402" height="6" rx="3" fill="#D9B25A"/>
-<text x="82" y="2388" font-size="18" font-weight="600" fill="#161618">Page already open?</text>
-<text x="82" y="2416" font-size="15" fill="#6F6F79">Customers see the change when they</text>
-<text x="82" y="2437" font-size="15" fill="#6F6F79">refresh or open the next page.</text>
-<g filter="url(#sh)"><rect x="486" y="2348" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="486" y="2348" width="402" height="6" rx="3" fill="#D9B25A"/>
-<text x="508" y="2388" font-size="18" font-weight="600" fill="#161618">Only Published shows</text>
-<text x="508" y="2416" font-size="15" fill="#6F6F79">Draft and deactivated products never</text>
-<text x="508" y="2437" font-size="15" fill="#6F6F79">appear on the website.</text>
-<g filter="url(#sh)"><rect x="912" y="2348" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="912" y="2348" width="402" height="6" rx="3" fill="#D9B25A"/>
-<text x="934" y="2388" font-size="18" font-weight="600" fill="#161618">Each branch is separate</text>
-<text x="934" y="2416" font-size="15" fill="#6F6F79">A branch price, hide or stock change</text>
-<text x="934" y="2437" font-size="15" fill="#6F6F79">affects only that branch.</text>
-<g filter="url(#sh)"><rect x="1338" y="2348" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
-<rect x="1338" y="2348" width="402" height="6" rx="3" fill="#D9B25A"/>
-<text x="1360" y="2388" font-size="18" font-weight="600" fill="#161618">Enquiry list is safe</text>
-<text x="1360" y="2416" font-size="15" fill="#6F6F79">A retailer&#x27;s saved list stays in their</text>
-<text x="1360" y="2437" font-size="15" fill="#6F6F79">browser while you edit.</text>
+<g filter="url(#sh)"><rect x="60" y="1572" width="560" height="128" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="1572" width="6" height="128" rx="3" fill="#161618"/>
+<text x="88" y="1630.0" font-size="19" font-weight="600" fill="#161618">Product fields and options</text>
+<text x="88" y="1656.0" font-size="14.5" fill="#76767F">Who: Owner · Central Admin</text>
+<line x1="630" y1="1636.0" x2="678" y2="1636.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="690" y="1572" width="760" height="128" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="712" y="1607.0" width="73.0" height="26" rx="13" fill="#161618"/>
+<text x="748.5" y="1625.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
+<text x="801.0" y="1626.0" font-size="16.5" fill="#161618">Product form and Excel columns</text>
+<rect x="712" y="1641.0" width="93.39999999999999" height="26" rx="13" fill="#C48C1F"/>
+<text x="758.7" y="1659.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WEBSITE</text>
+<text x="821.4" y="1660.0" font-size="16.5" fill="#161618">Specifications on the product page</text>
+<rect x="1480" y="1612.0" width="260" height="48" rx="24" fill="#E6EEF6" stroke="#2F5D8A" stroke-opacity="0.35"/>
+<circle cx="1506" cy="1636.0" r="7" fill="#2F5D8A"/>
+<text x="1524" y="1642.0" font-size="17" font-weight="700" fill="#2F5D8A">Within 30 sec</text>
+<text x="60" y="1740" font-size="15" font-weight="700" fill="#C48C1F" letter-spacing="2.5">TEAM AND ACCESS</text>
+<line x1="262.5" y1="1735" x2="1740" y2="1735" stroke="#E4E4E4" stroke-width="1.5"/>
+<g filter="url(#sh)"><rect x="60" y="1766" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="1766" width="6" height="96" rx="3" fill="#161618"/>
+<text x="88" y="1808.0" font-size="19" font-weight="600" fill="#161618">Give or remove staff access</text>
+<text x="88" y="1834.0" font-size="14.5" fill="#76767F">Who: Owner</text>
+<line x1="630" y1="1814.0" x2="678" y2="1814.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="690" y="1766" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="712" y="1802.0" width="73.0" height="26" rx="13" fill="#161618"/>
+<text x="748.5" y="1820.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
+<text x="801.0" y="1821.0" font-size="16.5" fill="#161618">Checked on their very next click, no re-login needed</text>
+<rect x="1480" y="1790.0" width="260" height="48" rx="24" fill="#E5F2EC" stroke="#2E7D5B" stroke-opacity="0.35"/>
+<circle cx="1506" cy="1814.0" r="7" fill="#2E7D5B"/>
+<text x="1524" y="1820.0" font-size="17" font-weight="700" fill="#2E7D5B">Instantly</text>
+<text x="60" y="1902" font-size="15" font-weight="700" fill="#C48C1F" letter-spacing="2.5">WEBSITE ADDRESS AND PLAN</text>
+<line x1="366.0" y1="1897" x2="1740" y2="1897" stroke="#E4E4E4" stroke-width="1.5"/>
+<g filter="url(#sh)"><rect x="60" y="1928" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="1928" width="6" height="96" rx="3" fill="#161618"/>
+<text x="88" y="1970.0" font-size="19" font-weight="600" fill="#161618">Connect your own domain</text>
+<text x="88" y="1996.0" font-size="14.5" fill="#76767F">Who: Owner</text>
+<line x1="630" y1="1976.0" x2="678" y2="1976.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="690" y="1928" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="712" y="1964.0" width="93.39999999999999" height="26" rx="13" fill="#C48C1F"/>
+<text x="758.7" y="1982.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WEBSITE</text>
+<text x="821.4" y="1983.0" font-size="16.5" fill="#161618">Site opens on yourbrand.com after DNS is verified</text>
+<rect x="1480" y="1952.0" width="260" height="48" rx="24" fill="#FBE9E7" stroke="#B42318" stroke-opacity="0.35"/>
+<circle cx="1506" cy="1976.0" r="7" fill="#B42318"/>
+<text x="1524" y="1982.0" font-size="17" font-weight="700" fill="#B42318">Minutes to 48 h</text>
+<g filter="url(#sh)"><rect x="60" y="2038" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="2038" width="6" height="96" rx="3" fill="#161618"/>
+<text x="88" y="2080.0" font-size="19" font-weight="600" fill="#161618">Change plan or its limits</text>
+<text x="88" y="2106.0" font-size="14.5" fill="#76767F">Who: Super Admin</text>
+<line x1="630" y1="2086.0" x2="678" y2="2086.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="690" y="2038" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="712" y="2074.0" width="73.0" height="26" rx="13" fill="#161618"/>
+<text x="748.5" y="2092.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
+<text x="801.0" y="2093.0" font-size="16.5" fill="#161618">New limits apply to the next action</text>
+<rect x="1480" y="2062.0" width="260" height="48" rx="24" fill="#E5F2EC" stroke="#2E7D5B" stroke-opacity="0.35"/>
+<circle cx="1506" cy="2086.0" r="7" fill="#2E7D5B"/>
+<text x="1524" y="2092.0" font-size="17" font-weight="700" fill="#2E7D5B">Instantly</text>
+<g filter="url(#sh)"><rect x="60" y="2148" width="560" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="2148" width="6" height="96" rx="3" fill="#161618"/>
+<text x="88" y="2190.0" font-size="19" font-weight="600" fill="#161618">Change plan prices</text>
+<text x="88" y="2216.0" font-size="14.5" fill="#76767F">Who: Super Admin</text>
+<line x1="630" y1="2196.0" x2="678" y2="2196.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="690" y="2148" width="760" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="712" y="2184.0" width="93.39999999999999" height="26" rx="13" fill="#C48C1F"/>
+<text x="758.7" y="2202.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WEBSITE</text>
+<text x="821.4" y="2203.0" font-size="16.5" fill="#161618">Pricing page on the JewelleryHub site</text>
+<rect x="1480" y="2172.0" width="260" height="48" rx="24" fill="#FBF0DC" stroke="#B7791F" stroke-opacity="0.35"/>
+<circle cx="1506" cy="2196.0" r="7" fill="#B7791F"/>
+<text x="1524" y="2202.0" font-size="17" font-weight="700" fill="#B7791F">Up to 5 min</text>
+<text x="60" y="2284" font-size="15" font-weight="700" fill="#C48C1F" letter-spacing="2.5">RETAILER SENDS AN ENQUIRY</text>
+<line x1="377.5" y1="2279" x2="1740" y2="2279" stroke="#E4E4E4" stroke-width="1.5"/>
+<g filter="url(#sh)"><rect x="60" y="2310" width="560" height="128" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="2310" width="6" height="128" rx="3" fill="#161618"/>
+<text x="88" y="2368.0" font-size="19" font-weight="600" fill="#161618">Retailer presses “Send on WhatsApp”</text>
+<text x="88" y="2394.0" font-size="14.5" fill="#76767F">Who: Retailer on the website</text>
+<line x1="630" y1="2374.0" x2="678" y2="2374.0" stroke="#C48C1F" stroke-width="2.5" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="690" y="2310" width="760" height="128" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="712" y="2345.0" width="103.6" height="26" rx="13" fill="#1F7A4D"/>
+<text x="763.8" y="2363.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">WHATSAPP</text>
+<text x="831.6" y="2364.0" font-size="16.5" fill="#161618">Chat opens with the selected branch, message filled in</text>
+<rect x="712" y="2379.0" width="73.0" height="26" rx="13" fill="#161618"/>
+<text x="748.5" y="2397.0" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1">ADMIN</text>
+<text x="801.0" y="2398.0" font-size="16.5" fill="#161618">Saved in Enquiries as “New” for that branch</text>
+<rect x="1480" y="2350.0" width="260" height="48" rx="24" fill="#E5F2EC" stroke="#2E7D5B" stroke-opacity="0.35"/>
+<circle cx="1506" cy="2374.0" r="7" fill="#2E7D5B"/>
+<text x="1524" y="2380.0" font-size="17" font-weight="700" fill="#2E7D5B">Instantly</text>
+<text x="60" y="2474" font-size="14" fill="#C48C1F" letter-spacing="3">GOOD TO KNOW</text>
+<g filter="url(#sh)"><rect x="60" y="2490" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="60" y="2490" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="82" y="2530" font-size="18" font-weight="600" fill="#161618">Page already open?</text>
+<text x="82" y="2558" font-size="15" fill="#6F6F79">Customers see the change when they</text>
+<text x="82" y="2579" font-size="15" fill="#6F6F79">refresh or open the next page.</text>
+<g filter="url(#sh)"><rect x="486" y="2490" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="486" y="2490" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="508" y="2530" font-size="18" font-weight="600" fill="#161618">Only Published shows</text>
+<text x="508" y="2558" font-size="15" fill="#6F6F79">Draft and deactivated products never</text>
+<text x="508" y="2579" font-size="15" fill="#6F6F79">appear on the website.</text>
+<g filter="url(#sh)"><rect x="912" y="2490" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="912" y="2490" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="934" y="2530" font-size="18" font-weight="600" fill="#161618">Each branch is separate</text>
+<text x="934" y="2558" font-size="15" fill="#6F6F79">A branch price, hide or stock change</text>
+<text x="934" y="2579" font-size="15" fill="#6F6F79">affects only that branch.</text>
+<g filter="url(#sh)"><rect x="1338" y="2490" width="402" height="120" rx="14" fill="#FFFFFF" stroke="#E4E4E4"/></g>
+<rect x="1338" y="2490" width="402" height="6" rx="3" fill="#D9B25A"/>
+<text x="1360" y="2530" font-size="18" font-weight="600" fill="#161618">Enquiry list is safe</text>
+<text x="1360" y="2558" font-size="15" fill="#6F6F79">A retailer&#x27;s saved list stays in their</text>
+<text x="1360" y="2579" font-size="15" fill="#6F6F79">browser while you edit.</text>
 </svg>

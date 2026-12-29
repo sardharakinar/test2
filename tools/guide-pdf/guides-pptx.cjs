@@ -19,7 +19,7 @@ const C = {
   border: '#E4E4E4',
 };
 
-const SPLITS = { 'change-effects': [1160, 1740] };
+const SPLITS = { 'change-effects': [1160, 1705] };
 const PX_W = 1800;
 const PX_H = 1240;
 const SW = 13.333;

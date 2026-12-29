@@ -17,7 +17,7 @@ Sets up your business:
 Runs the whole business from one admin panel:
 1. **Sign in** from any computer or phone.
 2. **Add your branches**, for example Surat, Mumbai, Ahmedabad and Rajkot, each with its own address, phone and WhatsApp number.
-3. **Add products** with photos, sizes, purity and price.
+3. **Add products** with photos, sizes, price and your own product fields such as material, purity and weight.
 4. **Set stock for each branch.** Every branch has its own quantity, and a different price if you want.
 5. **Add your team.** Give managers and staff their own logins.
 6. **Share catalogues.** Send a catalogue link or PDF to retailers on WhatsApp.

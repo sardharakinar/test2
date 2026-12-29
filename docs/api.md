@@ -26,8 +26,20 @@ The live OpenAPI document is at `GET /api/docs.json`, and Swagger UI is at `/api
 | `/api/auth` | everyone | login, logout, refresh, me, forgot/reset/change password |
 | `/api/admin/platform` | Super Admin | dashboard, tenants (create with owner, branch and plan), status, subscription assign, payments, plans and features, demo requests, audit log |
 | `/api/admin/domains`, `/api/admin/tenants/:tenantId/domains` | Super Admin, Owner (`domains.manage`) | add, verify, connect, status, set-primary, history, suspend/restore (SA) |
-| `/api/admin/*` | tenant members (permission-checked) | dashboard, settings, subscription, branches and reports, categories, products (variants, visibility, bulk, Excel), inventory (list, matrix, adjust, history, low-stock), pricing overrides, transfers (request, approve, reject, cancel), catalogues (products, duplicate, share, PDF), enquiries, staff, media |
+| `/api/admin/*` | tenant members (permission-checked) | dashboard, settings, subscription, branches and reports, categories, product fields, products (variants, visibility, bulk, Excel), inventory (list, matrix, adjust, history, low-stock), pricing overrides, transfers (request, approve, reject, cancel), catalogues (products, duplicate, share, PDF), enquiries, staff, media |
 | `/api/public` | anyone (rate-limited) | plans, demo requests, domain resolution, store, branches, categories, products, product, catalogues, enquiries, sitemap data |
+
+## Product fields
+
+```
+GET    /api/admin/product-fields               products.view      fields with options and productCount per field and option
+POST   /api/admin/product-fields               categories.manage  { label, type: TEXT|NUMBER|DROPDOWN, unit?, isRequired, showOnStorefront, isActive, options: [{ label, isActive }] }
+PATCH  /api/admin/product-fields/:id           categories.manage  any of the above; options is the full list, existing ones keep their id
+POST   /api/admin/product-fields/reorder       categories.manage  { ids: [...] }
+DELETE /api/admin/product-fields/:id           categories.manage  409 FIELD_IN_USE when products use it
+```
+
+Removing an option that products use returns `409 OPTION_IN_USE`. Products send and receive `fieldValues: { "<fieldId>": "<optionId>" | number | "text" | null }`. The public product endpoint returns `fields: [{ label, value }]` for active fields marked "show on website".
 
 ## Branch-aware storefront
 

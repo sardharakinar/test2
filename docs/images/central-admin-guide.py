@@ -26,7 +26,7 @@ lanes=[
    ("Stock overview","Every product across every branch"),
    ("Activity log","Who changed what, and when")]),
  ("Products and prices","One catalogue for all branches",[
-   ("Add and edit","Products, photos, sizes and options"),
+   ("Add and edit","Products, photos, options and product fields"),
    ("Publish","Decide what customers can see online"),
    ("Bulk and Excel","Update many products at once"),
    ("Main price","The price used by every branch"),
