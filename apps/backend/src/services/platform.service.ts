@@ -7,6 +7,7 @@ import { uniqueSlug } from '../lib/slug';
 import { paged } from '../lib/pagination';
 import { toNumber } from '../lib/money';
 import { hashPassword } from './auth.service';
+import { ensureDefaultFields } from './product-field.service';
 import { getEntitlements, getUsage, serializePlan, FEATURES, FEATURE_LABELS } from './plan.service';
 import { serializeTenant } from './tenant.service';
 import { storefrontBaseUrl } from './storefront-url';
@@ -167,6 +168,7 @@ export const platformService = {
       const t = await tx.tenant.create({
         data: { name: input.name, slug, email: input.email, phone: input.phone, whatsapp: input.whatsapp, city: input.city, state: input.state, seoTitle: input.name },
       });
+      await ensureDefaultFields(tx, t.id);
       const owner = await tx.user.create({ data: { email: input.owner.email, name: input.owner.name, phone: input.owner.phone, passwordHash } });
       await tx.tenantMembership.create({ data: { tenantId: t.id, userId: owner.id, role: 'OWNER' } });
       const branchSlug = await uniqueSlug(input.firstBranch.name.replace(/\bbranch\b/i, ''), async () => false);

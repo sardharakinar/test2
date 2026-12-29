@@ -6,6 +6,7 @@ import { PERMISSIONS as P } from '../auth/permissions';
 import { idParam } from '../validators/common';
 import { branchCreateSchema, branchStatusSchema, branchUpdateSchema } from '../validators/branch.schemas';
 import { categoryCreateSchema, categoryUpdateSchema } from '../validators/category.schemas';
+import { productFieldCreateSchema, productFieldReorderSchema, productFieldUpdateSchema } from '../validators/product-field.schemas';
 import { branchVisibilitySchema, bulkSchema, productCreateSchema, productListQuery, productUpdateSchema, publishSchema, variantsReplaceSchema } from '../validators/product.schemas';
 import { adjustSchema, decisionSchema, historyQuery, inventoryListQuery, lowStockQuery, matrixQuery, overridesSchema, transferCreateSchema, transferListQuery } from '../validators/inventory.schemas';
 import { catalogueCreateSchema, catalogueListQuery, catalogueProductsSchema, catalogueReorderSchema, catalogueShareSchema, catalogueUpdateSchema } from '../validators/catalogue.schemas';
@@ -40,6 +41,12 @@ r.get('/categories', can(P.PRODUCTS_VIEW), c.listCategories);
 r.post('/categories', can(P.CATEGORIES_MANAGE), validate(categoryCreateSchema), c.createCategory);
 r.patch('/categories/:id', can(P.CATEGORIES_MANAGE), pid, validate(categoryUpdateSchema), c.updateCategory);
 r.delete('/categories/:id', can(P.CATEGORIES_MANAGE), pid, c.deleteCategory);
+
+r.get('/product-fields', can(P.PRODUCTS_VIEW), c.listProductFields);
+r.post('/product-fields', can(P.CATEGORIES_MANAGE), validate(productFieldCreateSchema), c.createProductField);
+r.post('/product-fields/reorder', can(P.CATEGORIES_MANAGE), validate(productFieldReorderSchema), c.reorderProductFields);
+r.patch('/product-fields/:id', can(P.CATEGORIES_MANAGE), pid, validate(productFieldUpdateSchema), c.updateProductField);
+r.delete('/product-fields/:id', can(P.CATEGORIES_MANAGE), pid, c.deleteProductField);
 
 r.get('/products', can(P.PRODUCTS_VIEW), validate(productListQuery, 'query'), c.listProducts);
 r.get('/products/export', can(P.PRODUCTS_VIEW), c.exportProducts);

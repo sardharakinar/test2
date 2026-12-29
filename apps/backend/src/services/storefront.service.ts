@@ -7,6 +7,7 @@ import { serializeMedia } from '../lib/media-view';
 import { availabilityOf, AVAILABILITY_LABEL, displayQuantity, type Availability } from './branch-view';
 import { storefrontBaseUrl } from './storefront-url';
 import { whatsappUrl } from '../integrations/whatsapp/message';
+import { displayFields, loadFields } from './product-field.service';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -175,8 +176,6 @@ async function listForBranch(tenant: Tenant, branch: BranchWithSettings, args: L
       hasVariants: p.hasVariants,
       defaultVariantId: p.variants[0]?.id ?? null,
       isFeatured: p.isFeatured,
-      material: p.material,
-      purity: p.purity,
     };
   });
   return { items, total, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
@@ -316,6 +315,7 @@ export const storefrontService = {
       });
     const related = p.categoryId ? await listForBranch(tenant, branch, { categoryId: p.categoryId, excludeId: p.id, pageSize: 4, sort: 'featured' }) : { items: [] };
     const media = p.media.map(serializeMedia);
+    const fields = displayFields(await loadFields(tenant.id, prisma, true), p.fieldValues, { storefront: true }).map(({ label, value }) => ({ label, value }));
     return {
       branch: publicBranch(branch, tenant),
       branchFallback: fallback,
@@ -329,9 +329,7 @@ export const storefrontService = {
         name: p.name,
         description: p.description,
         category: p.category,
-        material: p.material,
-        purity: p.purity,
-        grossWeight: toNumber(p.grossWeight),
+        fields,
         specifications: p.specifications as { label: string; value: string }[],
         variantAttributes: p.variantAttributes as { name: string; values: string[] }[],
         hasVariants: p.hasVariants,

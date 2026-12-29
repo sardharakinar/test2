@@ -44,6 +44,11 @@ export class ProductEditorPage implements OnInit {
 
   product = signal<any>(null);
   categories = signal<any[]>([]);
+  fields = signal<any[]>([]);
+  shownFields = computed(() => {
+    const values = this.product()?.fieldValues ?? {};
+    return this.fields().filter((f) => f.isActive || this.hasValue(values[f.id]));
+  });
   loading = signal(false);
   saving = signal(false);
   uploading = signal<{ name: string; pct: number }[]>([]);
@@ -76,9 +81,7 @@ export class ProductEditorPage implements OnInit {
     categoryId: [null as string | null],
     description: [''],
     basePrice: [null as number | null],
-    material: [''],
-    purity: [''],
-    grossWeight: [null as number | null],
+    fieldValues: this.fb.group({}),
     status: ['DRAFT' as 'DRAFT' | 'PUBLISHED' | 'ARCHIVED'],
     isFeatured: [false],
     tags: [''],
@@ -95,15 +98,62 @@ export class ProductEditorPage implements OnInit {
     return this.form.controls.specifications as FormArray<FormGroup>;
   }
 
+  get fieldGroup() {
+    return this.form.controls.fieldValues as FormGroup;
+  }
+
+  private hasValue(v: unknown) {
+    return v !== null && v !== undefined && v !== '';
+  }
+
+  fieldOptions(f: any) {
+    const current = this.fieldGroup.get(f.id)?.value;
+    return (f.options ?? []).filter((o: any) => o.isActive || o.id === current);
+  }
+
+  private buildFieldControls() {
+    for (const f of this.fields()) {
+      if (this.fieldGroup.get(f.id)) continue;
+      this.fieldGroup.addControl(
+        f.id,
+        this.fb.control<any>(null, f.isRequired && f.isActive ? Validators.required : null),
+      );
+    }
+  }
+
+  private patchFieldValues(values: Record<string, unknown>) {
+    const patch: Record<string, unknown> = {};
+    for (const f of this.fields()) {
+      const v = values?.[f.id];
+      patch[f.id] = this.hasValue(v) ? v : null;
+    }
+    this.fieldGroup.patchValue(patch);
+  }
+
+  private fieldPayload() {
+    const raw = this.fieldGroup.getRawValue();
+    const out: Record<string, string | number | null> = {};
+    for (const f of this.fields()) {
+      const v = raw[f.id];
+      if (f.type === 'NUMBER') out[f.id] = this.num(v);
+      else if (f.type === 'TEXT') out[f.id] = typeof v === 'string' && v.trim() ? v.trim() : null;
+      else out[f.id] = v || null;
+    }
+    return out;
+  }
+
   async ngOnInit() {
-    this.categories.set(
-      await firstValueFrom(this.api.get('/api/admin/categories')).catch(() => []),
-    );
+    const [categories, fields] = await Promise.all([
+      firstValueFrom(this.api.get('/api/admin/categories')).catch(() => []),
+      firstValueFrom(this.api.get('/api/admin/product-fields')).catch(() => []),
+    ]);
+    this.categories.set(categories);
+    this.fields.set(fields);
+    this.buildFieldControls();
     if (!this.canEdit()) this.form.disable();
     if (this.id()) await this.load();
     else {
-      this.addSpec('Metal', '');
-      this.addSpec('Purity', '');
+      this.form.markAsPristine();
     }
   }
 
@@ -119,15 +169,13 @@ export class ProductEditorPage implements OnInit {
         categoryId: p.categoryId,
         description: p.description ?? '',
         basePrice: p.basePrice,
-        material: p.material ?? '',
-        purity: p.purity ?? '',
-        grossWeight: p.grossWeight,
         status: p.status,
         isFeatured: p.isFeatured,
         tags: (p.tags ?? []).join(', '),
         seoTitle: p.seoTitle ?? '',
         seoDescription: p.seoDescription ?? '',
       });
+      this.patchFieldValues(p.fieldValues ?? {});
       this.specs.clear();
       for (const s of p.specifications ?? []) this.addSpec(s.label, s.value);
       this.attrs.set(
@@ -266,9 +314,7 @@ export class ProductEditorPage implements OnInit {
       categoryId: v.categoryId || null,
       description: v.description || null,
       basePrice: this.num(v.basePrice),
-      material: v.material || null,
-      purity: v.purity || null,
-      grossWeight: this.num(v.grossWeight),
+      fieldValues: this.fieldPayload(),
       status: v.status,
       isFeatured: v.isFeatured,
       tags: v.tags

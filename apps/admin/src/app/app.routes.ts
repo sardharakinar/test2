@@ -136,6 +136,12 @@ export const routes: Routes = [
           import('./tenant/categories/categories.page').then((m) => m.CategoriesPage),
       },
       {
+        path: 'product-fields',
+        canActivate: [permissionGuard(P.PRODUCTS_VIEW)],
+        loadComponent: () =>
+          import('./tenant/product-fields/product-fields.page').then((m) => m.ProductFieldsPage),
+      },
+      {
         path: 'branches',
         canActivate: [permissionGuard(P.BRANCHES_VIEW)],
         loadComponent: () => import('./tenant/branches/branches.page').then((m) => m.BranchesPage),

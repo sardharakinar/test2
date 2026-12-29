@@ -1,0 +1,56 @@
+.order {
+  width: 88px;
+  white-space: nowrap;
+  padding-right: 0;
+}
+
+tr.off td:not(:last-child) {
+  opacity: 0.6;
+}
+
+.req {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #f8f1e2;
+  color: #8c6210;
+  font-size: 11px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+.type {
+  white-space: nowrap;
+}
+
+.type mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
+  margin-right: 6px;
+  color: #6f6f79;
+}
+
+.opts {
+  max-width: 380px;
+}
+
+.opt {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 2px 8px;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  font-size: 12px;
+  background: #fafaf9;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.hint {
+  margin-top: 12px;
+}

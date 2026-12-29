@@ -47,6 +47,7 @@ const TENANT_NAV: NavItem[] = [
     section: 'Catalogue',
   },
   { label: 'Categories', icon: 'category', link: '/app/categories', perm: P.PRODUCTS_VIEW },
+  { label: 'Product fields', icon: 'tune', link: '/app/product-fields', perm: P.PRODUCTS_VIEW },
   { label: 'Catalogues', icon: 'auto_stories', link: '/app/catalogues', perm: P.CATALOGUES_VIEW },
   {
     label: 'Inventory',

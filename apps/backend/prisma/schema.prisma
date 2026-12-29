@@ -140,6 +140,12 @@ enum UsageMetric {
   DOMAINS
 }
 
+enum ProductFieldType {
+  TEXT
+  NUMBER
+  DROPDOWN
+}
+
 enum DemoRequestStatus {
   NEW
   CONTACTED
@@ -222,6 +228,8 @@ model Tenant {
   memberships       TenantMembership[]
   branches          Branch[]
   categories        Category[]
+  productFields     ProductField[]
+  productFieldOptions ProductFieldOption[]
   products          Product[]
   variants          ProductVariant[]
   media             MediaAsset[]
@@ -448,6 +456,43 @@ model Category {
   @@map("categories")
 }
 
+model ProductField {
+  id               String               @id @default(uuid()) @db.Uuid
+  tenantId         String               @map("tenant_id") @db.Uuid
+  label            String
+  type             ProductFieldType     @default(TEXT)
+  unit             String?
+  isRequired       Boolean              @default(false) @map("is_required")
+  showOnStorefront Boolean              @default(true) @map("show_on_storefront")
+  isActive         Boolean              @default(true) @map("is_active")
+  sortOrder        Int                  @default(0) @map("sort_order")
+  createdAt        DateTime             @default(now()) @map("created_at")
+  updatedAt        DateTime             @updatedAt @map("updated_at")
+  tenant           Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  options          ProductFieldOption[]
+
+  @@unique([tenantId, label])
+  @@index([tenantId, isActive])
+  @@map("product_fields")
+}
+
+model ProductFieldOption {
+  id        String       @id @default(uuid()) @db.Uuid
+  tenantId  String       @map("tenant_id") @db.Uuid
+  fieldId   String       @map("field_id") @db.Uuid
+  label     String
+  isActive  Boolean      @default(true) @map("is_active")
+  sortOrder Int          @default(0) @map("sort_order")
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  field     ProductField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@unique([fieldId, label])
+  @@index([tenantId])
+  @@map("product_field_options")
+}
+
 model Product {
   id               String                 @id @default(uuid()) @db.Uuid
   tenantId         String                 @map("tenant_id") @db.Uuid
@@ -460,6 +505,7 @@ model Product {
   material         String?
   purity           String?
   grossWeight      Decimal?               @map("gross_weight") @db.Decimal(10, 3)
+  fieldValues      Json                   @default("{}") @map("field_values")
   specifications   Json                   @default("[]")
   variantAttributes Json                  @default("[]") @map("variant_attributes")
   hasVariants      Boolean                @default(false) @map("has_variants")

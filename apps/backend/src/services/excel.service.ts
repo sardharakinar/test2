@@ -10,8 +10,10 @@ import { productService } from './product.service';
 import { inventoryService } from './inventory.service';
 import { productCreateSchema, variantsReplaceSchema, productUpdateSchema } from '../validators/product.schemas';
 import { PERMISSIONS } from '../auth/permissions';
+import { displayValue, fieldColumnName, loadFields, parseFieldText } from './product-field.service';
 
-const FIXED = ['Product Code', 'Product Name', 'Category', 'Status', 'Description', 'Base Price', 'Material', 'Purity', 'Gross Weight (g)', 'Variant SKU', 'Variant Attributes', 'Variant Price', 'Variant Weight (g)'] as const;
+const FIXED_START = ['Product Code', 'Product Name', 'Category', 'Status', 'Description', 'Base Price'] as const;
+const FIXED_END = ['Variant SKU', 'Variant Attributes', 'Variant Price', 'Variant Weight (g)'] as const;
 
 function parseAttributes(s: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -52,12 +54,18 @@ export const excelService = {
       include: { category: true, variants: { where: { isActive: true }, orderBy: { sortOrder: 'asc' }, include: { inventory: true } } },
       orderBy: { code: 'asc' },
     });
+    const fields = await loadFields(ctx.tenantId, prisma, true);
     const wb = new ExcelJS.Workbook();
     wb.creator = 'JewelleryHub';
     const ws = wb.addWorksheet('Products', { views: [{ state: 'frozen', ySplit: 1 }] });
-    ws.columns = [...FIXED.map((h) => ({ header: h, key: h, width: h === 'Description' ? 40 : 18 })), ...branches.map((b) => ({ header: `Stock: ${b.name}`, key: b.id, width: 16 }))];
+    ws.columns = [
+      ...FIXED_START.map((h) => ({ header: h, key: h, width: h === 'Description' ? 40 : 18 })),
+      ...fields.map((f) => ({ header: fieldColumnName(f), key: `field:${f.id}`, width: 18 })),
+      ...FIXED_END.map((h) => ({ header: h, key: h, width: 18 })),
+      ...branches.map((b) => ({ header: `Stock: ${b.name}`, key: b.id, width: 16 })),
+    ];
     ws.getRow(1).font = { bold: true, color: { argb: 'FF161618' } };
-    ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3E9D2' } };
+    ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8F1E2' } };
     for (const p of products) {
       for (const v of p.variants) {
         const attrs = Object.entries(v.attributes as Record<string, string>).map(([k, val]) => `${k}=${val}`).join('; ');
@@ -68,9 +76,12 @@ export const excelService = {
           Status: p.status,
           Description: p.description ?? '',
           'Base Price': toNumber(p.basePrice),
-          Material: p.material ?? '',
-          Purity: p.purity ?? '',
-          'Gross Weight (g)': toNumber(p.grossWeight),
+          ...Object.fromEntries(
+            fields.map((f) => {
+              const raw = (p.fieldValues as Record<string, unknown>)[f.id];
+              return [`field:${f.id}`, f.type === 'NUMBER' && typeof raw === 'number' ? raw : (f.type === 'DROPDOWN' ? displayValue(f, raw) : (raw as string | undefined)) ?? ''];
+            }),
+          ),
           'Variant SKU': v.sku,
           'Variant Attributes': attrs,
           'Variant Price': toNumber(v.price),
@@ -88,6 +99,7 @@ export const excelService = {
       'Products without options: use one row and leave Variant Attributes empty (Variant SKU defaults to the product code).',
       'Variant Attributes: Name=Value pairs separated by semicolons, e.g.  Size=8; Purity=18K',
       'Status: DRAFT or PUBLISHED. Prices in INR without symbols. Leave Variant Price empty to use the Base Price.',
+      'Product field columns (for example Material, Purity, Gross weight) follow your Product fields page. Dropdown cells must match one of its options exactly.',
       'Stock columns are named "Stock: <Branch name>" and set the absolute quantity for that branch. Leave empty to keep stock unchanged.',
       'Existing products are matched by Product Code and updated; new codes are created (subject to your plan limit).',
     ].forEach((line) => guide.addRow([line]));
@@ -105,7 +117,7 @@ export const excelService = {
     }
     const ws = wb.worksheets[0];
     if (!ws) throw badRequest('The workbook has no sheets.');
-    const headers = (ws.getRow(1).values as ExcelJS.CellValue[]).map((v) => cellText(v));
+    const headers = Array.from(ws.getRow(1).values as ExcelJS.CellValue[], (v) => cellText(v));
     const col = (name: string) => headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
     for (const required of ['Product Code', 'Product Name']) if (col(required) < 0) throw badRequest(`Missing required column "${required}".`);
     const branches = await prisma.branch.findMany({ where: { tenantId: ctx.tenantId } });
@@ -114,6 +126,10 @@ export const excelService = {
       .filter(({ h }) => h.toLowerCase().startsWith('stock:'))
       .map(({ h, i }) => ({ i, branch: branches.find((b) => b.name.toLowerCase() === h.slice(6).trim().toLowerCase()) }));
     const categories = await prisma.category.findMany({ where: { tenantId: ctx.tenantId } });
+    const fields = await loadFields(ctx.tenantId, prisma, true);
+    const fieldCols = fields
+      .map((f) => ({ f, name: [fieldColumnName(f), f.label].find((n) => col(n) >= 0) }))
+      .filter((x): x is { f: (typeof fields)[number]; name: string } => !!x.name);
 
     type Row = { row: number; get: (n: string) => string; stock: { branchId: string; qty: number | null }[] };
     const groups = new Map<string, Row[]>();
@@ -151,6 +167,8 @@ export const excelService = {
         const defsMap = new Map<string, string[]>();
         for (const v of variants) for (const [k, val] of Object.entries(v.attributes)) defsMap.set(k, [...new Set([...(defsMap.get(k) ?? []), val])]);
         const variantAttributes = [...defsMap.entries()].map(([name, values]) => ({ name, values }));
+        const fieldValues: Record<string, string | number | null> = {};
+        for (const { f, name } of fieldCols) fieldValues[f.id] = parseFieldText(f, first.get(name));
         const statusRaw = first.get('Status').toUpperCase();
         const base = {
           code,
@@ -158,12 +176,10 @@ export const excelService = {
           categoryId,
           description: first.get('Description') || null,
           basePrice: num(first.get('Base Price')),
-          material: first.get('Material') || null,
-          purity: first.get('Purity') || null,
-          grossWeight: num(first.get('Gross Weight (g)')),
+          fieldValues,
           ...(statusRaw === 'PUBLISHED' || statusRaw === 'DRAFT' || statusRaw === 'ARCHIVED' ? { status: statusRaw } : {}),
         };
-        if (Number.isNaN(base.basePrice) || Number.isNaN(base.grossWeight)) throw new Error('Base price and weight must be numbers.');
+        if (Number.isNaN(base.basePrice)) throw new Error('Base price must be a number.');
         const existing = await prisma.product.findFirst({ where: { tenantId: ctx.tenantId, code, deletedAt: null }, include: { variants: true } });
         let productId: string;
         if (existing) {

@@ -7,6 +7,7 @@ import { storage } from '../src/integrations/storage';
 import { processImage } from '../src/services/media.service';
 import { mediaUrl } from '../src/integrations/storage';
 import { FEATURES } from '../src/services/plan.service';
+import { ensureDefaultFields, loadFields } from '../src/services/product-field.service';
 import { jewelleryArt, logoArt, coverArt, type ArtKind, type ArtOptions } from './demo-art';
 import type { MembershipRole } from '../src/generated/prisma/client';
 
@@ -217,6 +218,19 @@ async function seedTenant(args: {
     branchIds[b.slug] = branch.id;
   }
 
+  await ensureDefaultFields(prisma, tenant.id);
+  const fieldDefs = await loadFields(tenant.id);
+  const fieldValuesFor = (p: ProductDef) => {
+    const out: Record<string, string | number> = {};
+    for (const f of fieldDefs) {
+      if (f.label === 'Gross weight') out[f.id] = p.weight;
+      const text = f.label === 'Material' ? p.material : f.label === 'Purity' ? p.purity : null;
+      const opt = text ? f.options.find((o) => o.label.toLowerCase() === text.toLowerCase()) : null;
+      if (opt) out[f.id] = opt.id;
+    }
+    return out;
+  };
+
   const catIds: Record<string, string> = {};
   for (const [i, c] of args.categories.entries()) {
     const cat = await prisma.category.create({ data: { tenantId: tenant.id, slug: c.slug, name: c.name, description: c.description, sortOrder: i } });
@@ -254,15 +268,8 @@ async function seedTenant(args: {
         slug: `${p.name}-${p.code}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
         description: p.description,
         basePrice: p.price,
-        material: p.material,
-        purity: p.purity,
-        grossWeight: p.weight,
-        specifications: [
-          ['Metal', p.material],
-          ['Purity', p.purity],
-          ['Approx. gross weight', `${p.weight} g`],
-          ...(p.specs ?? []),
-        ].map(([label, value]) => ({ label, value })) as never,
+        fieldValues: fieldValuesFor(p) as never,
+        specifications: (p.specs ?? []).map(([label, value]) => ({ label, value })) as never,
         variantAttributes: attrs as never,
         hasVariants: attrs.length > 0,
         status: p.status ?? 'PUBLISHED',

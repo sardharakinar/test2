@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { tenantService } from '../services/tenant.service';
 import { branchService } from '../services/branch.service';
 import { categoryService } from '../services/category.service';
+import { productFieldService } from '../services/product-field.service';
 import { productService } from '../services/product.service';
 import { inventoryService } from '../services/inventory.service';
 import { catalogueService } from '../services/catalogue.service';
@@ -37,6 +38,14 @@ export const tenantAdminController = {
   branchReport: async (req: Request, res: Response) => res.json(await branchService.report(ctx(req), id(req))),
   branchesReport: async (req: Request, res: Response) => res.json(await branchService.report(ctx(req))),
 
+  listProductFields: async (req: Request, res: Response) => res.json(await productFieldService.list(ctx(req))),
+  createProductField: async (req: Request, res: Response) => res.status(201).json(await productFieldService.create(ctx(req), req.body, uid(req))),
+  updateProductField: async (req: Request, res: Response) => res.json(await productFieldService.update(ctx(req), id(req), req.body, uid(req))),
+  reorderProductFields: async (req: Request, res: Response) => res.json(await productFieldService.reorder(ctx(req), req.body.ids, uid(req))),
+  deleteProductField: async (req: Request, res: Response) => {
+    await productFieldService.remove(ctx(req), id(req), uid(req));
+    res.status(204).end();
+  },
   listCategories: async (req: Request, res: Response) => res.json(await categoryService.list(ctx(req))),
   createCategory: async (req: Request, res: Response) => res.status(201).json(await categoryService.create(ctx(req), req.body)),
   updateCategory: async (req: Request, res: Response) => res.json(await categoryService.update(ctx(req), id(req), req.body)),

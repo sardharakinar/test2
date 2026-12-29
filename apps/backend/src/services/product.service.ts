@@ -10,6 +10,7 @@ import { serializeMedia } from '../lib/media-view';
 import { assertCanAdd, assertFeature, FEATURES, getEntitlements, lockTenantQuota } from './plan.service';
 import { assertBranchAccess } from '../middleware/tenant-context';
 import { PERMISSIONS } from '../auth/permissions';
+import { cleanFieldValues, loadFields } from './product-field.service';
 import type {
   bulkSchema,
   productCreateSchema,
@@ -173,9 +174,7 @@ export const productService = {
       category: p.category,
       categoryId: p.categoryId,
       basePrice: toNumber(p.basePrice),
-      material: p.material,
-      purity: p.purity,
-      grossWeight: toNumber(p.grossWeight),
+      fieldValues: p.fieldValues,
       specifications: p.specifications,
       variantAttributes: p.variantAttributes,
       hasVariants: p.hasVariants,
@@ -232,6 +231,7 @@ export const productService = {
     if (input.status === 'PUBLISHED' && !ctx.permissions.has(PERMISSIONS.PRODUCTS_PUBLISH)) {
       throw forbidden('You can save products as draft, but publishing requires permission.');
     }
+    const fieldValues = cleanFieldValues(await loadFields(ctx.tenantId), input.fieldValues, {}, { enforceRequired: true });
 
     const product = await prisma.$transaction(async (tx) => {
       await lockTenantQuota(tx, ctx.tenantId);
@@ -250,6 +250,7 @@ export const productService = {
           tenantId: ctx.tenantId,
           hasVariants: defs.length > 0,
           publishedAt: input.status === 'PUBLISHED' ? new Date() : null,
+          fieldValues: fieldValues as never,
           specifications: input.specifications as never,
           variantAttributes: defs as never,
           variants: {
@@ -312,12 +313,16 @@ export const productService = {
     if (input.slug && input.slug !== existing.slug && (await prisma.product.findFirst({ where: { tenantId: ctx.tenantId, slug: input.slug } }))) {
       throw new AppError(409, 'DUPLICATE', 'Another product already uses this URL name.');
     }
-    const { specifications, ...rest } = input;
+    const { specifications, fieldValues, ...rest } = input;
+    const cleanValues = fieldValues
+      ? cleanFieldValues(await loadFields(ctx.tenantId), fieldValues, existing.fieldValues as Record<string, unknown>, { enforceRequired: true })
+      : null;
     await prisma.product.update({
       where: { id },
       data: {
         ...rest,
         ...(specifications ? { specifications: specifications as never } : {}),
+        ...(cleanValues ? { fieldValues: cleanValues as never } : {}),
         ...(input.status === 'PUBLISHED' && existing.status !== 'PUBLISHED' ? { publishedAt: new Date() } : {}),
       },
     });

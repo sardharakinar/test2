@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { money, optionalText, slugField } from './common';
+import { fieldValuesSchema } from './product-field.schemas';
 
 export const attributeDefSchema = z.object({
   name: z.string().trim().min(1).max(40),
@@ -27,9 +28,7 @@ export const productBaseSchema = z.object({
   categoryId: z.string().uuid().optional().nullable(),
   description: optionalText(5000),
   basePrice: money.optional().nullable(),
-  material: optionalText(80),
-  purity: optionalText(40),
-  grossWeight: z.coerce.number().min(0).max(100000).optional().nullable(),
+  fieldValues: fieldValuesSchema,
   specifications: z.array(specSchema).max(40),
   variantAttributes: z.array(attributeDefSchema).max(6),
   status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']),
@@ -40,6 +39,7 @@ export const productBaseSchema = z.object({
 });
 
 export const productCreateSchema = productBaseSchema.extend({
+  fieldValues: fieldValuesSchema.default({}),
   specifications: z.array(specSchema).max(40).default([]),
   variantAttributes: z.array(attributeDefSchema).max(6).default([]),
   status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']).default('DRAFT'),

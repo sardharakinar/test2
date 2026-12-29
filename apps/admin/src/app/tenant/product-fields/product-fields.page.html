@@ -1,0 +1,123 @@
+<div class="jh-page">
+  <jh-page-header
+    eyebrow="Catalogue"
+    title="Product fields"
+    subtitle="Choose the details your team fills for every product — like metal, purity or weight."
+  >
+    @if (canManage()) {
+      <button mat-flat-button (click)="open()"><mat-icon>add</mat-icon> Add field</button>
+    }
+  </jh-page-header>
+  <div class="jh-card flush">
+    @if (!list()) {
+      <jh-loading />
+    } @else {
+      <div class="jh-table-wrap">
+        <table class="jh-table">
+          <tr>
+            @if (canManage()) {
+              <th class="order"></th>
+            }
+            <th>Field</th>
+            <th>Type</th>
+            <th>Options</th>
+            <th>Products</th>
+            <th>Website</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+          @for (f of list(); track f.id; let i = $index, first = $first, last = $last) {
+            <tr [class.off]="!f.isActive">
+              @if (canManage()) {
+                <td class="order">
+                  <button
+                    mat-icon-button
+                    [disabled]="first"
+                    (click)="move(i, -1)"
+                    matTooltip="Move up"
+                    aria-label="Move up"
+                  >
+                    <mat-icon>keyboard_arrow_up</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    [disabled]="last"
+                    (click)="move(i, 1)"
+                    matTooltip="Move down"
+                    aria-label="Move down"
+                  >
+                    <mat-icon>keyboard_arrow_down</mat-icon>
+                  </button>
+                </td>
+              }
+              <td class="jh-strong">
+                {{ f.label }}
+                @if (f.isRequired) {
+                  <span class="req">Required</span>
+                }
+              </td>
+              <td class="type">
+                <mat-icon>{{ typeIcon[f.type] }}</mat-icon>{{ typeName[f.type] }}
+                @if (f.unit) {
+                  <span class="jh-subtle">({{ f.unit }})</span>
+                }
+              </td>
+              <td class="opts">
+                @if (f.type === 'DROPDOWN') {
+                  @for (o of activeOptions(f).slice(0, 6); track o.id) {
+                    <span class="opt">{{ o.label }}</span>
+                  }
+                  @if (activeOptions(f).length > 6) {
+                    <span class="jh-subtle">+{{ activeOptions(f).length - 6 }} more</span>
+                  }
+                  @if (offCount(f)) {
+                    <span class="jh-subtle">· {{ offCount(f) }} off</span>
+                  }
+                } @else {
+                  <span class="jh-subtle">—</span>
+                }
+              </td>
+              <td>{{ f.productCount }}</td>
+              <td>{{ f.showOnStorefront ? 'Shown' : 'Hidden' }}</td>
+              <td><jh-chip [status]="f.isActive ? 'ACTIVE' : 'INACTIVE'" /></td>
+              <td class="jh-right nowrap">
+                @if (canManage()) {
+                  <button mat-icon-button (click)="open(f)" matTooltip="Edit" aria-label="Edit">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    (click)="toggle(f)"
+                    [matTooltip]="f.isActive ? 'Switch off' : 'Switch on'"
+                    [attr.aria-label]="f.isActive ? 'Switch off' : 'Switch on'"
+                  >
+                    <mat-icon>{{ f.isActive ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    (click)="remove(f)"
+                    [disabled]="f.productCount > 0"
+                    [matTooltip]="f.productCount > 0 ? 'In use — switch it off instead' : 'Delete'"
+                    aria-label="Delete"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td [attr.colspan]="canManage() ? 8 : 7">
+                <jh-empty icon="tune" title="No product fields yet" />
+              </td>
+            </tr>
+          }
+        </table>
+      </div>
+    }
+  </div>
+  <p class="jh-subtle hint">
+    Fields appear in this order in the product form, Excel sheets and on your website. Switched-off
+    fields and options stay on existing products but cannot be picked for new ones.
+  </p>
+</div>

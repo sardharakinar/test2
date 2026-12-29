@@ -1,0 +1,155 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit field' : 'New product field' }}</h2>
+<mat-dialog-content>
+  <div class="jh-form">
+    <mat-form-field class="span-2"
+      ><mat-label>Field name</mat-label
+      ><input
+        matInput
+        [ngModel]="label()"
+        (ngModelChange)="label.set($event)"
+        maxlength="40"
+        placeholder="e.g. Metal, Purity, Net weight, Stone"
+        cdkFocusInitial
+    /></mat-form-field>
+    <div class="span-2 type-row">
+      <span class="jh-field-label">Field type</span>
+      <mat-button-toggle-group
+        [value]="type()"
+        (change)="type.set($event.value)"
+        [disabled]="typeLocked()"
+        aria-label="Field type"
+      >
+        <mat-button-toggle value="DROPDOWN"><mat-icon>list</mat-icon> Dropdown</mat-button-toggle>
+        <mat-button-toggle value="NUMBER"><mat-icon>pin</mat-icon> Number</mat-button-toggle>
+        <mat-button-toggle value="TEXT"><mat-icon>short_text</mat-icon> Text</mat-button-toggle>
+      </mat-button-toggle-group>
+      <div class="jh-subtle">
+        @if (typeLocked()) {
+          {{ used }} {{ used === 1 ? 'product uses' : 'products use' }} this field, so its type
+          cannot change.
+        } @else if (type() === 'DROPDOWN') {
+          Staff pick one value from your list, e.g. Yellow gold, White gold.
+        } @else if (type() === 'NUMBER') {
+          A number such as a weight or a size, with an optional unit.
+        } @else {
+          Any short text, e.g. a design number or a remark.
+        }
+      </div>
+    </div>
+    @if (type() === 'NUMBER') {
+      <mat-form-field
+        ><mat-label>Unit</mat-label
+        ><input
+          matInput
+          [ngModel]="unit()"
+          (ngModelChange)="unit.set($event)"
+          maxlength="12"
+          placeholder="g, ct, mm"
+        /><mat-hint>Optional</mat-hint></mat-form-field
+      >
+    }
+  </div>
+
+  @if (type() === 'DROPDOWN') {
+    <div class="jh-section-title">Options</div>
+    <div class="add-row">
+      <mat-form-field
+        ><mat-label>Add option</mat-label
+        ><input
+          matInput
+          [ngModel]="newOption()"
+          (ngModelChange)="newOption.set($event)"
+          (keydown.enter)="$event.preventDefault(); addOption()"
+          maxlength="200"
+          placeholder="e.g. Rose gold — or several: 14K, 18K, 22K"
+        /><mat-hint>Separate several options with commas</mat-hint></mat-form-field
+      >
+      <button mat-stroked-button type="button" (click)="addOption()" [disabled]="!newOption().trim()">
+        <mat-icon>add</mat-icon> Add
+      </button>
+    </div>
+    @if (options().length) {
+      <div class="options">
+        @for (o of options(); track $index; let i = $index, first = $first, last = $last) {
+          <div class="option" [class.off]="!o.isActive">
+            <div class="move">
+              <button
+                mat-icon-button
+                type="button"
+                [disabled]="first"
+                (click)="moveOption(i, -1)"
+                aria-label="Move up"
+              >
+                <mat-icon>keyboard_arrow_up</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                type="button"
+                [disabled]="last"
+                (click)="moveOption(i, 1)"
+                aria-label="Move down"
+              >
+                <mat-icon>keyboard_arrow_down</mat-icon>
+              </button>
+            </div>
+            <mat-form-field class="name"
+              ><input
+                matInput
+                [ngModel]="o.label"
+                (ngModelChange)="setOption(i, { label: $event })"
+                maxlength="60"
+                aria-label="Option name"
+            /></mat-form-field>
+            <span class="count jh-subtle">
+              @if (o.productCount) {
+                {{ o.productCount }} {{ o.productCount === 1 ? 'product' : 'products' }}
+              } @else if (!o.id) {
+                New
+              }
+            </span>
+            <mat-slide-toggle
+              [checked]="o.isActive"
+              (change)="setOption(i, { isActive: $event.checked })"
+              [matTooltip]="o.isActive ? 'On — staff can pick it' : 'Off — hidden for new products'"
+              aria-label="Option on or off"
+            ></mat-slide-toggle>
+            <button
+              mat-icon-button
+              type="button"
+              (click)="removeOption(i)"
+              [disabled]="o.productCount > 0"
+              [matTooltip]="o.productCount > 0 ? 'In use — switch it off instead' : 'Remove'"
+              aria-label="Remove option"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="jh-subtle empty">No options yet. Add the values staff can pick from.</p>
+    }
+  }
+
+  <div class="jh-section-title">Settings</div>
+  <div class="toggles">
+    <mat-slide-toggle [checked]="isRequired()" (change)="isRequired.set($event.checked)"
+      >Required — must be filled for new products</mat-slide-toggle
+    >
+    <mat-slide-toggle [checked]="showOnStorefront()" (change)="showOnStorefront.set($event.checked)"
+      >Show on website product page</mat-slide-toggle
+    >
+    <mat-slide-toggle [checked]="isActive()" (change)="isActive.set($event.checked)"
+      >Active — show in the product form</mat-slide-toggle
+    >
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  @if (error() && label().trim()) {
+    <span class="jh-subtle err">{{ error() }}</span>
+  }
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-flat-button (click)="save()" [disabled]="!!error() || busy()">
+    {{ isEdit ? 'Save' : 'Add field' }}
+  </button>
+</mat-dialog-actions>

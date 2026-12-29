@@ -1,0 +1,97 @@
+.type-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.type-row mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
+  margin-right: 2px;
+}
+
+.add-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.add-row mat-form-field {
+  flex: 1;
+}
+
+.add-row button {
+  margin-top: 8px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr 96px auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.option:last-child {
+  border-bottom: 0;
+}
+
+.option.off .name {
+  opacity: 0.55;
+}
+
+.option .move {
+  display: flex;
+}
+
+.option .name {
+  --mat-form-field-container-vertical-padding: 6px;
+  --mat-form-field-container-height: 36px;
+}
+
+.option .name ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.option .count {
+  text-align: right;
+  font-size: 12px;
+}
+
+.empty {
+  margin: 12px 0 0;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.err {
+  margin-right: auto;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .option {
+    grid-template-columns: auto 1fr auto auto;
+  }
+
+  .option .count {
+    display: none;
+  }
+}

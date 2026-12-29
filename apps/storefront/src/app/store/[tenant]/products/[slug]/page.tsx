@@ -37,6 +37,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
   const d = await orNotFound(api.product(tenant, slug, first(sp.branch)));
   const p = d.product;
   const b = d.branch;
+  const specs = [...(p.fields ?? []), ...p.specifications];
+  const materialField = p.fields?.find((f) => /^(material|metal)$/i.test(f.label));
   const prices = p.variants.map((v) => v.price).filter((x): x is number => x !== null);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -47,7 +49,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
     image: p.images.map((i) => i.url).filter(Boolean),
     brand: { "@type": "Brand", name: store.tenant.name },
     category: p.category?.name,
-    material: p.material ?? undefined,
+    material: materialField?.value,
     url: `${store.canonicalBaseUrl}/products/${p.slug}`,
     ...(d.showPrices && prices.length
       ? {
@@ -107,7 +109,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
         )}
       </ProductView>
 
-      {(p.description || p.specifications.length > 0 || p.variants.length > 1) && (
+      {(p.description || specs.length > 0 || p.variants.length > 1) && (
         <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16 *:min-w-0">
           {p.description && (
             <section>
@@ -115,12 +117,12 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
               <p className="mt-3 whitespace-pre-line leading-relaxed text-text-muted">{p.description}</p>
             </section>
           )}
-          {p.specifications.length > 0 && (
+          {specs.length > 0 && (
             <section>
               <h2 className="text-xl font-normal uppercase tracking-[0.03em]">Specifications</h2>
               <dl className="mt-4 divide-y divide-border rounded-lg border border-border bg-surface">
-                {p.specifications.map((s) => (
-                  <div key={s.label} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 px-5 py-3 text-sm">
+                {specs.map((s, i) => (
+                  <div key={`${i}-${s.label}`} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 px-5 py-3 text-sm">
                     <dt className="text-text-muted">{s.label}</dt>
                     <dd className="font-medium">{s.value}</dd>
                   </div>

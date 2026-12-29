@@ -83,8 +83,6 @@ export interface ProductCardData {
   hasVariants: boolean;
   defaultVariantId: string | null;
   isFeatured: boolean;
-  material: string | null;
-  purity: string | null;
 }
 
 export interface ProductList {
@@ -138,9 +136,7 @@ export interface ProductDetail {
     name: string;
     description: string | null;
     category: { id: string; name: string; slug: string } | null;
-    material: string | null;
-    purity: string | null;
-    grossWeight: number | null;
+    fields: { label: string; value: string }[];
     specifications: { label: string; value: string }[];
     variantAttributes: { name: string; values: string[] }[];
     hasVariants: boolean;
