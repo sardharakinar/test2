@@ -174,7 +174,7 @@ async function seedTenant(args: {
       seoTitle: `${args.name} — Wholesale Jewellery`,
       seoDescription: args.tagline,
       isDemo: true,
-      themeAccent: '#A67C2E',
+      themeAccent: '#C48C1F',
     },
   });
   const logo = await putImage(tenant.id, `tenants/${tenant.id}/branding/logo.png`, logoArt(args.initials, args.name), 'TENANT_LOGO', {});

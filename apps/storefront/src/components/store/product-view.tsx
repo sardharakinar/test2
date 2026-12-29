@@ -190,7 +190,7 @@ export function ProductView({ product, branch, stockDisplayMode, showPrices, ava
               </button>
             </div>
             <button type="button" onClick={enquireNow} disabled={!variant || sending} className="btn btn-whatsapp mt-3 h-11 w-full">
-              <IconWhatsApp /> {sending ? "Preparing message…" : `Enquire on WhatsApp · ${branch.name}`}
+              <IconWhatsApp /> {sending ? "Preparing message…" : <>Enquire on WhatsApp<span className="hidden sm:inline">&nbsp;· {branch.name}</span></>}
             </button>
             {added && (
               <p className="mt-3 text-sm text-text-muted" role="status">

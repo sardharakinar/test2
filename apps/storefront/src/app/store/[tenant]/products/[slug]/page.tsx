@@ -136,7 +136,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
                   <thead className="bg-surface-muted/60 text-left text-xs uppercase tracking-wider text-text-muted">
                     <tr>
                       <th className="px-4 py-3">Option</th>
-                      <th className="px-4 py-3">SKU</th>
+                      <th className="hidden px-4 py-3 sm:table-cell">SKU</th>
                       {d.showPrices && <th className="px-4 py-3 text-right">Price</th>}
                       {d.stockDisplayMode !== "HIDDEN" && <th className="px-4 py-3 text-right">Availability</th>}
                     </tr>
@@ -145,10 +145,10 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
                     {p.variants.map((v) => (
                       <tr key={v.id} className="border-t border-border">
                         <td className="px-4 py-3">{v.title}</td>
-                        <td className="px-4 py-3 text-text-muted">{v.sku}</td>
+                        <td className="hidden px-4 py-3 text-text-muted sm:table-cell">{v.sku}</td>
                         {d.showPrices && <td className="px-4 py-3 text-right font-medium">{formatInr(v.price) ?? "On request"}</td>}
                         {d.stockDisplayMode !== "HIDDEN" && (
-                          <td className="px-4 py-3 text-right">
+                          <td className="whitespace-nowrap px-4 py-3 text-right">
                             <AvailabilityBadge availability={v.availability} label={v.availabilityLabel} quantity={d.stockDisplayMode === "EXACT" ? v.quantity : null} />
                           </td>
                         )}

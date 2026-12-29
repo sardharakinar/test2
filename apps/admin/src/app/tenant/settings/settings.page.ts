@@ -51,8 +51,8 @@ export class SettingsPage implements OnInit {
   });
 
   readonly defaults = {
-    primary: '#1F1D1A',
-    accent: '#A67C2E',
+    primary: '#161618',
+    accent: '#C48C1F',
   };
 
   async ngOnInit() {

@@ -68,7 +68,7 @@ export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: s
           ) : (
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-primary text-lg text-primary-contrast">{store.storeName.charAt(0)}</span>
           )}
-          <span className="truncate text-base uppercase leading-none tracking-[0.08em] text-text sm:text-xl sm:tracking-[0.18em]">{store.storeName}</span>
+          <span className="truncate text-sm uppercase leading-none tracking-[0.04em] text-text sm:text-xl sm:tracking-[0.18em]">{store.storeName}</span>
         </BranchLink>
 
         <div className="flex items-center justify-end gap-2">

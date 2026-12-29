@@ -34,7 +34,7 @@ export function BranchCard({ branch, selected = false, compact = false, action }
           <li className="flex gap-2.5"><IconClock className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span>{hours}</span></li>
         )}
       </ul>
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
         {branch.whatsappUrl && (
           <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp px-4 py-2 text-sm">
             <IconWhatsApp className="h-4 w-4" /> WhatsApp

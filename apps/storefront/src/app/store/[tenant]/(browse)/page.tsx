@@ -25,11 +25,14 @@ export default async function StoreHome({ params, searchParams }: { params: Para
   const branchParam = first(sp.branch);
   const [featured, latest, catalogues, cats] = await Promise.all([
     api.products(tenant, { branch: branchParam, featured: "true", pageSize: 8, sort: "featured" }),
-    api.products(tenant, { branch: branchParam, pageSize: 8, sort: "newest" }),
+    api.products(tenant, { branch: branchParam, pageSize: 16, sort: "newest" }),
     store.hasCatalogues ? api.catalogues(tenant, branchParam).catch(() => null) : Promise.resolve(null),
     api.categories(tenant, branchParam),
   ]);
   const branch = featured.branch;
+  const featuredIds = new Set(featured.items.map((p) => p.id));
+  const newItems = latest.items.filter((p) => !featuredIds.has(p.id)).slice(0, 8);
+  const showNew = newItems.length > 0 || featured.items.length === 0;
   const t = store.tenant;
   const categories = cats.categories.filter((c) => !c.parentId && (c.productCount ?? 0) > 0);
 
@@ -76,6 +79,7 @@ export default async function StoreHome({ params, searchParams }: { params: Para
         </section>
       )}
 
+      {showNew && (
       <section className="container-jh mt-16" aria-labelledby="new-h">
         <div className="flex flex-col items-center gap-2 text-center">
           <p className="eyebrow">Just added</p>
@@ -83,13 +87,14 @@ export default async function StoreHome({ params, searchParams }: { params: Para
           <Link href={storeHref(base, "/products", branch.slug)} className="tap text-sm text-text-muted underline hover:text-theme">View all</Link>
         </div>
         <div className="mt-8">
-          {latest.items.length ? (
-            <ProductGrid items={latest.items} base={base} branch={branch.slug} stockDisplayMode={latest.stockDisplayMode} showPrices={latest.showPrices} priorityCount={0} />
+          {newItems.length ? (
+            <ProductGrid items={newItems} base={base} branch={branch.slug} stockDisplayMode={latest.stockDisplayMode} showPrices={latest.showPrices} priorityCount={0} />
           ) : (
             <p className="card p-10 text-center text-text-muted">New designs are coming soon to {branch.name}.</p>
           )}
         </div>
       </section>
+      )}
 
       {catalogues && catalogues.items.length > 0 && (
         <section className="container-jh mt-16" aria-labelledby="cat2-h">
