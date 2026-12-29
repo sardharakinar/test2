@@ -53,7 +53,7 @@
               <span class="jh-subtle">No branch staff assigned</span>
             }
           </div>
-          <div class="jh-row jh-mt">
+          <div class="jh-row jh-mt actions">
             <a mat-stroked-button [routerLink]="['/app/branches', b.id]">{{
               session.can(p.BRANCHES_MANAGE) ? 'Edit' : 'View'
             }}</a>

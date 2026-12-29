@@ -73,7 +73,7 @@
       <button mat-button class="user" [matMenuTriggerFor]="userMenu">
         <span class="avatar">{{ initials() }}</span>
         <span class="user-name">{{ session.user()?.name }}</span>
-        <mat-icon>expand_more</mat-icon>
+        <mat-icon iconPositionEnd>expand_more</mat-icon>
       </button>
       <mat-menu #userMenu="matMenu" xPosition="before">
         <div class="menu-head">

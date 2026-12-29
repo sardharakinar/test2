@@ -2,7 +2,7 @@
   <jh-page-header
     [eyebrow]="session.context()?.tenantName ?? ''"
     [title]="'Welcome, ' + firstName()"
-    subtitle="Here is what is happening across your branches."
+    [subtitle]="subtitle()"
   >
     @if (session.can(p.PRODUCTS_MANAGE)) {
       <a mat-flat-button routerLink="/app/products/new"><mat-icon>add</mat-icon> Add product</a>
@@ -52,7 +52,7 @@
           label="Low stock"
           [value]="d().lowStockCount"
           icon="warning_amber"
-          [hint]="d().pendingTransfers + ' pending transfers'"
+          [hint]="d().pendingTransfers + (d().pendingTransfers === 1 ? ' pending transfer' : ' pending transfers')"
       /></a>
     </div>
     <div class="jh-grid jh-grid-3 jh-mt">

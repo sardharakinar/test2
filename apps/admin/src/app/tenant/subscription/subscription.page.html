@@ -76,7 +76,7 @@
           </div>
           <div class="price">{{ p.priceMonthly | inr }}<span class="jh-subtle"> /month</span></div>
           <div class="jh-muted">
-            {{ p.productLimit | number }} products · {{ p.branchLimit }} branches ·
+            {{ p.productLimit | number }} products · {{ p.branchLimit }} {{ p.branchLimit === 1 ? 'branch' : 'branches' }} ·
             {{ p.staffLimit }} staff · {{ p.storageLimitMb * 1048576 | bytes }}
           </div>
           @if (p.id !== s().plan?.id) {

@@ -19,6 +19,12 @@ export class DashboardPage implements OnInit {
   p = P;
   d = signal<any>(null);
   firstName = computed(() => (this.session.user()?.name ?? '').split(' ')[0]);
+  subtitle = computed(() => {
+    const list = this.d()?.branches.stock ?? [];
+    return list.length === 1
+      ? `Here is what is happening at ${list[0].name}.`
+      : 'Here is what is happening across your branches.';
+  });
   daily = computed(() => (this.d()?.enquiries.daily ?? []).map((x: any) => x.count));
   dailyLabels = computed(() =>
     (this.d()?.enquiries.daily ?? []).map((x: any) =>

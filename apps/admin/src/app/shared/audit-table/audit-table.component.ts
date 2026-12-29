@@ -24,6 +24,7 @@ export class AuditTable {
 
   private key(k: string) {
     if (/bytes$/i.test(k)) return 'Size';
+    if (/^(file|storage)?key$/i.test(k)) return 'File';
     const w = k
       .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
       .replace(/_/g, ' ')
@@ -42,7 +43,23 @@ export class AuditTable {
     }
     if (typeof v === 'object') return `${Object.keys(v as object).length} values`;
     const s = String(v);
+    if (/key$/i.test(k) && s.includes('/')) return this.file(s);
     return /^[A-Z][A-Z_]+$/.test(s) ? this.word(s) : s;
+  }
+
+  private file(path: string) {
+    const parts = path.split('/').filter(Boolean);
+    const folder = parts[parts.length - 2] ?? '';
+    const kind = /video/i.test(folder) ? 'video' : /image|photo|thumb/i.test(folder) ? 'image' : 'file';
+    const owner = parts.includes('products')
+      ? 'Product'
+      : parts.includes('catalogues')
+        ? 'Catalogue'
+        : parts.includes('branding') || parts.includes('logo')
+          ? 'Logo'
+          : '';
+    const label = owner ? `${owner} ${kind}` : kind;
+    return label.charAt(0).toUpperCase() + label.slice(1);
   }
 
   private word(s: string) {

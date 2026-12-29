@@ -56,7 +56,7 @@ export const excelService = {
     wb.creator = 'JewelleryHub';
     const ws = wb.addWorksheet('Products', { views: [{ state: 'frozen', ySplit: 1 }] });
     ws.columns = [...FIXED.map((h) => ({ header: h, key: h, width: h === 'Description' ? 40 : 18 })), ...branches.map((b) => ({ header: `Stock: ${b.name}`, key: b.id, width: 16 }))];
-    ws.getRow(1).font = { bold: true, color: { argb: 'FF1F1D1A' } };
+    ws.getRow(1).font = { bold: true, color: { argb: 'FF161618' } };
     ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3E9D2' } };
     for (const p of products) {
       for (const v of p.variants) {

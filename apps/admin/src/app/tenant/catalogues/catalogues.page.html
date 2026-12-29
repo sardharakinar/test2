@@ -43,7 +43,7 @@
               <mat-icon>auto_stories</mat-icon>
             }
           </div>
-          <div style="padding: 16px">
+          <div class="body">
             <div class="jh-row">
               <a class="jh-strong title" (click)="open(c.id)">{{ c.title }}</a><span
                 class="jh-spacer"
@@ -55,7 +55,7 @@
               {{ c.shareCount }}×
             </div>
             <p class="jh-muted desc">{{ c.description }}</p>
-            <div class="jh-row">
+            <div class="jh-row actions">
               <button
                 mat-stroked-button
                 (click)="share(c)"

@@ -259,10 +259,10 @@ export const catalogueService = {
     doc.on('data', (b: Buffer) => chunks.push(b));
     const done = new Promise<Buffer>((resolve) => doc.on('end', () => resolve(Buffer.concat(chunks))));
 
-    const gold = '#A67C2E';
-    const ink = '#1F1D1A';
-    const muted = '#6B645A';
-    doc.rect(0, 0, doc.page.width, 120).fill('#FAF7F0');
+    const gold = '#C48C1F';
+    const ink = '#161618';
+    const muted = '#6F6F79';
+    doc.rect(0, 0, doc.page.width, 120).fill('#FAF9F8');
     doc.fillColor(gold).fontSize(10).text(tenant.name.toUpperCase(), 40, 36, { characterSpacing: 2 });
     doc.fillColor(ink).fontSize(24).text(c.title, 40, 52);
     if (c.description) doc.fillColor(muted).fontSize(10).text(c.description, 40, 84, { width: 515 });
@@ -279,7 +279,7 @@ export const catalogueService = {
         col = 0;
       }
       const x = 40 + col * (colW + 15);
-      doc.roundedRect(x, y, colW, imgH + 80, 6).lineWidth(0.5).stroke('#E8E1D3');
+      doc.roundedRect(x, y, colW, imgH + 80, 6).lineWidth(0.5).stroke('#E4E4E4');
       const img = p.media[0];
       if (img) {
         try {
@@ -287,10 +287,10 @@ export const catalogueService = {
           const jpeg = await sharp(raw).resize({ width: 480, height: 300, fit: 'cover' }).jpeg({ quality: 80 }).toBuffer();
           doc.image(jpeg, x + 1, y + 1, { width: colW - 2, height: imgH, cover: [colW - 2, imgH] } as never);
         } catch {
-          doc.rect(x + 1, y + 1, colW - 2, imgH).fill('#F3EFE6');
+          doc.rect(x + 1, y + 1, colW - 2, imgH).fill('#F5F5F6');
         }
       } else {
-        doc.rect(x + 1, y + 1, colW - 2, imgH).fill('#F3EFE6');
+        doc.rect(x + 1, y + 1, colW - 2, imgH).fill('#F5F5F6');
       }
       doc.fillColor(ink).fontSize(11).text(p.name, x + 10, y + imgH + 10, { width: colW - 20, height: 28, ellipsis: true });
       doc.fillColor(muted).fontSize(8).text(`Code: ${p.code}${p.category ? '  ·  ' + p.category.name : ''}`, x + 10, y + imgH + 40, { width: colW - 20 });
