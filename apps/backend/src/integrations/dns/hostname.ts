@@ -22,15 +22,15 @@ export function normalizeHostname(input: string): NormalizedHost {
   let h = input.trim().toLowerCase();
   h = h.replace(/^[a-z][a-z0-9+.-]*:\/\//, '');
   h = h.split(/[/?#]/)[0] ?? '';
-  if (h.includes('@')) throw new HostnameError('Enter only the domain name, for example surana.com');
+  if (h.includes('@')) throw new HostnameError('Enter only the domain name, for example goldjewelry.com');
   h = h.replace(/:\d+$/, '').replace(/\.+$/, '');
   if (!h) throw new HostnameError('Enter a domain name');
-  if (net.isIP(h)) throw new HostnameError('IP addresses cannot be used. Enter a domain name such as surana.com');
+  if (net.isIP(h)) throw new HostnameError('IP addresses cannot be used. Enter a domain name such as goldjewelry.com');
   const ascii = domainToASCII(h);
   if (!ascii) throw new HostnameError('This domain name contains invalid characters');
   if (ascii.length > 253) throw new HostnameError('Domain name is too long');
   const labels = ascii.split('.');
-  if (labels.length < 2) throw new HostnameError('Enter a full domain name including the extension, for example surana.com');
+  if (labels.length < 2) throw new HostnameError('Enter a full domain name including the extension, for example goldjewelry.com');
   if (!labels.every((l) => LABEL.test(l))) throw new HostnameError('Domain name format is invalid');
   const tld = labels[labels.length - 1]!;
   if (!/^(xn--[a-z0-9-]+|[a-z]{2,63})$/.test(tld)) throw new HostnameError('Domain extension is invalid');

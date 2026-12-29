@@ -43,7 +43,7 @@ describe('domain management', () => {
   it('rejects invalid domains', async () => {
     const owner = await login('owner@surana.demo');
     const t = await tenant('surana');
-    for (const bad of ['not a domain', 'localhost', '192.168.1.1', 'bad_host.com', '-x.com', 'surana', 'user@surana.com']) {
+    for (const bad of ['not a domain', 'localhost', '192.168.1.1', 'bad_host.com', '-x.com', 'surana', 'user@goldjewelry.com']) {
       const res = await owner.post(`/api/admin/tenants/${t.id}/domains`).send({ hostname: bad });
       expect(res.status, bad).toBe(400);
     }
@@ -57,11 +57,11 @@ describe('domain management', () => {
     const res = await abc.post(`/api/admin/tenants/${abcT.id}/domains`).send({ hostname: 'surana.demo.local' });
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe('DOMAIN_TAKEN');
-    expect(JSON.stringify(res.body)).not.toContain('Surana');
+    expect(JSON.stringify(res.body)).not.toContain('Gold Jewelry');
     const sa = await login('superadmin@jewelryhub.demo');
     const saRes = await sa.post(`/api/admin/tenants/${abcT.id}/domains`).send({ hostname: 'surana.demo.local' });
     expect(saRes.status).toBe(409);
-    expect(saRes.body.error.message).toContain('Surana Jewellery');
+    expect(saRes.body.error.message).toContain('Gold Jewelry');
   });
 
   it('blocks cross-tenant domain management', async () => {

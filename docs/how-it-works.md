@@ -10,7 +10,7 @@ JewelleryHub gives your jewellery business its **own website**, one place to man
 Sets up your business:
 1. Creates your account with your business name and the owner's login.
 2. Activates your plan: Starter, Professional or Premium.
-3. Helps connect your own website address, for example surana.com.
+3. Helps connect your own website address, for example goldjewelry.com.
 4. Handles plan upgrades and payments.
 
 ### Business owner
@@ -35,7 +35,7 @@ The owner decides exactly what each staff member is allowed to do.
 
 ### Retailer (your customer)
 Shops your collection, with no sign-up needed:
-1. **Opens your website**, for example surana.com.
+1. **Opens your website**, for example goldjewelry.com.
 2. **Chooses a branch**, usually the nearest showroom.
 3. **Browses designs** and sees the real stock and price at that branch.
 4. **Adds to the enquiry list**, choosing size and quantity.

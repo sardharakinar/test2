@@ -41,7 +41,7 @@ To reset the demo data, stop the API and run `npm run db:setup`. This applies mi
 | 3 | Pricing page | Starter ₹1,999, Professional ₹2,999, Premium ₹4,999 (loaded from database) |
 | 4 | Book a Demo → fill form → submit | Success message; lead appears in Admin → Super Admin → Demo requests |
 | 5 | Contact form → submit | Success message; lead appears in Demo requests |
-| 6 | Demo Store page | Links to Surana and ABC, marked as fictional demo |
+| 6 | Demo Store page | Links to Gold Jewelry and ABC, marked as fictional demo |
 | 7 | Mobile size (browser dev tools, 390px) | Layout fits, menu works |
 
 - [ ] A1 all passed
@@ -52,7 +52,7 @@ To reset the demo data, stop the API and run `npm run db:setup`. This applies mi
 
 | # | Action | Expected |
 |---|---|---|
-| 1 | Open store | Surana logo + name, branch dropdown shows **Surat Branch** (primary) |
+| 1 | Open store | Gold Jewelry logo + name, branch dropdown shows **Surat Branch** (primary) |
 | 2 | Search "RING001" with branch Surat | Diamond Ring, **50 in stock**, ₹45,000 |
 | 3 | Switch branch to **Mumbai** | **25 in stock**, price **₹46,800** (branch price) |
 | 4 | Switch to **Ahmedabad** | **10 in stock**; open product → Size 8 shows **Out of stock** |
@@ -81,7 +81,7 @@ To reset the demo data, stop the API and run `npm run db:setup`. This applies mi
 | 2 | Add another product | Cart has 2 items |
 | 3 | Open Enquiry page → change qty, remove one | Updates correctly |
 | 4 | Enter name / phone (optional) → Send via WhatsApp | WhatsApp opens to **+91 90000 00012** (Mumbai) |
-| 5 | Check message text | "Hello Surana Jewellery", "Branch: Mumbai Branch", product name, code, "Variant: Size 8", quantity, price ₹46,800 |
+| 5 | Check message text | "Hello Gold Jewelry", "Branch: Mumbai Branch", product name, code, "Variant: Size 8", quantity, price ₹46,800 |
 | 6 | Repeat with Rajkot | WhatsApp number becomes Rajkot (…014) |
 | 7 | Admin (owner) → Enquiries | New enquiries are listed with the correct branch |
 
@@ -92,7 +92,7 @@ To reset the demo data, stop the API and run `npm run db:setup`. This applies mi
 ### A4. Second wholesaler isolation — http://localhost:3000/store/abc-jewellers
 
 - [ ] Shows only ABC Jewellers products (codes start with `ABC-`), branches Jaipur + Delhi
-- [ ] No Surana product, logo or contact appears anywhere
+- [ ] No Gold Jewelry product, logo or contact appears anywhere
 - [ ] Stock shows status only ("In stock" / "Limited stock") – not numbers (ABC setting)
 
 ---
@@ -105,7 +105,7 @@ Add this line to `C:\Windows\System32\drivers\etc\hosts` (open Notepad as Admini
 127.0.0.1 surana.demo.local abc.demo.local
 ```
 
-- [ ] http://surana.demo.local:3000 → Surana store, links like `/products` (no `/store/surana`)
+- [ ] http://surana.demo.local:3000 → Gold Jewelry store, links like `/products` (no `/store/surana`)
 - [ ] http://abc.demo.local:3000 → ABC store only
 - [ ] Admin → Domains shows these as **"Local demo — not publicly verified"**
 
@@ -192,7 +192,7 @@ Add this line to `C:\Windows\System32\drivers\etc\hosts` (open Notepad as Admini
 - [ ] Sees all branches; no Staff / Domains menu
 
 **ABC owner** (`owner@abc.demo`)
-- [ ] Sees only ABC data; no Surana products, branches or enquiries
+- [ ] Sees only ABC data; no Gold Jewelry products, branches or enquiries
 
 ---
 
@@ -213,7 +213,7 @@ Sign in at `/super-admin/<SUPER_ADMIN_LOGIN_KEY>`. On the normal `/login` page, 
 | Plans → edit Professional price / limits / features | Saved; Pricing page on website updates |
 | Record payment | Appears in payment history |
 | Domains | All wholesalers' domains; Suspend `abc.demo.local` → ABC domain shows suspended page; Restore |
-| Add `surana.demo.local` to ABC | Blocked "Duplicate domain… registered to Surana Jewellery" |
+| Add `surana.demo.local` to ABC | Blocked "Duplicate domain… registered to Gold Jewelry" |
 | Open wholesaler admin (support mode) | Banner shown; can view that wholesaler's admin |
 | Demo requests | Leads from website forms; change status |
 

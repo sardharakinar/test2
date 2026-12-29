@@ -122,7 +122,7 @@ npm run db:setup
 This creates all tables and loads the demo data:
 - plans
 - the Super Admin
-- **Surana Jewellery** (4 branches, 22 products)
+- **Gold Jewelry** (4 branches, 22 products)
 - **ABC Jewellers**
 
 It ends without errors in about a minute.
@@ -149,7 +149,7 @@ Tip: in VS Code, the **split terminal** button lets you see all 5 side by side.
 
 1. http://localhost:4000/api/health should show an "ok" response.
 2. http://localhost:3001 should open the JewelleryHub sales website (features, pricing, demo, book a demo).
-3. http://localhost:3000 should open the **Surana demo store** (customers only see jewellery here). http://localhost:3000/store/abc-jewellers opens the second demo store. Change the branch at the top and check that stock and prices change.
+3. http://localhost:3000 should open the **Gold Jewelry demo store** (customers only see jewellery here). http://localhost:3000/store/abc-jewellers opens the second demo store. Change the branch at the top and check that stock and prices change.
 4. http://localhost:4300 should open the **admin login**.
 
 ### Demo logins (admin at http://localhost:4300)
@@ -161,7 +161,7 @@ The normal sign-in page (http://localhost:4300) is for wholesalers and their sta
 | Email | Role | What they see |
 |---|---|---|
 | `superadmin@jewelryhub.demo` | Super Admin (secret link only) | All wholesalers, plans, payments, domains |
-| `owner@surana.demo` | Owner | All of Surana: 4 branches, staff, domains |
+| `owner@surana.demo` | Owner | All of Gold Jewelry: 4 branches, staff, domains |
 | `admin@surana.demo` | Central Admin | All branches |
 | `surat.manager@surana.demo` | Branch Manager | Only Surat |
 | `mumbai.manager@surana.demo` | Branch Manager | Only Mumbai |

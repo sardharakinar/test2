@@ -65,7 +65,7 @@ Short version for ads and bios: **"Your brand. Your website. Every branch on Wha
 
 **Have:**
 - A working product
-- The Surana demo store (4 branches, 22 products)
+- The Gold Jewelry demo store (4 branches, 22 products)
 - Real screenshots in `marketing/screenshots/`
 - User guides (`docs/JewelleryHub-Guides.pdf`)
 
@@ -102,7 +102,7 @@ Prices exclude GST. Say "+ GST" on every price you publish.
 
 ```
 See us (visit / WhatsApp / Instagram / trade show)
-   → 30-minute demo on their phone (Surana demo store + admin)
+   → 30-minute demo on their phone (Gold Jewelry demo store + admin)
    → Free trial with THEIR logo and 20 products (we set it up)
    → Follow-up call on day 3 and day 10
    → Pay: Starter / Professional / Premium
@@ -243,5 +243,5 @@ Hosting costs are covered in `docs/deployment.md`.
 - [ ] Prices: add "+ GST", and make sure they match the plans in the Super Admin panel.
 - [ ] The demo store must be online at a public link (see `docs/deployment.md`).
 - [ ] No fake reviews, numbers or customer logos.
-- [ ] Surana Jewellery is a **fictional demo business**. Always call it "demo store".
+- [ ] Gold Jewelry is a **fictional demo business**. Always call it "demo store".
 - [ ] Check your employment contract if you work for another jewellery-software company.

@@ -24,7 +24,7 @@ lanes=[
    ("Add branches","Address, phone, WhatsApp and opening hours for each"),
    ("Categories & fields","Rings, Bangles… and your fields: metal, purity, weight"),
    ("Add your team","Managers and staff, each linked to a branch"),
-   ("Your website","Add your own address, e.g. surana.com")]),
+   ("Your website","Add your own address, e.g. goldjewelry.com")]),
  ("Add your products","Your central catalogue",[
    ("New product","Code, name, price and your product fields"),
    ("Photos and video","Upload pictures; the first one is the cover"),

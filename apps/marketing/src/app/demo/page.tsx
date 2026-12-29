@@ -5,7 +5,7 @@ import { STORE_URL } from "@/lib/config";
 export const metadata: Metadata = { title: "Demo store", alternates: { canonical: "/demo" } };
 
 const DEMOS = [
-  { slug: "surana", name: "Surana Jewellery", body: "Four branches — Surat, Mumbai, Ahmedabad and Rajkot — with different stock and some branch prices. Switch branches in the header to see stock, prices and WhatsApp numbers change.", tag: "Premium plan · 4 branches" },
+  { slug: "surana", name: "Gold Jewelry", body: "Four branches — Surat, Mumbai, Ahmedabad and Rajkot — with different stock and some branch prices. Switch branches in the header to see stock, prices and WhatsApp numbers change.", tag: "Premium plan · 4 branches" },
   { slug: "abc-jewellers", name: "ABC Jewellers", body: "A second business on the same platform with its own products and branches, showing that each wholesaler's data is completely separate.", tag: "Professional plan · 2 branches" },
 ];
 

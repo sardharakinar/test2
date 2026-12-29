@@ -88,7 +88,7 @@ describe('branch-aware storefront', () => {
         .send({ branch: b, items: [{ productId: ring.id, variantId: size8.id, quantity: 2 }], customerName: 'Test Retailer' });
       expect(res.status).toBe(201);
       expect(res.body.whatsappUrl.startsWith(`https://wa.me/${digits}?text=`)).toBe(true);
-      expect(res.body.text).toContain('Hello Surana Jewellery');
+      expect(res.body.text).toContain('Hello Gold Jewelry');
       expect(res.body.text).toContain(`Branch: ${b === 'surat' ? 'Surat' : 'Mumbai'} Branch`);
       expect(res.body.text).toContain('Code: RING001');
       expect(res.body.text).toContain('Variant: Size 8');

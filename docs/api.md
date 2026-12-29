@@ -62,7 +62,7 @@ Example enquiry:
 ```http
 POST /api/public/store/surana/enquiries
 { "branch": "mumbai", "items": [{ "productId": "…", "variantId": "…", "quantity": 2 }], "customerName": "…", "customerPhone": "+91…" }
-→ 201 { "reference": "ENQ-…", "whatsappNumber": "+91 90000 00012", "whatsappUrl": "https://wa.me/919000000012?text=…", "text": "Hello Surana Jewellery, …" }
+→ 201 { "reference": "ENQ-…", "whatsappNumber": "+91 90000 00012", "whatsappUrl": "https://wa.me/919000000012?text=…", "text": "Hello Gold Jewelry, …" }
 ```
 
 Prices are recomputed on the server for the selected branch. Products hidden at that branch are rejected.

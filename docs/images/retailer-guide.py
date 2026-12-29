@@ -20,7 +20,7 @@ a('<text x="60" y="134" font-size="15" fill="#D9B25A">No login, no payment onlin
 
 lanes=[
  ("Choose your branch","Nearest showroom first",[
-   ("Open the website","For example surana.com — no sign-up needed"),
+   ("Open the website","For example goldjewelry.com — no sign-up needed"),
    ("Choose a branch","Use “Your branch” at the top of the page"),
    ("Branch details","Address, phone, WhatsApp and opening hours"),
    ("Switch any time","Prices and stock change to that branch"),

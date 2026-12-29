@@ -13,7 +13,7 @@ You are the owner of the JewelleryHub platform. Sign in at your **private Super 
    - the first branch
    - the plan, with an optional trial period in days
 3. **Send the login.** Share the owner's email and password with them. They can change the password after signing in.
-4. **Connect the website.** The owner adds their address (for example surana.com) under Domains. You can also add it for them. Check that it reaches **Active**.
+4. **Connect the website.** The owner adds their address (for example goldjewelry.com) under Domains. You can also add it for them. Check that it reaches **Active**.
 5. **Live.** Their branded website is ready for customers.
 
 ## 2. Plans and money

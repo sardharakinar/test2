@@ -40,11 +40,11 @@ HTTP-only cookies set by `POST /api/auth/login`. The interceptor sends `X-Tenant
 | Email | Role |
 |---|---|
 | superadmin@jewelryhub.demo | Super Admin |
-| owner@surana.demo | Surana — Owner |
-| admin@surana.demo | Surana — Central Admin |
-| surat.manager@surana.demo | Surana — Branch Manager (Surat) |
-| mumbai.manager@surana.demo | Surana — Branch Manager (Mumbai) |
-| staff.ahmedabad@surana.demo | Surana — Branch Staff (Ahmedabad) |
+| owner@surana.demo | Gold Jewelry — Owner |
+| admin@surana.demo | Gold Jewelry — Central Admin |
+| surat.manager@surana.demo | Gold Jewelry — Branch Manager (Surat) |
+| mumbai.manager@surana.demo | Gold Jewelry — Branch Manager (Mumbai) |
+| staff.ahmedabad@surana.demo | Gold Jewelry — Branch Staff (Ahmedabad) |
 | owner@abc.demo | ABC Jewellers — Owner |
 
 ## Build & deploy (Vercel)

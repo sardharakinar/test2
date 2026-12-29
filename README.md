@@ -37,14 +37,14 @@ Generate a secret with: `node -e "console.log(require('crypto').randomBytes(48).
 
 ## Demo
 
-Surana Jewellery and ABC Jewellers are **fictional demo businesses**. Product images are generated illustrations marked "Demo illustration", and phone numbers are placeholders.
+Gold Jewelry and ABC Jewellers are **fictional demo businesses**. Product images are generated illustrations marked "Demo illustration", and phone numbers are placeholders.
 
 All accounts use the password **`Demo@12345`**.
 
 | Login (admin at :4300) | Role | Sees |
 |---|---|---|
 | superadmin@jewelryhub.demo | Super Admin, **only at** `/super-admin/<SUPER_ADMIN_LOGIN_KEY>` | All wholesalers, plans, payments, domains |
-| owner@surana.demo | Owner | All of Surana: 4 branches, staff, domains |
+| owner@surana.demo | Owner | All of Gold Jewelry: 4 branches, staff, domains |
 | admin@surana.demo | Central Admin | All branches, no staff or domain management |
 | surat.manager@surana.demo / mumbai.manager@… / rajkot.manager@… | Branch Manager | Only their branch |
 | staff.ahmedabad@surana.demo | Branch Staff | Ahmedabad, read access plus "manage enquiries" |
@@ -53,7 +53,7 @@ All accounts use the password **`Demo@12345`**.
 Storefront walk-through:
 
 - http://localhost:3001: the JewelleryHub sales site (features, pricing, demo, book a demo).
-- http://localhost:3000: the customer store. It opens the Surana demo store (`DEFAULT_STORE_SLUG`).
+- http://localhost:3000: the customer store. It opens the Gold Jewelry demo store (`DEFAULT_STORE_SLUG`).
 - http://localhost:3000/store/surana: switch the branch in the header. The Diamond Ring shows **Surat 50 · Mumbai 25 · Ahmedabad 10 · Rajkot 15** in stock, Mumbai shows its own price (₹46,800), and Ahmedabad size 8 is out of stock.
 - Add items to the enquiry list and send it. WhatsApp opens to **the selected branch's** number with the branch, codes, variants and quantities filled in.
 - http://localhost:3000/store/abc-jewellers: a separate tenant with separate data.

@@ -5,7 +5,7 @@
 ```
                     ┌────────────────────────────┐
  jewelryhub.com  ──▶│                            │
- surana.com      ──▶│  apps/storefront (Next.js) │──┐
+ goldjewelry.com ──▶│  apps/storefront (Next.js) │──┐
  abcjewellers.com──▶│  marketing + all stores    │  │  REST (public)
                     └────────────────────────────┘  │
                                                     ▼

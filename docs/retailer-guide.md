@@ -6,7 +6,7 @@ For retailers buying from a jeweller on JewelleryHub. You don't need an account,
 
 ## 1. Choose your branch
 
-1. **Open the website**, for example surana.com.
+1. **Open the website**, for example goldjewelry.com.
 2. **Choose a branch** from **"Your branch"** at the top of the page. On mobile it's the bar just below the logo.
 3. **Branch details**: the address, phone, WhatsApp number and opening hours are shown for the branch you picked.
 4. **Switch any time.** Prices and stock change to the new branch, and the page you're on stays open.
@@ -36,7 +36,7 @@ For retailers buying from a jeweller on JewelleryHub. You don't need an account,
 4. **Send on WhatsApp**: WhatsApp opens a chat with **your selected branch**, with the message already written:
 
    ```
-   Hello Surana Jewellery,
+   Hello Gold Jewelry,
    I am interested in the following products.
    Branch: Mumbai Branch
    Product: Diamond Ring

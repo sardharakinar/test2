@@ -11,7 +11,7 @@ Sign in at the admin panel and enter the email and password JewelleryHub gave yo
 3. **Add categories** (menu: Categories): for example Rings, Necklaces, Earrings, Bangles.
 4. **Set your product fields** (menu: Product fields): choose the details your team fills for every product. Material, Purity and Gross weight are ready to use. Add your own, such as Net weight, Stone or Hallmark. See section 2 for how they work.
 5. **Add your team** (menu: Staff): create logins for managers and staff and link each one to their branch. They only see that branch.
-6. **Your website** (menu: Domains): add your own address, for example surana.com, and follow the steps on screen.
+6. **Your website** (menu: Domains): add your own address, for example goldjewelry.com, and follow the steps on screen.
 
 ## 2. Add your products
 

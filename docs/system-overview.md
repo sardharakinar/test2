@@ -6,14 +6,14 @@
 
 | Person | Opens | Login |
 |---|---|---|
-| **Retailer / customer** | The wholesaler's website (e.g. surana.com) | Not needed |
+| **Retailer / customer** | The wholesaler's website (e.g. goldjewelry.com) | Not needed |
 | **Wholesaler team** (Owner, Central Admin, Branch Manager, Staff) | Admin panel, Wholesaler area | Yes. Each role sees different screens, and branch roles see only their branch. |
 | **Super Admin** (you, the JewelleryHub owner) | Admin panel, Super Admin area | Yes |
 
 ## The two apps
 
 - **Websites (Next.js)**: one app serves the JewelleryHub marketing site and every wholesaler's store.
-  - The **domain** decides which wholesaler is shown: surana.com shows Surana, abcjewellers.com shows ABC.
+  - The **domain** decides which wholesaler is shown: goldjewelry.com shows Gold Jewelry, abcjewellers.com shows ABC.
   - The **branch dropdown** decides which branch's stock, prices and WhatsApp number are shown.
 - **Admin panel (Angular)**: one app at admin.jewelryhub.com. After login it shows the Wholesaler area or the Super Admin area, depending on who signs in.
 
@@ -40,10 +40,10 @@ If any check fails, the action is refused with a clear message.
 
 ## A day in the system
 
-1. **Super Admin** creates "Surana Jewellery", its owner login and its plan.
+1. **Super Admin** creates "Gold Jewelry", its owner login and its plan.
 2. The **Owner** adds branches (Surat, Mumbai, Ahmedabad, Rajkot), products, stock per branch and branch prices.
-3. The owner adds **surana.com**, verifies it with a DNS record, and it goes live with HTTPS.
-4. A **retailer** opens surana.com, selects **Mumbai**, sees Mumbai's stock and price, and adds items to the enquiry list.
+3. The owner adds **goldjewelry.com**, verifies it with a DNS record, and it goes live with HTTPS.
+4. A **retailer** opens goldjewelry.com, selects **Mumbai**, sees Mumbai's stock and price, and adds items to the enquiry list.
 5. **Send on WhatsApp** opens a chat with the **Mumbai branch number**. The enquiry also appears in the admin for the Mumbai manager and the owner.
 
 ## Related documents

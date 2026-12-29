@@ -17,7 +17,7 @@ PART 0 - BEFORE YOU RECORD (checklist)
 =====================================================================
 
 [ ] Start the project: database, backend, storefront (port 3000), admin (port 4300).
-[ ] Use ONLY demo accounts and the Surana demo store. No real customer data.
+[ ] Use ONLY demo accounts and the Gold Jewelry demo store. No real customer data.
 [ ] NEVER record the Super Admin link. It has your secret key in it.
 [ ] Demo login: owner@surana.demo / Demo@12345
 [ ] Make one branch manager login ready (from Staff) to show the branch view.

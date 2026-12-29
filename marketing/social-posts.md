@@ -2,7 +2,7 @@
 
 Ready-to-use posts for Instagram, LinkedIn and WhatsApp. Replace these placeholders before posting:
 
-- `[DEMO LINK]`: public link to the Surana demo store
+- `[DEMO LINK]`: public link to the Gold Jewelry demo store
 - `[WEBSITE]`: your JewelleryHub marketing website
 - `[PHONE]`: your WhatsApp number
 - `[NAME]`: your name
@@ -10,7 +10,7 @@ Ready-to-use posts for Instagram, LinkedIn and WhatsApp. Replace these placehold
 Images refer to files in `screenshots/`.
 
 **Rules for every post:**
-- Always call Surana "demo store".
+- Always call Gold Jewelry "demo store".
 - Prices are **+ GST**.
 - No fake reviews or numbers.
 
@@ -241,13 +241,13 @@ Just forward this: [WEBSITE]
   They instantly see THAT branch's stock, price, address and WhatsApp.
 
   No more "which branch has it?" calls.
-  (Demo store shown: Surana Jewellery — a fictional demo business.)
+  (Demo store shown: Gold Jewelry — a fictional demo business.)
   ```
 
 **P4. WhatsApp enquiry**
 - **Image:** `mobile-enquiry.png`, next to the pre-filled WhatsApp message as text:
   ```
-  Hello Surana Jewellery,
+  Hello Gold Jewelry,
   Branch: Mumbai Branch
   Product: Diamond Ring · Code: RING001
   Variant: Size 8 · Quantity: 2

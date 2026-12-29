@@ -145,7 +145,7 @@ async function jpeg(name, width) {
   doc.font('display').fontSize(40).fillColor(C.ivory).text('Every branch on WhatsApp.', M, doc.y - 4, { width: 430 });
   para('Show every design online with its code, size and price. Let retailers choose your branch, see that branch\'s stock, and send a ready-made enquiry to that branch\'s WhatsApp.', M, doc.y + 16, 380, 12, C.onDark);
   browser(img.product, M, 470, CW, CW * 0.625 * 0.83);
-  doc.font('body').fontSize(8.5).fillColor(C.onDarkMuted).text('Screenshot from the demo store (Surana Jewellery is a fictional demo business).', M, H - 52, { width: CW });
+  doc.font('body').fontSize(8.5).fillColor(C.onDarkMuted).text('Screenshot from the demo store (Gold Jewelry is a fictional demo business).', M, H - 52, { width: CW });
   footer(1, true);
 
   page();
@@ -206,7 +206,7 @@ async function jpeg(name, width) {
   const msgY = y + 4;
   doc.roundedRect(sx, msgY, sw, Math.min(140, 638 - msgY), 10).fill('#E5F2EC');
   doc.font('semi').fontSize(8.5).fillColor(C.green).text('AUTO-WRITTEN WHATSAPP MESSAGE', sx + 14, msgY + 14, { characterSpacing: 1, width: sw - 28, lineBreak: false });
-  doc.font('body').fontSize(9).fillColor(C.ink).text('Hello Surana Jewellery,\nI am interested in the following products.\nBranch: Mumbai Branch\nProduct: Diamond Ring\nCode: RING001 · Variant: Size 8\nQuantity: 2\nPlease share availability and further details.', sx + 14, msgY + 32, { width: sw - 28, lineGap: 1.5 });
+  doc.font('body').fontSize(9).fillColor(C.ink).text('Hello Gold Jewelry,\nI am interested in the following products.\nBranch: Mumbai Branch\nProduct: Diamond Ring\nCode: RING001 · Variant: Size 8\nQuantity: 2\nPlease share availability and further details.', sx + 14, msgY + 32, { width: sw - 28, lineGap: 1.5 });
   const pw = 118;
   phone(img.mProduct, M + 254, 170, pw);
   phone(img.mEnquiry, M + 254 + pw + 10, 230, pw);

@@ -23,7 +23,7 @@ lanes=[
  ("JewelleryHub team","Sets up your business","#161618","#FAF9F8","#D9B25A",[
    ("Create your account","Business name and owner login"),
    ("Choose a plan","Starter, Professional or Premium"),
-   ("Connect website","Your own address, e.g. surana.com"),
+   ("Connect website","Your own address, e.g. goldjewelry.com"),
    ("Ongoing support","Plan upgrades and payments")]),
  ("Business owner","Runs the whole business","#FFFFFF","#161618","#C48C1F",[
    ("Sign in","From any computer or phone"),

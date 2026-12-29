@@ -365,7 +365,7 @@ async function main() {
     update: {},
   });
 
-  console.log('Seeding Surana Jewellery…');
+  console.log('Seeding Gold Jewelry…');
   const ring = (code: string, name: string, metal: ArtOptions['metal'], gem: ArtOptions['gem'], price: number, stock: ProductDef['stock'], extra: Partial<ProductDef> = {}): ProductDef => ({
     code,
     name,
@@ -385,16 +385,16 @@ async function main() {
 
   const surana = await seedTenant({
     slug: 'surana',
-    name: 'Surana Jewellery',
+    name: 'Gold Jewelry',
     tagline: 'Wholesale gold & diamond jewellery for retailers across India',
     description:
-      'Surana Jewellery (demo) supplies hallmarked gold, diamond and bridal jewellery to retailers from four branches in Gujarat and Maharashtra. This is a fictional demo business created to showcase JewelleryHub.',
+      'Gold Jewelry (demo) supplies hallmarked gold, diamond and bridal jewellery to retailers from four branches in Gujarat and Maharashtra. This is a fictional demo business created to showcase JewelleryHub.',
     city: 'Surat',
     state: 'Gujarat',
     whatsapp: '+91 90000 00001',
     phone: '+91 90000 00001',
     email: 'hello@surana.demo',
-    initials: 'SJ',
+    initials: 'GJ',
     planId: plans.premium!,
     stockDisplayMode: 'EXACT',
     branches: [
@@ -500,7 +500,7 @@ async function main() {
       },
     ],
     users: [
-      { email: 'owner@surana.demo', name: 'Rakesh Surana (demo)', role: 'OWNER' },
+      { email: 'owner@surana.demo', name: 'Rakesh Shah (demo)', role: 'OWNER' },
       { email: 'admin@surana.demo', name: 'Central Admin (demo)', role: 'CENTRAL_ADMIN' },
       { email: 'surat.manager@surana.demo', name: 'Surat Manager (demo)', role: 'BRANCH_MANAGER', branches: ['surat'] },
       { email: 'mumbai.manager@surana.demo', name: 'Mumbai Manager (demo)', role: 'BRANCH_MANAGER', branches: ['mumbai'] },
@@ -551,7 +551,7 @@ async function main() {
       },
     });
 
-    const cover1 = coverArt('Bridal Collection', 'Surana Jewellery · 2026');
+    const cover1 = coverArt('Bridal Collection', 'Gold Jewelry · 2026');
     const cat1 = await prisma.catalogue.create({
       data: {
         tenantId: tenant.id,
