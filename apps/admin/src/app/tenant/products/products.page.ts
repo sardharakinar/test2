@@ -156,6 +156,8 @@ export class ProductsPage implements OnInit {
         archive: 'deactivated. They are hidden from the website',
         activate: 'activated and published on the website',
         delete: 'deleted',
+        feature: 'marked as featured on the website',
+        unfeature: 'removed from featured',
       };
       this.notify.success(
         `${r.updated} product${r.updated === 1 ? '' : 's'} ${done[action] ?? 'updated'}`,

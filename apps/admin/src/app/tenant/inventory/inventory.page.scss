@@ -25,3 +25,13 @@
   font-size: 18px;
   vertical-align: middle;
 }
+.deleted-tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--jh-font-body, inherit);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--jh-color-error);
+  background: var(--jh-color-error-soft, #fdecec);
+}

@@ -136,6 +136,11 @@ h4 {
 }
 .mat-mdc-tab-group {
   --mat-tab-active-indicator-color: var(--jh-color-accent);
+  --mat-tab-active-label-text-color: var(--jh-color-accent);
+  --mat-tab-active-focus-label-text-color: var(--jh-color-accent);
+  --mat-tab-active-hover-label-text-color: var(--jh-color-accent);
+  --mat-tab-active-focus-indicator-color: var(--jh-color-accent);
+  --mat-tab-active-hover-indicator-color: var(--jh-color-accent);
 }
 .mdc-button {
   letter-spacing: 0.01em !important;
@@ -553,6 +558,15 @@ table.jh-table tr:last-child td {
   padding: 8px 0 10px;
   background: var(--jh-color-background);
   box-shadow: 0 -8px 0 var(--jh-color-background);
+}
+.mat-mdc-tab-body-content > .jh-filters:first-child {
+  margin-top: 16px;
+}
+.mat-mdc-tab-group .mat-mdc-tab-header {
+  border-bottom: 1px solid var(--jh-color-border);
+}
+.mat-mdc-tab-group .mdc-tab--active .mdc-tab__text-label {
+  font-weight: 600;
 }
 .mat-mdc-tab-group .mat-mdc-tab-body-wrapper,
 .mat-mdc-tab-group .mat-mdc-tab-body.mat-mdc-tab-body-active,

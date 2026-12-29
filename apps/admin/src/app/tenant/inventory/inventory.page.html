@@ -233,7 +233,12 @@
                   <td>{{ h.branch.name }}</td>
                   <td>
                     {{ h.product.name }}
-                    <div class="jh-subtle jh-mono">{{ h.variant.sku }}</div>
+                    <div class="jh-subtle jh-mono">
+                      {{ cleanSku(h.variant.sku) }}
+                      @if (isDeletedSku(h.variant.sku)) {
+                        <span class="deleted-tag">Deleted</span>
+                      }
+                    </div>
                   </td>
                   <td>
                     <jh-chip
@@ -251,7 +256,7 @@
                   <td class="jh-right">{{ h.quantityAfter }}</td>
                   <td class="jh-muted jh-wrap">
                     {{ h.reason ?? '' }}
-                    @if (h.transfer) {
+                    @if (h.transfer && !(h.reason ?? '').includes(h.transfer.reference)) {
                       <span class="jh-mono">{{ h.transfer.reference }}</span>
                     }
                   </td>

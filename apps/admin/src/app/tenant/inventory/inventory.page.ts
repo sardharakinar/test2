@@ -266,6 +266,14 @@ export class InventoryPage implements OnInit {
     this.loadTransfers(this.transfers()?.page ?? 1);
   }
 
+  cleanSku(sku: string) {
+    return (sku ?? '').replace(/~DEL-[A-Z0-9]+$/i, '');
+  }
+
+  isDeletedSku(sku: string) {
+    return /~DEL-[A-Z0-9]+$/i.test(sku ?? '');
+  }
+
   matrixValue(row: any, branchId: string) {
     return row.byBranch[branchId] ?? 0;
   }
