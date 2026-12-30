@@ -467,7 +467,15 @@ h4 {
 }
 
 .jh-table-wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: calc(100vh - 160px);
+}
+.jh-table-wrap > table.jh-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--jh-table-border);
 }
 @media (max-width: 720px) {
   .jh-table-wrap > table.jh-table {
