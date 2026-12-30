@@ -221,13 +221,22 @@ This deletes every change you made in the local admin. It only affects your comp
 
 ### After pulling new code from GitHub
 
+Do this every time you pull, on every computer (office and home). Start the database first (Terminal 1, `npm run db:start`), then in another terminal:
+
 ```bash
 git pull
 npm run install:all
 npm --prefix apps/backend run db:deploy
 ```
 
-The last command applies any new database changes. Then start as usual (Part B).
+- `install:all` installs new packages and refreshes the database code, so the backend knows about new tables.
+- `db:deploy` adds any new database tables and columns. Your existing data stays.
+
+Then **stop and restart** the API, store, admin and marketing terminals (Ctrl + C, then the command again) and refresh the browser. A terminal left running from before the pull still runs the old code.
+
+If a new page shows an error after pulling (for example **Product fields**), one of these steps was skipped. Run all three commands again and restart the API.
+
+Pulling does not change data already in your database. For example, the demo store renamed to "Gold Jewelry" still shows its old name on a computer that was set up earlier. Change it in admin → **Settings**, or reset the demo data (Part D).
 
 ### Rebuild the guide PDF and the marketing material
 
@@ -251,6 +260,8 @@ The last command applies any new database changes. Then start as usual (Part B).
 | Login says "too many failed attempts" | The account is locked for 15 minutes after repeated wrong passwords. Restarting doesn't unlock it, because the lock is saved in the database. Wait 15 minutes, log in with another demo account, or reset the demo data (Part D). |
 | Super Admin gets "Incorrect email or password" | Use the secret link `/super-admin/<key>`, not the normal page. Check the key matches `SUPER_ADMIN_LOGIN_KEY` in `apps\backend\.env`, and restart Terminal 2 after changing it. |
 | Product images are missing | Run Step 8 again, or reset the demo data (Part D). |
+| A page shows an error after `git pull` (e.g. Product fields), and the API terminal says a table "does not exist" | The new database changes aren't applied. Run `npm run install:all`, then `npm --prefix apps/backend run db:deploy`, then restart Terminal 2 (API). See "After pulling new code from GitHub". |
+| http://localhost:3000 opens the marketing page instead of the store | `apps\storefront\.env.local` is missing or has no `DEFAULT_STORE_SLUG`. Run `git pull`, then `copy apps\storefront\.env.example apps\storefront\.env.local` (or add the line `DEFAULT_STORE_SLUG=surana` to the file), and restart the store terminal. |
 | Changes in `.env` don't apply | Stop and restart the affected terminal (Ctrl + C, then the command again). |
 | `npm run install:all` fails halfway | Run it again. Check your internet connection; some packages are large. |
 | Admin login works but every page is empty | Open the admin at http://localhost:4300 exactly, not `127.0.0.1:4300`. Login cookies only work on the address the API allows. |
