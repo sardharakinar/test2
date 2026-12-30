@@ -261,7 +261,7 @@ Pulling does not change data already in your database. For example, the demo sto
 | Super Admin gets "Incorrect email or password" | Use the secret link `/super-admin/<key>`, not the normal page. Check the key matches `SUPER_ADMIN_LOGIN_KEY` in `apps\backend\.env`, and restart Terminal 2 after changing it. |
 | Product images are missing | Run Step 8 again, or reset the demo data (Part D). |
 | A page shows an error after `git pull` (e.g. Product fields), and the API terminal says a table "does not exist" | The new database changes aren't applied. Run `npm run install:all`, then `npm --prefix apps/backend run db:deploy`, then restart Terminal 2 (API). See "After pulling new code from GitHub". |
-| http://localhost:3000 opens the marketing page instead of the store | `apps\storefront\.env.local` is missing or has no `DEFAULT_STORE_SLUG`. Run `git pull`, then `copy apps\storefront\.env.example apps\storefront\.env.local` (or add the line `DEFAULT_STORE_SLUG=surana` to the file), and restart the store terminal. |
+| http://localhost:3000 shows "Store not set up" instead of the store | `apps\storefront\.env.local` is missing or has no `DEFAULT_STORE_SLUG`. Run `git pull`, then `copy apps\storefront\.env.example apps\storefront\.env.local` (or add the line `DEFAULT_STORE_SLUG=surana` to the file), and restart the store terminal. |
 | Changes in `.env` don't apply | Stop and restart the affected terminal (Ctrl + C, then the command again). |
 | `npm run install:all` fails halfway | Run it again. Check your internet connection; some packages are large. |
 | Admin login works but every page is empty | Open the admin at http://localhost:4300 exactly, not `127.0.0.1:4300`. Login cookies only work on the address the API allows. |
