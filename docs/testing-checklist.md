@@ -25,14 +25,15 @@ npm run dev:admin    # terminal 4 – http://localhost:4300
 
 - [ ] http://localhost:4000/api/health shows `"status":"ok"`
 - [ ] http://localhost:4000/api/docs opens the API documentation
-- [ ] http://localhost:3000 opens the marketing website
+- [ ] http://localhost:3000 opens the Gold Jewelry demo store
+- [ ] http://localhost:3001 opens the marketing website
 - [ ] http://localhost:4300 opens the admin login page
 
 To reset the demo data, stop the API and run `npm run db:setup`. This applies migrations and seeds only the missing tenants. For a full reset, delete the `jewelryhub` database first.
 
 ---
 
-### A1. Marketing website — http://localhost:3000
+### A1. Marketing website — http://localhost:3001
 
 | # | Action | Expected |
 |---|---|---|
@@ -68,6 +69,11 @@ To reset the demo data, stop the API and run `npm run db:setup`. This applies mi
 | 14 | Product page | Image gallery, code, description, specs, variant buttons, branch address, "Also at other branches" |
 | 15 | Product with variants (Plain Gold Band) | Size + Purity options; price changes with 22K |
 | 16 | Mobile: branch dropdown | Opens bottom sheet, selection works |
+| 17 | Desktop menu at full width (1440px) | All categories, Catalogues and Our branches on one line, no "More" |
+| 18 | Make the window narrower (about 1024px) | Menu stays on one line; categories that don't fit move under **More ▾**; hover shows them; Tab key also opens it |
+| 19 | All jewellery → bottom of the list | "Showing 1 - 24 of 25 designs", joined ‹ 1 2 › buttons, current page black, ‹ greyed on page 1; page 2 shows "Showing 25 of 25 designs" |
+| 20 | Mobile (390px) pagination | Count centred, buttons read ‹ 1 of 2 › |
+| 21 | Remove `DEFAULT_STORE_SLUG` from `apps/storefront/.env.local`, open http://localhost:3000 | "Store not set up" page with 3 setup steps (no redirect to the sales site). Put the line back afterwards |
 
 - [ ] A2 all passed
 
@@ -84,6 +90,7 @@ To reset the demo data, stop the API and run `npm run db:setup`. This applies mi
 | 5 | Check message text | "Hello Gold Jewelry", "Branch: Mumbai Branch", product name, code, "Variant: Size 8", quantity, price ₹46,800 |
 | 6 | Repeat with Rajkot | WhatsApp number becomes Rajkot (…014) |
 | 7 | Admin (owner) → Enquiries | New enquiries are listed with the correct branch |
+| 8 | With items in the enquiry, reload any store page | Badge shows the count; no red "Issue" badge from Next.js in the corner |
 
 - [ ] A3 all passed
 
@@ -166,6 +173,8 @@ Add this line to `C:\Windows\System32\drivers\etc\hosts` (open Notepad as Admini
 | Settings | Upload logo | New logo on storefront |
 | Subscription | View | Premium plan, limits vs usage bars |
 | Activity log | View | Recent actions listed |
+| Products, Inventory | Scroll down a long list | Column names stay fixed at the top of the table |
+| Products | Bottom of the list | "Records per page [20 ▾] │ 1 - 20 of 27 [‹ ›]"; › goes to "21 - 27 of 27"; changing Records per page reloads the list |
 | Logout | Click logout, press Back | Cannot access admin pages |
 
 - [ ] A6 all passed

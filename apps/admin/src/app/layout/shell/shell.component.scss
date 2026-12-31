@@ -14,15 +14,28 @@
   display: flex;
   flex-direction: column;
 }
-.brand {
+.menu-toggler {
+  position: relative;
   display: flex;
-  gap: 12px;
   align-items: center;
-  padding: 22px 20px 18px;
+  gap: 12px;
+  width: 100%;
+  height: 60px;
+  flex-shrink: 0;
+  padding: 0 18px 0 20px;
+  margin: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--jh-color-white) 8%, transparent);
+  background: transparent;
+  color: var(--jh-color-on-dark-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 .logo {
   width: 38px;
   height: 38px;
+  flex-shrink: 0;
   border-radius: 10px;
   border: 1.5px solid var(--jh-color-accent-light);
   color: var(--jh-color-accent-light);
@@ -32,12 +45,20 @@
   font-weight: 600;
   font-size: 15px;
 }
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  transition: opacity 0.3s ease;
+}
 .brand-name {
   font-family: var(--jh-font-display);
   font-size: 18px;
   font-weight: 600;
   color: var(--jh-color-on-dark);
   line-height: 1;
+  white-space: nowrap;
 }
 .brand-sub {
   font-size: 11px;
@@ -45,6 +66,51 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 4px;
+  white-space: nowrap;
+}
+.toggler-line {
+  position: relative;
+  overflow: hidden;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.line-toggle {
+  position: absolute;
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 5px;
+  background: var(--jh-color-on-dark-text);
+  transition: all 0.3s;
+}
+.line-toggle:first-child {
+  transform: translateY(-7px);
+}
+.line-toggle:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.line-toggle:last-child {
+  transform: translateY(7px);
+}
+.menu-active .line-toggle:first-child {
+  transform: rotate(45deg);
+  transition-delay: 0.1s;
+}
+.menu-active .line-toggle:nth-child(2) {
+  transform: translateX(110px);
+  opacity: 0;
+  transition-delay: 0s;
+}
+.menu-active .line-toggle:last-child {
+  transform: rotate(-45deg);
+  transition-delay: 0.1s;
+}
+.menu-toggler:hover .line-toggle {
+  background: var(--jh-color-white);
 }
 .tenant-box {
   margin: 0 14px 10px;
@@ -71,8 +137,8 @@
 .nav {
   display: flex;
   flex-direction: column;
-  padding: 6px 10px;
-  gap: 2px;
+  padding: 0 10px 10px;
+  gap: 5px;
   flex: 1;
   overflow-y: auto;
 }
@@ -85,20 +151,30 @@
 }
 .nav-item {
   display: flex;
-  gap: 12px;
   align-items: center;
-  padding: 9px 12px;
-  border-radius: var(--jh-radius-md);
+  padding: 5px 8px;
+  border-radius: 5px;
   color: var(--jh-color-on-dark-soft);
   text-decoration: none;
-  font-size: 13px;
-  transition: background var(--jh-motion-fast);
+  font-size: 14px;
+  transition: all 0.3s ease;
 }
-.nav-item mat-icon {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
+.nav-ico {
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-ico mat-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
   color: var(--jh-color-on-dark-muted);
+}
+.nav-text {
+  padding-left: 3px;
+  white-space: nowrap;
 }
 .nav-item:hover {
   background: color-mix(in srgb, var(--jh-color-white) 6%, transparent);
@@ -108,25 +184,57 @@
   background: var(--jh-color-accent);
   color: var(--jh-color-white);
 }
+.nav-item:hover mat-icon {
+  color: var(--jh-color-white);
+}
 .nav-item.active mat-icon {
   color: var(--jh-color-white);
 }
 .store-link {
   display: flex;
-  gap: 8px;
   align-items: center;
-  margin: 10px 14px 18px;
-  padding: 10px 12px;
+  margin: 10px 10px 18px;
+  padding: 0 8px;
   border-radius: var(--jh-radius-md);
   color: var(--jh-color-accent-light);
   text-decoration: none;
   border: 1px dashed color-mix(in srgb, var(--jh-color-accent-light) 40%, transparent);
   font-size: 13px;
 }
+.store-link .nav-ico {
+  height: 38px;
+}
 .store-link mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+.side {
+  transition: width 0.3s ease;
+}
+.side.mini {
+  width: 80px;
+}
+.side.mini .menu-toggler {
+  justify-content: center;
+  padding: 0;
+}
+.side.mini .brand-text,
+.side.mini .toggler-line,
+.side.mini .nav-text {
+  display: none;
+}
+.side.mini .nav-section {
+  height: 1px;
+  padding: 0;
+  margin: 8px 10px;
+  overflow: hidden;
+  color: transparent;
+  background: color-mix(in srgb, var(--jh-color-white) 10%, transparent);
+}
+.side.mini .nav-item,
+.side.mini .store-link {
+  justify-content: center;
 }
 .content {
   display: flex;

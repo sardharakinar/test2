@@ -14,11 +14,12 @@ For retailers buying from a jeweller on JewelleryHub. You don't need an account,
 
 ## 2. Find designs
 
-1. **Categories**: Rings, Necklaces, Earrings and more.
+1. **Categories**: Rings, Necklaces, Earrings and more. If the jeweller has many categories, the extra ones are under **More** in the menu: move the mouse over it to see them.
 2. **Search**: type a design name or product code, for example RING001.
 3. **Filters**: set a price range, or show only pieces in stock at your branch.
 4. **Sort**: newest first, price low to high, or high to low.
 5. **Catalogues**: ready-made collections shared by the jeweller, for example "Bridal Collection".
+6. **More designs**: the bottom of the list shows how many designs you're seeing, for example "Showing 1 - 24 of 53 designs". Use the page numbers or the **‹ ›** arrows to see the next ones.
 
 ## 3. Check a design
 

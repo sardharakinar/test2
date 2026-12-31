@@ -59,7 +59,7 @@ The JewelleryHub sales site (home, features, pricing, demo, book a demo, contact
 The store app shows only jewellery products. Every wholesaler domain points here.
 
 - Root directory `apps/storefront`.
-- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://stores.jewelryhub.com`, `NEXT_PUBLIC_MARKETING_URL=https://jewelryhub.com`, `PLATFORM_HOSTS=stores.jewelryhub.com`, `NEXT_PUBLIC_MEDIA_HOSTS=https://media.jewelryhub.com` (include `https://`). Leave `DEFAULT_STORE_SLUG` empty so `stores.jewelryhub.com/` sends visitors to the sales site; demo stores open at `stores.jewelryhub.com/store/<slug>`.
+- Env: `API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_API_URL=https://api.jewelryhub.com`, `NEXT_PUBLIC_ADMIN_URL=https://admin.jewelryhub.com`, `NEXT_PUBLIC_SITE_URL=https://stores.jewelryhub.com`, `NEXT_PUBLIC_MARKETING_URL=https://jewelryhub.com`, `PLATFORM_HOSTS=stores.jewelryhub.com`, `NEXT_PUBLIC_MEDIA_HOSTS=https://media.jewelryhub.com` (include `https://`). Leave `DEFAULT_STORE_SLUG` empty: `stores.jewelryhub.com/` then shows a short "Store not set up" notice (no setup steps or file names in production), and demo stores open at `stores.jewelryhub.com/store/<slug>`. Link visitors to `jewelryhub.com` for the sales site.
 - Add `stores.jewelryhub.com` to the project.
 - On Render set `STOREFRONT_URL=https://stores.jewelryhub.com` and add `https://jewelryhub.com` to `CORS_ORIGINS` (the Book a Demo form posts from the sales site).
 

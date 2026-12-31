@@ -22,14 +22,14 @@ Design tokens (colours, fonts, radius, shadows) belong to this app only: edit `s
 | `NEXT_PUBLIC_ADMIN_URL` | Admin app URL for the Login link |
 | `NEXT_PUBLIC_SITE_URL` | Platform URL of this store app (e.g. `https://stores.jewelryhub.com`) |
 | `NEXT_PUBLIC_MARKETING_URL` | JewelleryHub sales site, used by the "Powered by JewelleryHub" link |
-| `DEFAULT_STORE_SLUG` | Store served at the root of a platform host, like its own domain (`surana` locally: `http://localhost:3000/products?branch=rajkot`). `/store/<slug>` still opens other stores. Empty: `/` redirects to the sales site |
+| `DEFAULT_STORE_SLUG` | Store served at the root of a platform host, like its own domain (`surana` locally: `http://localhost:3000/products?branch=rajkot`). `/store/<slug>` still opens other stores. Empty: `/` shows a "Store not set up" page (setup steps in development, a short notice in production) |
 | `PLATFORM_HOSTS` | Hostnames of this app itself (everything else is resolved as a wholesaler domain) |
 | `NEXT_PUBLIC_MEDIA_HOSTS` | Comma-separated media URL patterns allowed for `next/image` (e.g. your R2 public URL) |
 | `NEXT_PUBLIC_IMAGE_OPTIMIZE` | `true` to use the Next image optimiser; default serves backend thumbnails directly |
 
 ## Routes
 
-Platform host: with `DEFAULT_STORE_SLUG` set, every path outside `/store/`, `/site-status/` and `/api/` is served from that store at the root; otherwise `/` redirects to the sales site.
+Platform host: with `DEFAULT_STORE_SLUG` set, every path outside `/store/`, `/site-status/` and `/api/` is served from that store at the root; otherwise `/` shows the "Store not set up" page. It never redirects to the sales site.
 
 Store (path mode `/store/<tenant>`; on a custom domain the same pages are served from `/`):
 `/`, `/products`, `/products/<slug>`, `/catalogues`, `/catalogues/<slug>`, `/enquiry`, `/branches`, `/sitemap.xml`, `/robots.txt`.

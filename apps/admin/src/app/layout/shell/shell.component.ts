@@ -119,6 +119,27 @@ export class Shell {
       .toUpperCase(),
   );
 
+  deskOpen = signal(localStorage.getItem('jh_side_closed') !== '1');
+  mini = computed(() => !this.isMobile() && !this.deskOpen());
+
+  closeSide() {
+    if (this.isMobile()) {
+      this.opened.set(false);
+      return;
+    }
+    this.deskOpen.set(false);
+    localStorage.setItem('jh_side_closed', '1');
+  }
+
+  openSide() {
+    if (this.isMobile()) {
+      this.opened.set(!this.opened());
+      return;
+    }
+    this.deskOpen.set(true);
+    localStorage.removeItem('jh_side_closed');
+  }
+
   navClick() {
     if (this.isMobile()) this.opened.set(false);
   }

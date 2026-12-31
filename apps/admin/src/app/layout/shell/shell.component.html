@@ -1,20 +1,34 @@
-<mat-sidenav-container class="shell">
+<mat-sidenav-container class="shell" autosize>
   <mat-sidenav
     class="side"
+    [class.mini]="mini()"
     [mode]="isMobile() ? 'over' : 'side'"
     [opened]="isMobile() ? opened() : true"
     (closedStart)="opened.set(false)"
+    autoFocus="dialog"
   >
-    <div class="brand">
-      <div class="logo">JH</div>
-      <div>
-        <div class="brand-name">JewelleryHub</div>
-        <div class="brand-sub">
-          {{ area === 'platform' ? 'Platform admin' : 'Wholesaler admin' }}
-        </div>
-      </div>
-    </div>
-    @if (area === 'tenant') {
+    <button
+      type="button"
+      class="menu-toggler"
+      [class.menu-active]="!mini()"
+      (click)="mini() ? openSide() : closeSide()"
+      [attr.aria-label]="mini() ? 'Open menu' : 'Close menu'"
+      matTooltip="Open menu"
+      matTooltipPosition="right"
+      [matTooltipDisabled]="!mini()"
+    >
+      <span class="logo">JH</span>
+      <span class="brand-text">
+        <span class="brand-name">JewelleryHub</span>
+        <span class="brand-sub">{{ area === 'platform' ? 'Platform admin' : 'Wholesaler admin' }}</span>
+      </span>
+      <span class="toggler-line" aria-hidden="true">
+        <span class="line-toggle"></span>
+        <span class="line-toggle"></span>
+        <span class="line-toggle"></span>
+      </span>
+    </button>
+    @if (area === 'tenant' && !mini()) {
       <div class="tenant-box">
         <div class="tenant-name">{{ tenantName() }}</div>
         <div class="tenant-role">{{ roleLabel() }}</div>
@@ -35,8 +49,17 @@
         @if (item.section) {
           <div class="nav-section">{{ item.section }}</div>
         }
-        <a class="nav-item" [routerLink]="item.link" routerLinkActive="active" (click)="navClick()">
-          <mat-icon>{{ item.icon }}</mat-icon><span>{{ item.label }}</span>
+        <a
+          class="nav-item"
+          [routerLink]="item.link"
+          routerLinkActive="active"
+          (click)="navClick()"
+          [matTooltip]="item.label"
+          matTooltipPosition="right"
+          [matTooltipDisabled]="!mini()"
+          [attr.aria-label]="mini() ? item.label : null"
+        >
+          <span class="nav-ico"><mat-icon>{{ item.icon }}</mat-icon></span><span class="nav-text">{{ item.label }}</span>
         </a>
       }
     </nav>
@@ -46,8 +69,11 @@
         [href]="storefrontUrl + '/store/' + session.context()!.tenantSlug"
         target="_blank"
         rel="noopener"
+        matTooltip="View storefront"
+        matTooltipPosition="right"
+        [matTooltipDisabled]="!mini()"
       >
-        <mat-icon>open_in_new</mat-icon> View storefront
+        <span class="nav-ico"><mat-icon>open_in_new</mat-icon></span><span class="nav-text">View storefront</span>
       </a>
     }
   </mat-sidenav>
@@ -65,7 +91,7 @@
     }
     <header class="topbar">
       @if (isMobile()) {
-        <button mat-icon-button (click)="opened.set(!opened())" aria-label="Menu">
+        <button mat-icon-button (click)="openSide()" aria-label="Menu">
           <mat-icon>menu</mat-icon>
         </button>
       }
