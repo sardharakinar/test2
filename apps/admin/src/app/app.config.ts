@@ -11,6 +11,8 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { JhPaginatorIntl } from './core/paginator-intl';
 import { routes } from './app.routes';
 import { credentialsInterceptor, refreshInterceptor } from './core/interceptors';
 
@@ -27,6 +29,7 @@ export const appConfig: ApplicationConfig = {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: { appearance: 'outline', subscriptSizing: 'dynamic', floatLabel: 'always' },
     },
+    { provide: MatPaginatorIntl, useClass: JhPaginatorIntl },
     { provide: MAT_SELECT_CONFIG, useValue: { hideSingleSelectionIndicator: true } },
     {
       provide: MAT_BUTTON_TOGGLE_DEFAULT_OPTIONS,

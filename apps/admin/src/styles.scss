@@ -545,6 +545,113 @@ table.jh-table tr:last-child td {
   border-bottom: none;
 }
 
+.mat-mdc-paginator {
+  @include mat.paginator-overrides(
+    (
+      container-size: 52px,
+      container-background-color: transparent,
+      container-text-color: var(--jh-color-text-muted),
+      container-text-size: 13px,
+      select-trigger-text-size: 13px,
+      form-field-container-height: 32px,
+      form-field-container-vertical-padding: 5px,
+      touch-target-display: none,
+      enabled-icon-color: var(--jh-color-text),
+      disabled-icon-color: #c3c9d2,
+    )
+  );
+  border-top: 1px solid var(--jh-color-border);
+}
+.mat-mdc-paginator .mat-mdc-paginator-container {
+  justify-content: flex-end;
+  gap: 4px 16px;
+  padding: 0 16px;
+}
+.mat-mdc-paginator .mat-mdc-paginator-page-size {
+  align-items: center;
+  margin: 0;
+}
+.mat-mdc-paginator .mat-mdc-paginator-page-size-label {
+  margin: 0 8px 0 0;
+}
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select {
+  width: 76px;
+  margin: 0;
+}
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select .mat-mdc-text-field-wrapper {
+  height: 32px;
+  padding: 0 10px 0 12px;
+  background: var(--jh-color-white);
+}
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select .mat-mdc-form-field-flex {
+  height: 32px;
+}
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select .mat-mdc-form-field-infix {
+  min-height: 32px;
+  padding: 5px 0;
+  width: auto;
+}
+.mat-mdc-paginator .mat-mdc-paginator-range-actions {
+  gap: 12px;
+}
+.mat-mdc-paginator .mat-mdc-paginator-range-label {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--jh-color-border);
+  line-height: 24px;
+  color: var(--jh-color-text);
+  white-space: nowrap;
+}
+.mat-mdc-paginator .mat-mdc-paginator-range-actions .mat-mdc-icon-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--jh-color-border);
+  border-radius: 0;
+  background: var(--jh-color-white);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-button-ripple,
+.mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-button-touch-target {
+  display: none;
+}
+.mat-mdc-paginator .mat-mdc-icon-button .mat-mdc-paginator-icon {
+  width: 20px;
+  height: 20px;
+}
+.mat-mdc-paginator .mat-mdc-paginator-range-label + .mat-mdc-icon-button,
+.mat-mdc-paginator .mat-mdc-paginator-navigation-first {
+  border-radius: 6px 0 0 6px;
+}
+.mat-mdc-paginator .mat-mdc-icon-button + .mat-mdc-icon-button {
+  margin-left: -13px;
+}
+.mat-mdc-paginator .mat-mdc-icon-button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.mat-mdc-paginator .mat-mdc-icon-button:not(:disabled):hover {
+  position: relative;
+  z-index: 1;
+  border-color: var(--jh-color-accent);
+  background: var(--jh-color-accent-soft);
+  color: var(--jh-color-accent-strong);
+  --mat-paginator-enabled-icon-color: var(--jh-color-accent-strong);
+}
+.mat-mdc-paginator .mat-mdc-icon-button:disabled {
+  background: #f7f8fa;
+}
+@media (max-width: 600px) {
+  .mat-mdc-paginator .mat-mdc-paginator-container {
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+  .mat-mdc-paginator .mat-mdc-paginator-page-size-label {
+    display: none;
+  }
+}
 .jh-thumb {
   width: 44px;
   height: 44px;
