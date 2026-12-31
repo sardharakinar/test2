@@ -64,6 +64,7 @@ Your existing data is kept safe:
 - **You control your team:** give or remove access any time in **Staff**. Removing access works immediately.
 - **Plan limits:** if you reach your plan's limit (products, branches, staff or storage), you see a message. Nothing is deleted. See **Subscription** to upgrade.
 - **Long lists:** Products, Inventory, Enquiries and other lists show 20 to 25 rows per page. Change it with **Records per page** at the bottom right, and use the **‹ ›** arrows to move between pages. The column names stay at the top while you scroll.
+- **More room on screen:** click the **three lines** at the top of the left menu to shrink it to icons only. Hover over an icon to see its name, and click the three lines again to open the full menu. The panel remembers your choice next time. On a phone, tap **☰** to open the menu and **✕** to close it.
 - **Many categories:** your website menu shows as many categories as fit on one line. The rest appear under **More** in the menu; customers hover over it to see them.
 - **Some features depend on your plan:** sizes and options, Excel, catalogues, enquiry management, branch prices and video need Professional or above. Stock transfers and low-stock alerts need Premium.
 

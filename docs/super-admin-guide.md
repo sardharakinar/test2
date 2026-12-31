@@ -52,6 +52,7 @@ You are the owner of the JewelleryHub platform. Sign in at your **private Super 
 - **Nothing is ever deleted.** Suspending, downgrading or letting a plan expire only pauses things; all data stays safe.
 - **Expired plan:** the wholesaler's website keeps working, but adding new products, branches, staff or images is paused until you renew.
 - **Downgrade warning:** if a wholesaler uses more than the new plan allows, you see a warning. Their existing items are kept.
+- **More room on screen:** click the **three lines** at the top of the left menu to shrink it to icons only; click them again to open it. Hover over an icon to see its name.
 - **Everything is recorded:** the Activity log shows who changed what, and when.
 
 ## Daily check (5 minutes)

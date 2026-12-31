@@ -175,6 +175,10 @@ Add this line to `C:\Windows\System32\drivers\etc\hosts` (open Notepad as Admini
 | Activity log | View | Recent actions listed |
 | Products, Inventory | Scroll down a long list | Column names stay fixed at the top of the table |
 | Products | Bottom of the list | "Records per page [20 ▾] │ 1 - 20 of 27 [‹ ›]"; › goes to "21 - 27 of 27"; changing Records per page reloads the list |
+| Side menu | Click the three lines at the top of the menu | Menu shrinks to an icon strip; the three lines turn into an ✕ when open and back to lines when closed |
+| Side menu | Hover an icon in the shrunk menu | Tooltip shows the page name; clicking opens that page and the menu stays shrunk |
+| Side menu | Reload the page while shrunk | Menu is still shrunk; click the three lines to open it full width |
+| Side menu | Mobile (390px) | ☰ in the top bar opens the menu over the page; ✕ or choosing a page closes it |
 | Logout | Click logout, press Back | Cannot access admin pages |
 
 - [ ] A6 all passed
@@ -225,6 +229,7 @@ Sign in at `/super-admin/<SUPER_ADMIN_LOGIN_KEY>`. On the normal `/login` page, 
 | Add `surana.demo.local` to ABC | Blocked "Duplicate domain… registered to Gold Jewelry" |
 | Open wholesaler admin (support mode) | Banner shown; can view that wholesaler's admin |
 | Demo requests | Leads from website forms; change status |
+| Side menu | Three lines shrink and open the menu, same as the owner admin |
 
 - [ ] A8 all passed
 
