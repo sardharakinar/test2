@@ -10,6 +10,7 @@ import { IconClose, IconMenu, IconPhone, IconSearch, IconWhatsApp } from "@/comp
 import { BranchLink } from "./branch-link";
 import { BranchSelector } from "./branch-selector";
 import { CartButton } from "./cart-button";
+import { StoreNav } from "./store-nav";
 import { useCurrentBranch, useStore } from "./store-context";
 
 export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: string | null; categories: Category[]; hasCatalogues: boolean }) {
@@ -83,18 +84,7 @@ export function StoreHeader({ logoUrl, categories, hasCatalogues }: { logoUrl: s
         <BranchSelector variant="bar" />
       </div>
 
-      <nav aria-label="Store" className="hidden lg:block">
-        <div className="container-jh flex flex-wrap items-center justify-center gap-x-8 pb-1 text-[13px] uppercase tracking-[0.06em]">
-          <BranchLink path="/products" className="whitespace-nowrap py-3 text-text hover:text-theme">All jewellery</BranchLink>
-          {top.map((c) => (
-            <BranchLink key={c.id} path="/products" query={{ category: c.slug }} className="whitespace-nowrap py-3 text-text hover:text-theme">
-              {c.name}
-            </BranchLink>
-          ))}
-          {hasCatalogues && <BranchLink path="/catalogues" className="whitespace-nowrap py-3 text-text hover:text-theme">Catalogues</BranchLink>}
-          <BranchLink path="/branches" className="whitespace-nowrap py-3 text-text hover:text-theme">Our branches</BranchLink>
-        </div>
-      </nav>
+      <StoreNav categories={top} hasCatalogues={hasCatalogues} />
 
       {menu && (
         <div className="border-t border-border bg-surface lg:hidden">

@@ -126,7 +126,7 @@ export default async function ProductsPage({ params, searchParams }: { params: P
           {list.items.length ? (
             <>
               <ProductGrid items={list.items} base={base} branch={branch.slug} stockDisplayMode={list.stockDisplayMode} showPrices={list.showPrices} />
-              <Pagination base={base} path="/products" branch={branch.slug} query={query} page={list.page} totalPages={list.totalPages} />
+              <Pagination base={base} path="/products" branch={branch.slug} query={query} page={list.page} totalPages={list.totalPages} total={list.total} pageSize={list.pageSize} />
             </>
           ) : (
             <div className="card grid place-items-center p-14 text-center">

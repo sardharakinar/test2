@@ -92,8 +92,11 @@ export function CartProvider({ tenant, children }: { tenant: string; children: R
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }
 
+const noopSubscribe = () => () => {};
+
 export function useCart() {
   const v = useContext(Ctx);
   if (!v) throw new Error("useCart outside CartProvider");
-  return v;
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  return useMemo<CartApi>(() => (hydrated ? v : { ...v, items: [], count: 0, ready: false }), [hydrated, v]);
 }
