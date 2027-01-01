@@ -102,7 +102,7 @@ export class StaffPage implements OnInit {
     this.form.controls.password.updateValueAndValidity();
     this.extra.set(new Set(s.extraPermissions));
     this.editing.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    (document.querySelector('.shell main') ?? window).scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   toggle(k: string, on: boolean) {

@@ -1,5 +1,6 @@
 .shell {
   height: 100vh;
+  --mat-sidenav-container-shape: 0;
   background: var(--jh-color-background);
 }
 .side {
@@ -7,6 +8,7 @@
   background: var(--jh-color-primary);
   color: var(--jh-color-on-dark-text);
   border-right: none;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
 }
@@ -141,6 +143,23 @@
   gap: 5px;
   flex: 1;
   overflow-y: auto;
+  &::-webkit-scrollbar {
+    width: 2px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.55);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  }
 }
 .nav-section {
   font-size: 11px;
@@ -239,6 +258,7 @@
 .content {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 .topbar {
   height: 60px;
@@ -294,4 +314,6 @@
 }
 main {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }

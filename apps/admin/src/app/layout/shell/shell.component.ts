@@ -1,14 +1,15 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import {
   ActivatedRoute,
+  NavigationEnd,
   Router,
   RouterLink,
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -90,6 +91,12 @@ export class Shell {
   session = inject(Session);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private scrollReset = this.router.events
+    .pipe(
+      filter((e) => e instanceof NavigationEnd),
+      takeUntilDestroyed(inject(DestroyRef)),
+    )
+    .subscribe(() => document.querySelector('.shell main')?.scrollTo({ top: 0 }));
   area = (this.route.snapshot.data['area'] as 'platform' | 'tenant') ?? 'tenant';
   isMobile = toSignal(
     inject(BreakpointObserver)

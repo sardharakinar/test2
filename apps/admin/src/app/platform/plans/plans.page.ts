@@ -62,7 +62,7 @@ export class PlansPage implements OnInit {
       Object.fromEntries(this.features().map((f) => [f.key, !!p?.features?.[f.key]])),
     );
     this.editing.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    (document.querySelector('.shell main') ?? window).scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   async save() {
